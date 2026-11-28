@@ -1,0 +1,27 @@
+name: Eenmalig - CRO looptijden
+on:
+  push:
+    branches: [cro-looptijden]
+    paths: [".github/workflows/eenmalig-looptijden.yml"]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: python3 .oneoff/looptijden.py
+      - run: |
+          rm -rf .oneoff
+          npx tsc --noEmit -p .
+      - run: |
+          git rm -q .github/workflows/eenmalig-looptijden.yml
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "CRO: Basic eenmalig, Advanced minimaal 3 en Premium minimaal 6 maanden"
+          git push
