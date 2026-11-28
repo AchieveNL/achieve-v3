@@ -1,9 +1,10 @@
-/* "Diensten" dropdown: services grouped in two columns, each group with a small label. */
-.nav-dd-groups{gap:0 24px;padding:4px 0}
-.nav-dd-col{display:flex;flex-direction:column;gap:12px}
+/* Diensten and Tarieven dropdowns: four groups, two per row, each with a small label. Compact so it stays readable. */
+.nav-dd-groups{gap:0 24px;padding:0;align-items:start}
 .nav-dd-group{display:flex;flex-direction:column}
-.nav-dd-group + .nav-dd-group{padding-top:12px;border-top:1px solid #E4E6EA}
-.nav-dd-group-label{padding:8px 16px 0;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#8639FA}
-.nav-dd-groups .nav-dd-link{padding:12px 16px}
+.nav-dd-groups > .nav-dd-group:nth-child(n+3){margin-top:8px;padding-top:8px;border-top:1px solid #E4E6EA}
+.nav-dd-group-label{padding:8px 12px 4px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#8639FA}
+.nav-dd-groups .nav-dd-link{padding:8px 12px;gap:2px}
+.nav-dd-groups .nav-dd-name{font-size:15px}
+.nav-dd-groups .nav-dd-desc{font-size:13px}
 .nav-dd-panel:has(.nav-dd-link[data-svc="cro"]:is(:hover,:focus-visible)) .nav-dd-media[data-svc="cro"]{opacity:1}
-@media (max-width: 1024px){.nav-dd-col + .nav-dd-col{padding-top:12px;border-top:1px solid #E4E6EA;margin-top:12px}}
+@media (max-width: 1024px){.nav-dd-groups > .nav-dd-group:nth-child(n+2){margin-top:8px;padding-top:8px;border-top:1px solid #E4E6EA}}
