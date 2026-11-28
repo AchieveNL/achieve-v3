@@ -47,6 +47,10 @@ footer nav ul a{padding:8px 0 !important}
 .oo-team .oo-person:nth-child(4):hover > div:first-child{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #EFE8FD}
 .oo-team .oo-person:nth-child(5):hover > div:first-child{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #E3F1FD}
 .oo-team .oo-person:nth-child(6):hover > div:first-child{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #FFF6C7}
+.oo-team .oo-person:nth-child(7):hover > div:first-child{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #EFE8FD}
+.oo-team .oo-person:nth-child(8):hover > div:first-child{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #E3F1FD}
+.oo-team .oo-person:nth-child(9):hover > div:first-child{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #FFF6C7}
+.oo-team .oo-person:nth-child(10):hover > div:first-child{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #EFE8FD}
 .oo-person img{transition:transform 1.1s cubic-bezier(.45,0,.2,1);transform-origin:50% 92%;will-change:transform}
 .oo-person:hover img{transform:translateY(-10%) scale(1.3) rotate(-2deg)}
 .oo-person strong{transition:color .25s ease}
@@ -64,7 +68,7 @@ footer nav ul a{padding:8px 0 !important}
 .oo-hero .wbt-ring{animation:none;transform-box:view-box;transform-origin:220px 222px}
 @media (max-width: 1024px){.oo-recog{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.oo-recog > li{margin-top:0 !important}.oo-bridge{grid-template-columns:minmax(0,1fr) !important}}
 @media (max-width: 600px){.oo-recog{grid-template-columns:minmax(0,1fr) !important}}
-@media (max-width: 1024px){.oo-vals{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.oo-team{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.oo-join{grid-column:span 3 !important}.oo-story{grid-template-columns:minmax(0,1fr) !important}.oo-disc{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.oo-help{padding:36px 28px !important}.oo-quote{padding:36px 24px 32px !important}.oo-steps-line{display:none}.oo-mind{grid-template-columns:minmax(0,1fr) !important}.oo-steps{grid-template-columns:minmax(0,1fr) !important}}
+@media (max-width: 1024px){.oo-vals{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.oo-team{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.oo-join{grid-column:span 2 !important}.oo-story{grid-template-columns:minmax(0,1fr) !important}.oo-disc{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.oo-help{padding:36px 28px !important}.oo-quote{padding:36px 24px 32px !important}.oo-steps-line{display:none}.oo-mind{grid-template-columns:minmax(0,1fr) !important}.oo-steps{grid-template-columns:minmax(0,1fr) !important}}
 @media (max-width: 600px){.oo-disc{grid-template-columns:minmax(0,1fr) !important;margin-top:40px !important}}
 @media (max-width: 1024px){.oo-why-top,.oo-why-card{grid-template-columns:minmax(0,1fr) !important}}
 @media (max-width: 1024px){.oo-org{grid-template-columns:minmax(0,1fr) !important}}
