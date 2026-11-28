@@ -8,24 +8,44 @@ import { ServicesMenu } from "@/components/layout/ServicesMenu";
 /** Languages in the language menu, in this order. */
 const LANGS: Locale[] = ["nl", "en", "es", "fr", "de", "pl", "tr", "ar"];
 
-/** "Tarieven" dropdown: anchor on the pricing page, key for the hover picture, name, picture, vanaf-price. */
-const PRICES: [string, string, string, string, string][] = [
-  ["strategy", "brand-strategy", "Brand Strategy", "strategy", "€1.747"],
-  ["legal", "legal", "Legal", "legal", "€197"],
-  ["brand", "brand-book", "Brand Book", "brand-book", "€1.497"],
-  ["custom", "custom-website", "Custom website", "web-development", "€4.497"],
-  ["shopify", "shopify-webshop", "Shopify webshop", "web-development", "€4.497"],
-  ["email", "email-marketing", "Email Marketing", "email-marketing", "€997"],
-  ["video", "video-marketing", "Video Marketing", "video-marketing", "€1.447"],
-  ["ugc", "ugc-marketing", "UGC Marketing", "ugc-marketing", "€997"],
-  ["sea", "search-engine-advertising", "Search Engine Advertising", "search-engine-advertising", "€1.197"],
-  ["sma", "social-media-advertising", "Social Media Advertising", "social-media-advertising", "€897"],
-  ["aia", "ai-advertising", "AI Advertising", "ai-advertising", "€999"],
-  ["smm", "social-media-management", "Social Media Management", "social-media-management", "€497"],
-  ["dash", "dashboard", "Dashboard", "dashboard", "€997"],
+/** "Tarieven" dropdown, grouped like the Diensten menu: link (pricing anchor or page), key for the hover picture, name, picture, vanaf-price. */
+type Price = { a: string; page?: "DienstCRO"; svc: string; name: string; img: string; price: string };
+const PRICE_GROUPS: { label: string; items: Price[] }[] = [
+  {
+    label: "Merk en website",
+    items: [
+      { a: "strategy", svc: "brand-strategy", name: "Brand Strategy", img: "strategy", price: "€1.747" },
+      { a: "brand", svc: "brand-book", name: "Brand Book", img: "brand-book", price: "€1.497" },
+      { a: "legal", svc: "legal", name: "Legal", img: "legal", price: "€197" },
+      { a: "custom", svc: "custom-website", name: "Custom website", img: "web-development", price: "€4.497" },
+      { a: "shopify", svc: "shopify-webshop", name: "Shopify webshop", img: "web-development", price: "€4.497" },
+    ],
+  },
+  {
+    label: "Content en social",
+    items: [
+      { a: "video", svc: "video-marketing", name: "Video Marketing", img: "video-marketing", price: "€1.447" },
+      { a: "ugc", svc: "ugc-marketing", name: "UGC Marketing", img: "ugc-marketing", price: "€997" },
+      { a: "smm", svc: "social-media-management", name: "Social Media Management", img: "social-media-management", price: "€497" },
+    ],
+  },
+  {
+    label: "Adverteren",
+    items: [
+      { a: "sea", svc: "search-engine-advertising", name: "Search Engine Advertising", img: "search-engine-advertising", price: "€1.197" },
+      { a: "sma", svc: "social-media-advertising", name: "Social Media Advertising", img: "social-media-advertising", price: "€897" },
+      { a: "aia", svc: "ai-advertising", name: "AI Advertising", img: "ai-advertising", price: "€999" },
+    ],
+  },
+  {
+    label: "Converteren en meten",
+    items: [
+      { a: "pakketten", page: "DienstCRO", svc: "cro", name: "Conversion Rate Optimization", img: "web-development", price: "€797" },
+      { a: "email", svc: "email-marketing", name: "Email Marketing", img: "email-marketing", price: "€997" },
+      { a: "dash", svc: "dashboard", name: "Dashboard", img: "dashboard", price: "€997" },
+    ],
+  },
 ];
-/** Order of the hover pictures in the Tarieven feature card. */
-const PRICE_MEDIA = ["strategy", "legal", "brand", "custom", "shopify", "sea", "sma", "aia", "smm", "email", "video", "ugc", "dash"];
 
 const navLink = { color: "#0E1116", textDecoration: "none", padding: "12px 12px", fontWeight: "500" };
 const ddLink = { ...navLink, display: "inline-flex", alignItems: "center", gap: "8px" };
@@ -341,27 +361,31 @@ export function Header() {
                     {t("Plan je groeigesprek")}
                     <Arrow className="" />
                   </a>
-                  {PRICE_MEDIA.map((a) => {
-                    const [, svc, name, img] = PRICES.find((p) => p[0] === a)!;
-                    return (
-                      <div key={svc} className="nav-dd-media" data-svc={svc} aria-hidden="true">
-                        <img src={`/media/nav/${img}.webp`} alt="" loading="lazy" decoding="async" />
-                        <span className="nav-dd-media-label">{t(name)}</span>
-                      </div>
-                    );
-                  })}
+                  {PRICE_GROUPS.flatMap((g) => g.items).map((p) => (
+                    <div key={p.svc} className="nav-dd-media" data-svc={p.svc} aria-hidden="true">
+                      <img src={`/media/nav/${p.img}.webp`} alt="" loading="lazy" decoding="async" />
+                      <span className="nav-dd-media-label">{t(p.name)}</span>
+                    </div>
+                  ))}
                 </div>
-                <div className="nav-dd-grid">
-                  {PRICES.map(([a, svc, name, , price]) => (
-                    <a key={svc} href={href("Tarieven", a)} className="nav-dd-link" data-svc={svc}>
-                      <span className="nav-dd-name">
-                        {t(name)}
-                        <Arrow className="nav-dd-arrow" />
+                <div className="nav-dd-grid nav-dd-groups">
+                  {PRICE_GROUPS.map((g) => (
+                    <div key={g.label} className="nav-dd-group" role="group" aria-label={ta(g.label)}>
+                      <span className="nav-dd-group-label" aria-hidden="true">
+                        {t(g.label)}
                       </span>
-                      <span className="nav-dd-desc">
-                        {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t(price)}</strong> {t("ex. btw")}
-                      </span>
-                    </a>
+                      {g.items.map((p) => (
+                        <a key={p.svc} href={p.page ? href(p.page, p.a) : href("Tarieven", p.a)} className="nav-dd-link" data-svc={p.svc}>
+                          <span className="nav-dd-name">
+                            {t(p.name)}
+                            <Arrow className="nav-dd-arrow" />
+                          </span>
+                          <span className="nav-dd-desc">
+                            {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t(p.price)}</strong> {t("ex. btw")}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
                   ))}
                 </div>
               </div>
