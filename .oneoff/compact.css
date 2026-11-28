@@ -1,0 +1,9 @@
+/* Compact: groups flow next to each other, smaller chips */
+@media (min-width: 721px){
+  .tfc-row{display:flex !important;flex-wrap:wrap;justify-content:center;gap:20px 32px !important;max-width:1180px !important}
+  .tfc-group{align-items:center;gap:8px}
+  .tfc-label{font-size:11px}
+  .tfc-chips{justify-content:center;gap:6px}
+  .tfc-chips .pj-chip{min-height:36px !important;padding:7px 14px !important;font-size:14px !important}
+  .tfc-group:first-child{flex-basis:100%}
+}
