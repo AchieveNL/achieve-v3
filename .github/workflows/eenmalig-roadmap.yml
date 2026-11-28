@@ -1,0 +1,32 @@
+name: Eenmalig - CRO roadmap
+on:
+  push:
+    branches: [cro-roadmap]
+    paths: [".github/workflows/eenmalig-roadmap.yml"]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Wijzigingen
+        run: |
+          git apply .oneoff/road.patch
+          python3 .oneoff/i18n_road.py
+      - name: Controle
+        run: |
+          rm -rf .oneoff
+          npx tsc --noEmit -p .
+      - name: Commit
+        run: |
+          git rm -q .github/workflows/eenmalig-roadmap.yml
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "CRO: Jouw eerste 12 maanden, looptijden op de pakketten, vertalingen"
+          git push
