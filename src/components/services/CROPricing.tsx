@@ -112,7 +112,7 @@ const PLANS: Plan[] = [
     name: "Basic",
     sub: "Quick Flow Scan",
     price: "€797",
-    pm: "per maand, looptijd 3 maanden, ex. btw",
+    pm: "eenmalig, ex. btw",
     who: "Een laagdrempelige analyse van je site, gericht op quick wins en zichtbare knelpunten.",
   },
   {
@@ -120,7 +120,7 @@ const PLANS: Plan[] = [
     name: "Advanced",
     sub: "Full CRO Audit",
     price: "€1.297",
-    pm: "per maand, looptijd 6 maanden, ex. btw",
+    pm: "per maand, looptijd minimaal 3 maanden, ex. btw",
     who: "Een diepgaande analyse op basis van data: hoe bezoekers je site gebruiken en waar ze afhaken.",
     feat: true,
   },
@@ -129,12 +129,12 @@ const PLANS: Plan[] = [
     name: "Premium",
     sub: "Complete CRO Analysis",
     price: "€1.797",
-    pm: "per maand, looptijd 12 maanden, ex. btw",
+    pm: "per maand, looptijd minimaal 6 maanden, ex. btw",
     who: "Een complete CRO-strategie die je hele klantreis structureel verbetert.",
   },
 ];
 
-/** "Langere samenwerking, beter resultaat" (month 1-12 timeline): per phase what happens, and per package (Basic 3, Advanced 6, Premium 12 months) whether it is included. */
+/** "Langere samenwerking, beter resultaat" (month 1-12 timeline): per phase what happens, and per package (Basic one-off, Advanced at least 3, Premium at least 6 months) whether it is included. */
 type Step = { when: string; k: string; items: [string, string][]; v: [string, string, string] };
 const IN = "Inbegrepen";
 const EXT = "Bij verlenging";
@@ -159,7 +159,7 @@ const STEPS: Step[] = [
       ["Premium:", "ook de hele customer journey en gebruikersonderzoek"],
       ["", "Verbetervoorstellen, op volgorde van wat het meeste oplevert"],
     ],
-    v: [IN, IN, IN],
+    v: ["Oplevering", IN, IN],
   },
   {
     when: "Maand 3",
@@ -169,7 +169,7 @@ const STEPS: Step[] = [
       ["Advanced en Premium:", "de eerste A/B-tests live"],
       ["Evaluatie:", "de resultaten naast de nulmeting, en advies over het vervolg"],
     ],
-    v: ["Laatste maand", IN, IN],
+    v: [OUT, IN, IN],
   },
   {
     when: "Maand 4 t/m 6",
@@ -180,7 +180,7 @@ const STEPS: Step[] = [
       ["Premium:", "elke twee weken evalueren en bijsturen"],
       ["Maand 6:", "halfjaarevaluatie van alle resultaten"],
     ],
-    v: [OUT, "Laatste maand", IN],
+    v: [OUT, EXT, IN],
   },
   {
     when: "Maand 7 t/m 9",
@@ -190,7 +190,7 @@ const STEPS: Step[] = [
       ["", "Concurrentieanalyse: wat doen anderen in je branche beter"],
       ["", "De A/B-teststrategie bijwerken met wat we hebben geleerd"],
     ],
-    v: [OUT, EXT, IN],
+    v: [OUT, EXT, EXT],
   },
   {
     when: "Maand 10 t/m 12",
@@ -199,13 +199,13 @@ const STEPS: Step[] = [
       ["", "Wat het jaar heeft opgeleverd: conversie, omzet en kosten per klant"],
       ["", "De CRO-roadmap voor het tweede jaar"],
     ],
-    v: [OUT, EXT, "Laatste maand"],
+    v: [OUT, EXT, EXT],
   },
 ];
 const TERMS: [string, string][] = [
-  ["Basic", "3 maanden"],
-  ["Advanced", "6 maanden"],
-  ["Premium", "12 maanden"],
+  ["Basic", "eenmalig"],
+  ["Advanced", "minimaal 3 maanden"],
+  ["Premium", "minimaal 6 maanden"],
 ];
 
 /** [title, text before the info dot, info dot, text after it, included in Basic/Advanced/Premium] */
@@ -453,9 +453,6 @@ export function CROPricing({ inTarieven = false }: { inTarieven?: boolean }) {
             <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#3A4150", fontWeight: "600" }}>
               {t("Van een snelle scan op quick wins tot een complete CRO-strategie voor je hele klantreis.")}
             </p>
-            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#3A4150" }}>
-              {t("Basic kun je ook")} <strong style={{ color: "#1F246C" }}>{t("eenmalig")}</strong> {t("afnemen, als losse scan van je site.")}
-            </p>
           </div>
           <div className="tf-scroll" style={{ width: "100%", maxWidth: "1200px", margin: "0 auto", paddingTop: "16px" }}>
             <div className="tf-table tf-combo" data-sel={PLANS[tfmI].id} style={{ background: "transparent", borderRadius: "24px", overflow: "visible" }}>
@@ -605,7 +602,7 @@ export function CROPricing({ inTarieven = false }: { inTarieven?: boolean }) {
             <div className="cro-road-terms">
               {TERMS.map(([n, d]) => (
                 <span key={n} className="cro-road-plan">
-                  {t(n)} <i>{t("looptijd")} {t(d)}</i>
+                  {t(n)} <i>{d === "eenmalig" ? t(d) : <>{t("looptijd")} {t(d)}</>}</i>
                 </span>
               ))}
             </div>

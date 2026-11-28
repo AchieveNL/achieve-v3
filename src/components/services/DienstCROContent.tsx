@@ -273,7 +273,7 @@ export function DienstCROContent() {
               {t("Plan je groeigesprek")}
             </a>
             <span style={{ fontSize: "15px", color: "#D5DAE3" }}>
-              <strong style={{ color: "#FFFFFF", fontWeight: "700" }}>{t("Vanaf €797")}</strong> {t("per maand, ex. btw")}
+              <strong style={{ color: "#FFFFFF", fontWeight: "700" }}>{t("Vanaf €797")}</strong> {t("ex. btw")}
             </span>
           </div>
         </div>
