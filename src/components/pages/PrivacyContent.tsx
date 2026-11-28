@@ -5,7 +5,7 @@ import { Accent } from "@/components/ui/Accent";
 import { privacySections, privacyUpdated, privacyLeading } from "@/data/privacy";
 
 export function PrivacyContent() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   const { locale } = useTr();
   const h = {
@@ -53,7 +53,7 @@ export function PrivacyContent() {
               <span className="grad-text">{t("verklaring.")}</span>
             </Accent>
           </h1>
-          <p style={{ margin: "0", fontSize: "15px", fontWeight: "600", color: "#5A6273" }}>{t(privacyUpdated)}</p>
+          <p style={{ margin: "0", fontSize: "15px", fontWeight: "600", color: "#5A6273" }}>{lk(t(privacyUpdated))}</p>
           <nav
             aria-label={ta("Juridische pagina's")}
             style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "12px", paddingTop: "12px" }}
@@ -170,7 +170,7 @@ export function PrivacyContent() {
                   lineHeight: "1.5",
                 }}
               >
-                {t(privacyLeading)}
+                {lk(t(privacyLeading))}
               </p>
             )}
             {privacySections.map((sec, i) => (
@@ -202,14 +202,14 @@ export function PrivacyContent() {
                 {sec.blocks.map((bl, j) =>
                   "p" in bl ? (
                     <p key={j} style={{ margin: "0", fontSize: "17px", lineHeight: "1.75", color: "#3A4150" }}>
-                      {t(bl.p)}
+                      {lk(t(bl.p))}
                     </p>
                   ) : (
                     <ul key={j} style={{ margin: "0", padding: "0 0 0 20px", display: "flex", flexDirection: "column", gap: "10px" }}>
                       {bl.list.map((it, k) => (
                         <li key={k} style={{ fontSize: "17px", lineHeight: "1.7", color: "#3A4150" }}>
-                          {it.b && <strong style={{ color: "#1F246C", fontWeight: "600" }}>{t(it.b)} </strong>}
-                          {t(it.text)}
+                          {it.b && <strong style={{ color: "#1F246C", fontWeight: "600" }}>{lk(t(it.b))} </strong>}
+                          {lk(t(it.text))}
                         </li>
                       ))}
                     </ul>

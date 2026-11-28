@@ -8,7 +8,7 @@ import { Tip } from "@/components/ui/Tip";
 import { AIAPricing } from "@/components/services/AIAPricing";
 
 export function DienstAIAContent() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // "Op deze pagina": sticks under the header and highlights the section you are reading.
   const jumpRef = useRef<HTMLElement>(null);
@@ -194,7 +194,7 @@ export function DienstAIAContent() {
               {t("/")}
             </span>{" "}
             <span aria-current="page" translate="no" style={{ color: "#FFFFFF", fontWeight: "600" }}>
-              {"AI Advertising"}
+              {"AI-native advertising"}
             </span>
           </nav>
         </div>
@@ -260,7 +260,7 @@ export function DienstAIAContent() {
             </Accent>
           </h1>
           <p style={{ margin: "0", maxWidth: "640px", fontSize: "20px", lineHeight: "1.55", color: "#FFFFFF" }}>
-            {t("Met AI Advertising adverteer je in ChatGPT. Je verschijnt in het gesprek op het moment dat iemand vraagt naar wat jij aanbiedt.")}
+            {lk(t("Met AI-native advertising adverteer je in ChatGPT. Je verschijnt in het gesprek op het moment dat iemand vraagt naar wat jij aanbiedt."))}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 28px" }}>
             <a
@@ -770,7 +770,7 @@ export function DienstAIAContent() {
                 letterSpacing: "-0.025em",
               }}
             >
-              {t("AI advertising in")}{" "}
+              {t("AI-native advertising in")}{" "}
               <Accent from="#8639FA" to="#0F8AE5">
                 <span
                   className="grad-text"
@@ -831,8 +831,8 @@ export function DienstAIAContent() {
                   ["Afrekenen", "Per klik of per 1.000 vertoningen"],
                 ].map(([k, v]) => (
                   <Fragment key={k}>
-                    <dt style={{ fontWeight: "600", color: "#E6E9F8" }}>{t(k)}</dt>
-                    <dd style={{ margin: "0", fontWeight: "700" }}>{t(v)}</dd>
+                    <dt style={{ fontWeight: "600", color: "#E6E9F8" }}>{lk(t(k))}</dt>
+                    <dd style={{ margin: "0", fontWeight: "700" }}>{lk(t(v))}</dd>
                   </Fragment>
                 ))}
               </dl>

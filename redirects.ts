@@ -93,14 +93,17 @@ function forLocale(nl: boolean): Redirect[] {
   return out.map((x) => (nl ? x : { ...x, destination: loc("en", x.destination) })).filter((x) => x.source !== x.destination);
 }
 
-// Strategy was renamed Brand Strategy on 24 Oct 2026: its old new-site address points to the new one in every language.
-const renamed: Redirect[] = (["nl", "en", "es", "fr", "de", "pl", "tr", "ar"] as Locale[]).flatMap((l) =>
-  l === "nl"
-    ? [r("/diensten/strategy", "/diensten/brand-strategy")]
-    : [
-        r(`/${l}/diensten/strategy`, loc(l, `/${l}/diensten/brand-strategy`)),
-        r(loc(l, `/${l}/diensten/strategy`), loc(l, `/${l}/diensten/brand-strategy`)),
-      ],
+// Renamed services: the old new-site address points to the new one in every language.
+// Strategy became Brand Strategy (24 Oct 2026), AI Advertising became AI-native advertising (28 Nov 2026).
+const renamed: Redirect[] = [
+  ["strategy", "brand-strategy"],
+  ["ai-advertising", "ai-native-advertising"],
+].flatMap(([from, to]) =>
+  (["nl", "en", "es", "fr", "de", "pl", "tr", "ar"] as Locale[]).flatMap((l) =>
+    l === "nl"
+      ? [r(`/diensten/${from}`, `/diensten/${to}`)]
+      : [r(`/${l}/diensten/${from}`, loc(l, `/${l}/diensten/${to}`)), r(loc(l, `/${l}/diensten/${from}`), loc(l, `/${l}/diensten/${to}`))],
+  ),
 );
 
 // Old addresses Google still reported as 404 (Search Console, 9 Nov 2026).

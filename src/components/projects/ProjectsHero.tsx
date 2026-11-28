@@ -11,7 +11,7 @@ const SHOW = 6;
 import { LazyVideo } from "@/components/ui/LazyVideo";
 
 export function ProjectsHero() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Full-screen slides of recent projects; every 6 s the next one wipes in. Thumbnails pick a slide.
   const { paused, toggle } = useMotion();
@@ -130,7 +130,7 @@ export function ProjectsHero() {
                         color: "rgba(255, 255, 255, 0.14)",
                       }}
                     >
-                      {t(String(hh.initials))}
+                      {lk(t(String(hh.initials)))}
                     </span>
                   </>
                 )}
@@ -247,7 +247,7 @@ export function ProjectsHero() {
             }}
           >
             <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.12em", textTransform: "uppercase", color: "#FAE84E" }}>
-              {t(String(h.heroSector))}
+              {lk(t(String(h.heroSector)))}
             </span>
             <h1
               aria-live="polite"
@@ -267,7 +267,7 @@ export function ProjectsHero() {
               {t(String(h.heroName))}
             </h1>
             <p style={{ margin: "0 auto", maxWidth: "620px", fontSize: "20px", lineHeight: "1.55", color: "#FFFFFF" }}>
-              {t(String(h.heroSub))}
+              {lk(t(String(h.heroSub)))}
             </p>
           </div>
         </div>

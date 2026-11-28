@@ -7,7 +7,7 @@ import { Accent } from "@/components/ui/Accent";
 import { Tip } from "@/components/ui/Tip";
 
 export function DienstSEAContent() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // "Op deze pagina": sticks under the header and highlights the section you are reading.
   const jumpRef = useRef<HTMLElement>(null);
@@ -318,7 +318,7 @@ export function DienstSEAContent() {
             </Accent>
           </h1>
           <p style={{ margin: "0", maxWidth: "640px", fontSize: "20px", lineHeight: "1.55", color: "#FFFFFF" }}>
-            {t("Met Search Engine Advertising adverteer je in Google. Je verschijnt op het moment dat iemand zoekt naar wat jij aanbiedt.")}
+            {lk(t("Met Search Engine Advertising adverteer je in Google. Je verschijnt op het moment dat iemand zoekt naar wat jij aanbiedt."))}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 28px" }}>
             <a

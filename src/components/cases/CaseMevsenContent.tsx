@@ -11,7 +11,7 @@ import { LazyVideo } from "@/components/ui/LazyVideo";
 export function CaseMevsenContent() {
   // Hero photo (the LCP image): fetch it right away.
   preload("/media/projects/mevsen-01.webp", { as: "image", fetchPriority: "high", imageSrcSet: srcSet("/media/projects/mevsen-01.webp"), imageSizes: IMG_SIZES });
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Photo slider and media carousel are click-through.
   const [csI, setCsI] = useState(0);
@@ -539,7 +539,7 @@ export function CaseMevsenContent() {
                   whiteSpace: "nowrap",
                 }}
               >
-                {t(String(h.csCounter))}
+                {lk(t(String(h.csCounter)))}
               </span>
               <button
                 type="button"

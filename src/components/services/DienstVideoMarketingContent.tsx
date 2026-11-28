@@ -7,7 +7,7 @@ import { Accent } from "@/components/ui/Accent";
 import { Tip } from "@/components/ui/Tip";
 
 export function DienstVideoMarketingContent() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // "Op deze pagina": sticks under the header and highlights the section you are reading.
   const jumpRef = useRef<HTMLElement>(null);
@@ -318,9 +318,9 @@ export function DienstVideoMarketingContent() {
             </Accent>
           </h1>
           <p style={{ margin: "0", maxWidth: "640px", fontSize: "20px", lineHeight: "1.55", color: "#FFFFFF" }}>
-            {t(
+            {lk(t(
               "Met Video Marketing maken we video's die jouw verhaal vertellen. Wij bedenken het idee, schrijven het script en filmen met onze cameraploeg bij jou op locatie.",
-            )}
+            ))}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 28px" }}>
             <a
@@ -995,7 +995,7 @@ export function DienstVideoMarketingContent() {
                 </span>
               </div>
               <span style={{ fontSize: "13px", lineHeight: "1.5", color: "#E6E9F8" }}>
-                {t("Bron: Wyzowl, State of Video Marketing 2026")}
+                {lk(t("Bron: Wyzowl, State of Video Marketing 2026"))}
               </span>
             </div>
           </div>
@@ -1283,9 +1283,9 @@ export function DienstVideoMarketingContent() {
                 {t("Eén opname, veel meer content")}
               </h3>
               <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#3A4150" }}>
-                {t(
+                {lk(t(
                   "Het beeldmateriaal zetten we ook in voor je andere kanalen, zoals social media management en social media advertising.",
-                )}
+                ))}
               </p>
             </li>
           </ul>

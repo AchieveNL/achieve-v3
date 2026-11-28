@@ -58,7 +58,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
         img: "email-marketing",
         tip: "Flow: een reeks e-mails die automatisch verstuurd wordt na een actie, zoals een aankoop of inschrijving.",
       },
-      { page: "DienstCRO", svc: "cro", name: "Conversion Rate Optimization", desc: "Meer klanten uit je bezoekers", img: "web-development" },
+      { page: "DienstCRO", svc: "cro", name: "Conversion Rate Optimization", desc: "Meer klanten uit je bezoekers", img: "cro" },
       { page: "DienstDashboard", svc: "dashboard", name: "Dashboard", desc: "Al je resultaten in één overzicht", img: "dashboard" },
     ],
   },

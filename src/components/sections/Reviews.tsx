@@ -7,7 +7,7 @@ import { reviewCards, reviewLinks, reviews, tagColor } from "@/data/reviews";
 import { Accent } from "@/components/ui/Accent";
 
 export function Reviews() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   const revTrackRef = useRef<HTMLDivElement>(null);
   const revTrack2Ref = useRef<HTMLDivElement>(null);
@@ -351,12 +351,12 @@ export function Reviews() {
                 >
                   {t(String(h.revName))}
                 </h3>
-                <span style={{ fontSize: "16px", color: "#8639FA" }}>{t(String(h.revRole))}</span>
+                <span style={{ fontSize: "16px", color: "#8639FA" }}>{lk(t(String(h.revRole)))}</span>
               </div>
               <span role="img" aria-label={ta("5 van 5 sterren")} style={{ fontSize: "20px", letterSpacing: "2px", color: "#F2C811" }}>
                 {t("★★★★★")}
               </span>
-              <p style={{ margin: "0", fontSize: "18px", lineHeight: "34px", color: "#3A4150" }}>{t(String(h.revQuote))}</p>
+              <p style={{ margin: "0", fontSize: "18px", lineHeight: "34px", color: "#3A4150" }}>{lk(t(String(h.revQuote)))}</p>
               <a
                 className="feat-link"
                 href={h.revLink}
