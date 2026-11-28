@@ -91,3 +91,10 @@
 .aia-list{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55;color:#3A4150}
 .aia-list li::marker{color:#8639FA}
 .aia-list strong{color:#1F246C;font-weight:600}
+
+/* Service chips grouped like the Diensten menu */
+.tfc-group{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.tfc-label{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#8639FA}
+.tfc-chips{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width: 1024px){.tfc-row{grid-template-columns:1fr !important;gap:24px !important}}
+@media (max-width: 720px){.tfc-row{display:flex !important;gap:12px !important}.tfc-group,.tfc-chips{display:contents}.tfc-label{display:none}}

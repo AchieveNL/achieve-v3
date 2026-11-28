@@ -14,24 +14,26 @@ export function TarievenContent() {
   const { t, ta, href } = useTr();
 
   // Price list: chips pick a service; only that table is shown. On phones the plans are a swipeable row.
+  // Grouped like the Diensten menu; g = group index in SVC_GROUPS.
   const SVCS = [
-    { id: "strategy", name: "Brand Strategy", sub: "Positionering en merkrichting", price: "€1.747" },
-    { id: "legal", name: "Legal", sub: "Algemene voorwaarden en contracten", price: "€197" },
-    { id: "brand", name: "Brand Book", sub: "Huisstijl vastgelegd in één boek", price: "€1.497" },
-    { id: "custom", name: "Custom website", sub: "Websites en webshops die converteren", price: "€4.497" },
-    { id: "shopify", name: "Shopify webshop", sub: "Websites en webshops die converteren", price: "€4.497" },
-    { id: "hosting", name: "Hosting", sub: "Snelle en veilige hosting", price: "€10,99" },
-    { id: "onderhoud", name: "Onderhoud", sub: "Je website altijd up-to-date", price: "€100" },
-    { id: "email", name: "Email Marketing", sub: "Nieuwsbrieven en automatische flows", price: "€997" },
-    { id: "ugc", name: "UGC Marketing", sub: "Echte content van echte mensen", price: "€997" },
-    { id: "video", name: "Video Marketing", sub: "Video's die je verhaal vertellen", price: "€1.447" },
-    { id: "sea", name: "Search Engine Advertising", sub: "Gevonden worden in Google", price: "€1.197" },
-    { id: "sma", name: "Social Media Advertising", sub: "Advertenties op Meta, TikTok en LinkedIn", price: "€897" },
-    { id: "aia", name: "AI-native advertising", sub: "Advertenties in ChatGPT", price: "€999" },
-    { id: "conversion-rate-optimization", name: "Conversion Rate Optimization", sub: "Meer klanten uit je bezoekers", price: "€797" },
-    { id: "smm", name: "Social Media Management", sub: "Content en community op je kanalen", price: "€497" },
-    { id: "dash", name: "Dashboard", sub: "Al je resultaten in één overzicht", price: "€997" },
+    { g: 0, id: "strategy", name: "Brand Strategy", sub: "Positionering en merkrichting", price: "€1.747" },
+    { g: 0, id: "brand", name: "Brand Book", sub: "Huisstijl vastgelegd in één boek", price: "€1.497" },
+    { g: 0, id: "legal", name: "Legal", sub: "Algemene voorwaarden en contracten", price: "€197" },
+    { g: 0, id: "custom", name: "Custom website", sub: "Websites en webshops die converteren", price: "€4.497" },
+    { g: 0, id: "shopify", name: "Shopify webshop", sub: "Websites en webshops die converteren", price: "€4.497" },
+    { g: 0, id: "hosting", name: "Hosting", sub: "Snelle en veilige hosting", price: "€10,99" },
+    { g: 0, id: "onderhoud", name: "Onderhoud", sub: "Je website altijd up-to-date", price: "€100" },
+    { g: 1, id: "video", name: "Video Marketing", sub: "Video's die je verhaal vertellen", price: "€1.447" },
+    { g: 1, id: "ugc", name: "UGC Marketing", sub: "Echte content van echte mensen", price: "€997" },
+    { g: 1, id: "smm", name: "Social Media Management", sub: "Content en community op je kanalen", price: "€497" },
+    { g: 2, id: "sea", name: "Search Engine Advertising", sub: "Gevonden worden in Google", price: "€1.197" },
+    { g: 2, id: "sma", name: "Social Media Advertising", sub: "Advertenties op Meta, TikTok en LinkedIn", price: "€897" },
+    { g: 2, id: "aia", name: "AI-native advertising", sub: "Advertenties in ChatGPT", price: "€999" },
+    { g: 3, id: "email", name: "Email Marketing", sub: "Nieuwsbrieven en automatische flows", price: "€997" },
+    { g: 3, id: "conversion-rate-optimization", name: "Conversion Rate Optimization", sub: "Meer klanten uit je bezoekers", price: "€797" },
+    { g: 3, id: "dash", name: "Dashboard", sub: "Al je resultaten in één overzicht", price: "€997" },
   ];
+  const SVC_GROUPS = ["Merk en website", "Content en social", "Adverteren", "Converteren en meten"];
   const [sel, setSel] = useState("sea");
   const tfResRef = useRef<HTMLDivElement>(null);
   const tfcRowRef = useRef<HTMLDivElement>(null);
@@ -112,6 +114,7 @@ export function TarievenContent() {
         color: on ? "#FFFFFF" : "#1F246C",
         border: on ? "#1F246C" : "#D5DAE3",
         pick: pickSvc(x.id),
+        group: x.g,
       };
     }),
     tfIsSea: sel === "sea",
@@ -367,9 +370,15 @@ export function TarievenContent() {
             aria-label={ta("Diensten")}
             className="tfc-row"
             ref={tfcRowRef}
-            style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "12px", maxWidth: "1040px" }}
+            style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "32px 40px", maxWidth: "1040px", width: "100%" }}
           >
-            {h.tfChips.map((c, c_i) => (
+            {SVC_GROUPS.map((g, g_i) => (
+              <div key={g} className="tfc-group" role="group" aria-label={ta(g)}>
+                <span className="tfc-label" aria-hidden="true">
+                  {t(g)}
+                </span>
+                <div className="tfc-chips">
+            {h.tfChips.filter((c) => c.group === g_i).map((c, c_i) => (
               <Fragment key={c_i}>
                 <button
                   type="button"
@@ -394,6 +403,9 @@ export function TarievenContent() {
                   {c.label}
                 </button>
               </Fragment>
+            ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
