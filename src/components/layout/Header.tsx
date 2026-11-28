@@ -34,14 +34,14 @@ const PRICE_GROUPS: { label: string; items: Price[] }[] = [
     items: [
       { a: "sea", svc: "search-engine-advertising", name: "Search Engine Advertising", img: "search-engine-advertising", price: "€1.197" },
       { a: "sma", svc: "social-media-advertising", name: "Social Media Advertising", img: "social-media-advertising", price: "€897" },
-      { a: "aia", svc: "ai-advertising", name: "AI Advertising", img: "ai-advertising", price: "€999" },
+      { a: "aia", svc: "ai-advertising", name: "AI-native advertising", img: "ai-advertising", price: "€999" },
     ],
   },
   {
     label: "Converteren en meten",
     items: [
-      { a: "pakketten", page: "DienstCRO", svc: "cro", name: "Conversion Rate Optimization", img: "web-development", price: "€797" },
       { a: "email", svc: "email-marketing", name: "Email Marketing", img: "email-marketing", price: "€997" },
+      { a: "pakketten", page: "DienstCRO", svc: "cro", name: "Conversion Rate Optimization", img: "web-development", price: "€797" },
       { a: "dash", svc: "dashboard", name: "Dashboard", img: "dashboard", price: "€997" },
     ],
   },

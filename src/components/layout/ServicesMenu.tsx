@@ -44,13 +44,12 @@ const GROUPS: { label: string; items: Item[] }[] = [
         desc: "Advertenties op Meta, TikTok en LinkedIn",
         img: "social-media-advertising",
       },
-      { page: "DienstAIA", svc: "ai-advertising", name: "AI Advertising", desc: "Advertenties in ChatGPT", img: "ai-advertising" },
+      { page: "DienstAIA", svc: "ai-advertising", name: "AI-native advertising", desc: "Advertenties in ChatGPT", img: "ai-advertising" },
     ],
   },
   {
     label: "Converteren en meten",
     items: [
-      { page: "DienstCRO", svc: "cro", name: "Conversion Rate Optimization", desc: "Meer klanten uit je bezoekers", img: "web-development" },
       {
         page: "DienstEmailMarketing",
         svc: "email-marketing",
@@ -59,6 +58,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
         img: "email-marketing",
         tip: "Flow: een reeks e-mails die automatisch verstuurd wordt na een actie, zoals een aankoop of inschrijving.",
       },
+      { page: "DienstCRO", svc: "cro", name: "Conversion Rate Optimization", desc: "Meer klanten uit je bezoekers", img: "web-development" },
       { page: "DienstDashboard", svc: "dashboard", name: "Dashboard", desc: "Al je resultaten in één overzicht", img: "dashboard" },
     ],
   },
