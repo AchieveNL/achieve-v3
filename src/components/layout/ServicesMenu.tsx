@@ -8,7 +8,7 @@ import "@/styles/nav-groups.css";
 /** One service in the dropdown: page, key for the hover picture, name, short line, picture. */
 type Item = { page: PageId; svc: string; name: string; desc: string; img: string; tip?: string };
 
-/** The services, grouped by what they do for the entrepreneur. */
+/** The services, grouped by what they do for the entrepreneur. Two groups per row: merk | content, adverteren | converteren. */
 const GROUPS: { label: string; items: Item[] }[] = [
   {
     label: "Merk en website",
@@ -64,9 +64,6 @@ const GROUPS: { label: string; items: Item[] }[] = [
   },
 ];
 
-/** Left column: groups 1-2, right column: groups 3-4. */
-const COLUMNS = [GROUPS.slice(0, 2), GROUPS.slice(2)];
-
 function Arrow({ className }: { className?: string }) {
   return (
     <svg
@@ -109,30 +106,26 @@ export function ServicesMenu() {
         ))}
       </div>
       <div className="nav-dd-grid nav-dd-groups">
-        {COLUMNS.map((col, ci) => (
-          <div key={ci} className="nav-dd-col">
-            {col.map((g) => (
-              <div key={g.label} className="nav-dd-group" role="group" aria-label={ta(g.label)}>
-                <span className="nav-dd-group-label" aria-hidden="true">
-                  {t(g.label)}
+        {GROUPS.map((g) => (
+          <div key={g.label} className="nav-dd-group" role="group" aria-label={ta(g.label)}>
+            <span className="nav-dd-group-label" aria-hidden="true">
+              {t(g.label)}
+            </span>
+            {g.items.map((it) => (
+              <a key={it.svc} href={href(it.page)} className="nav-dd-link" data-svc={it.svc}>
+                <span className="nav-dd-name">
+                  {t(it.name)}
+                  <Arrow className="nav-dd-arrow" />
                 </span>
-                {g.items.map((it) => (
-                  <a key={it.svc} href={href(it.page)} className="nav-dd-link" data-svc={it.svc}>
-                    <span className="nav-dd-name">
-                      {t(it.name)}
-                      <Arrow className="nav-dd-arrow" />
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t(it.desc)}
-                      {it.tip && (
-                        <Tip label={ta("Uitleg")} plain>
-                          {t(it.tip)}
-                        </Tip>
-                      )}
-                    </span>
-                  </a>
-                ))}
-              </div>
+                <span className="nav-dd-desc">
+                  {t(it.desc)}
+                  {it.tip && (
+                    <Tip label={ta("Uitleg")} plain>
+                      {t(it.tip)}
+                    </Tip>
+                  )}
+                </span>
+              </a>
             ))}
           </div>
         ))}
