@@ -9,7 +9,7 @@ import { Accent } from "@/components/ui/Accent";
 import { LogoMarquee } from "@/components/ui/LogoMarquee";
 
 export function ContactCta() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   const { paused, toggle } = useMotion();
   const ctaStart = Math.max(
@@ -289,14 +289,14 @@ export function ContactCta() {
                 className="cta-quote-text"
                 style={{ margin: "0", fontSize: "17px", lineHeight: "1.55", fontWeight: "500", color: "#FFFFFF" }}
               >
-                {t(String(h.ctaRevQuote))}
+                {lk(t(String(h.ctaRevQuote)))}
               </blockquote>
               <figcaption style={{ fontSize: "14px", color: "rgba(255, 255, 255, 0.85)" }}>
-                <strong style={{ color: "#FFFFFF", fontWeight: "600" }}>{t(String(h.ctaRevName))}</strong>
+                <strong style={{ color: "#FFFFFF", fontWeight: "600" }}>{lk(t(String(h.ctaRevName)))}</strong>
                 {h.ctaRevHasRole && (
                   <>
                     {" "}
-                    {t("·")} <span>{t(String(h.ctaRevRole))}</span>
+                    {t("·")} <span>{lk(t(String(h.ctaRevRole)))}</span>
                   </>
                 )}
               </figcaption>

@@ -6,11 +6,11 @@ import { Accent } from "@/components/ui/Accent";
 import { Tip } from "@/components/ui/Tip";
 
 /**
- * AI Advertising: plans (Test / Beheer / Groei), the phase table and "Goed om te weten".
+ * AI-native advertising: plans (Test / Beheer / Groei), the phase table and "Goed om te weten".
  * Used on the service page and on Tarieven (inTarieven: Tarieven spacing and ids).
  */
 export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Price plans on phones: a swipeable row of cards, centred on the selected plan (Test first).
   const tfmTrackRef = useRef<HTMLDivElement>(null);
@@ -178,24 +178,24 @@ export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
               whiteSpace: "nowrap",
             }}
           >
-            {t(p.badge)}
+            {lk(t(p.badge))}
           </span>
         )}
         <h3 className="tf-pname" style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "700", fontSize: "34px", lineHeight: "1", color: "inherit" }}>
           {t(p.id)}
         </h3>
-        <span style={{ fontSize: "14px", color: hi ? "#E6E9F8" : "#5A6273" }}>{t(p.sub)}</span>
+        <span style={{ fontSize: "14px", color: hi ? "#E6E9F8" : "#5A6273" }}>{lk(t(p.sub))}</span>
         <span
           className="tf-price"
           style={{ fontFamily: "var(--font-display)", fontWeight: "700", fontSize: "56px", lineHeight: "1", letterSpacing: "-0.02em", marginTop: "16px", color: "inherit" }}
         >
-          {t(p.price)}
+          {lk(t(p.price))}
         </span>
         <span className="tf-pm" style={{ fontSize: "14px", fontWeight: "600", color: hi ? "#E6E9F8" : "#5A6273" }}>
           {t("per maand, ex. btw")}
         </span>
         <span style={{ width: "100%", height: "1px", background: hi ? "rgba(255,255,255,.25)" : "#E4E6EA", margin: "16px 0 12px" }}></span>
-        <span style={{ fontSize: "16px", fontWeight: "700", color: "inherit" }}>{t(p.total)}</span>
+        <span style={{ fontSize: "16px", fontWeight: "700", color: "inherit" }}>{lk(t(p.total))}</span>
         <span
           style={{
             fontSize: "12px",
@@ -206,10 +206,10 @@ export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
             color: hi ? "#FFFFFF" : "#6B2BD9",
           }}
         >
-          {t(p.pill)}
+          {lk(t(p.pill))}
         </span>
         <p className="tf-who" style={{ margin: "16px 0 20px", fontSize: "15px", lineHeight: "1.55", color: hi ? "#E6E9F8" : "#5A6273" }}>
-          {t(p.who)}
+          {lk(t(p.who))}
         </p>
         <div style={{ marginTop: "auto", width: "100%" }}>
           <a
@@ -668,7 +668,7 @@ export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
                 <div key={r.k} className="tf-row" style={{ display: "grid", gridTemplateColumns: COLS, borderTop: "1px solid #E4E6EA" }}>
                   <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: "8px" }}>
                     <strong style={{ fontSize: "15px", color: r.accent ? "#8639FA" : "#1F246C" }}>
-                      {t(r.k)}
+                      {lk(t(r.k))}
                       {r.tip && <Tip label={ta("Uitleg")}>{t(r.tip)}</Tip>}
                     </strong>
                     <span style={{ fontSize: "14px", lineHeight: "1.55", color: "#3A4150" }}>{r.d}</span>
@@ -720,7 +720,7 @@ export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
                       {r.v[pi] === CHECK || r.v[pi] === DASH ? (
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
                           <strong style={{ fontSize: "15px", color: r.accent ? "#8639FA" : "#1F246C" }}>
-                            {t(r.k)}
+                            {lk(t(r.k))}
                             {r.tip && <Tip label={ta("Uitleg")}>{t(r.tip)}</Tip>}
                           </strong>
                           <span style={{ flexShrink: "0", display: "inline-flex" }}>
@@ -730,7 +730,7 @@ export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
                       ) : (
                         <>
                           <strong style={{ fontSize: "15px", color: "#1F246C" }}>
-                            {t(r.k)}
+                            {lk(t(r.k))}
                             {r.tip && <Tip label={ta("Uitleg")}>{t(r.tip)}</Tip>}
                           </strong>
                           <span style={{ fontSize: "15px", fontWeight: "700", color: "#1F246C" }}>{val(r.v[pi])}</span>
@@ -792,8 +792,8 @@ export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
               <div></div>
               {PLANS.map((p, i) => (
                 <div key={p.id} style={{ padding: "20px 12px", textAlign: "center", background: i === sel ? "#F6F2FF" : undefined }}>
-                  <span style={{ display: "block", fontFamily: "var(--font-display)", fontWeight: "700", fontSize: "18px", color: "#1F246C" }}>{t(p.id)}</span>
-                  <span style={{ display: "block", marginTop: "4px", fontSize: "13px", color: "#5A6273" }}>{t(p.phase)}</span>
+                  <span style={{ display: "block", fontFamily: "var(--font-display)", fontWeight: "700", fontSize: "18px", color: "#1F246C" }}>{lk(t(p.id))}</span>
+                  <span style={{ display: "block", marginTop: "4px", fontSize: "13px", color: "#5A6273" }}>{lk(t(p.phase))}</span>
                 </div>
               ))}
             </div>
@@ -801,14 +801,14 @@ export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
               <div key={ph.k} className="tf-row" style={{ display: "grid", gridTemplateColumns: COLS, borderTop: "1px solid #E4E6EA" }}>
                 <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: "12px" }}>
                   <strong style={{ fontSize: "15px", color: "#1F246C" }}>
-                    {t(ph.when)}
+                    {lk(t(ph.when))}
                     <span aria-hidden="true"> {t("–")} </span>
-                    <span>{t(ph.k)}</span>
+                    <span>{lk(t(ph.k))}</span>
                   </strong>
                   <ul className="aia-list">
                     {ph.items.map((it, ii) => (
                       <li key={ii}>
-                        {it[0] && <strong>{t(it[0])}</strong>} {typeof it[1] === "string" ? t(it[1]) : it[1]}
+                        {it[0] && <strong>{lk(t(it[0]))}</strong>} {typeof it[1] === "string" ? t(it[1]) : it[1]}
                       </li>
                     ))}
                   </ul>
@@ -816,7 +816,7 @@ export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
                 {ph.v.map((v, i) => (
                   <div key={i} className="tf-cell" data-plan={PLANS[i].id} style={{ ...cell(i), flexDirection: "column", gap: "8px" }}>
                     {val(v)}
-                    {ph.note && i === 0 && <span style={{ fontSize: "12px", fontWeight: "600", color: "#6B2BD9" }}>{t(ph.note)}</span>}
+                    {ph.note && i === 0 && <span style={{ fontSize: "12px", fontWeight: "600", color: "#6B2BD9" }}>{lk(t(ph.note))}</span>}
                   </div>
                 ))}
               </div>

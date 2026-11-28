@@ -7,7 +7,7 @@ import { Accent } from "@/components/ui/Accent";
 import { Tip } from "@/components/ui/Tip";
 
 export function DienstSMAContent() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // "Op deze pagina": sticks under the header and highlights the section you are reading.
   const jumpRef = useRef<HTMLElement>(null);
@@ -313,7 +313,7 @@ export function DienstSMAContent() {
             </Accent>
           </h1>
           <p style={{ margin: "0", maxWidth: "640px", fontSize: "20px", lineHeight: "1.55", color: "#FFFFFF" }}>
-            {t("Met Social Media Advertising adverteer je op social media. Je bereikt de mensen die echt bij jouw bedrijf passen.")}
+            {lk(t("Met Social Media Advertising adverteer je op social media. Je bereikt de mensen die echt bij jouw bedrijf passen."))}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 28px" }}>
             <a

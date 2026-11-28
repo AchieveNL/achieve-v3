@@ -8,8 +8,8 @@ import { ServicesMenu } from "@/components/layout/ServicesMenu";
 /** Languages in the language menu, in this order. */
 const LANGS: Locale[] = ["nl", "en", "es", "fr", "de", "pl", "tr", "ar"];
 
-/** "Tarieven" dropdown, grouped like the Diensten menu: link (pricing anchor or page), key for the hover picture, name, picture, vanaf-price. */
-type Price = { a: string; page?: "DienstCRO"; svc: string; name: string; img: string; price: string };
+/** "Tarieven" dropdown, grouped like the Diensten menu: link (pricing anchor), key for the hover picture, name, picture, vanaf-price. */
+type Price = { a: string; svc: string; name: string; img: string; price: string };
 const PRICE_GROUPS: { label: string; items: Price[] }[] = [
   {
     label: "Merk en website",
@@ -41,7 +41,7 @@ const PRICE_GROUPS: { label: string; items: Price[] }[] = [
     label: "Converteren en meten",
     items: [
       { a: "email", svc: "email-marketing", name: "Email Marketing", img: "email-marketing", price: "€997" },
-      { a: "pakketten", page: "DienstCRO", svc: "cro", name: "Conversion Rate Optimization", img: "web-development", price: "€797" },
+      { a: "conversion-rate-optimization", svc: "cro", name: "Conversion Rate Optimization", img: "cro", price: "€797" },
       { a: "dash", svc: "dashboard", name: "Dashboard", img: "dashboard", price: "€997" },
     ],
   },
@@ -375,7 +375,7 @@ export function Header() {
                         {t(g.label)}
                       </span>
                       {g.items.map((p) => (
-                        <a key={p.svc} href={p.page ? href(p.page, p.a) : href("Tarieven", p.a)} className="nav-dd-link" data-svc={p.svc}>
+                        <a key={p.svc} href={href("Tarieven", p.a)} className="nav-dd-link" data-svc={p.svc}>
                           <span className="nav-dd-name">
                             {t(p.name)}
                             <Arrow className="nav-dd-arrow" />

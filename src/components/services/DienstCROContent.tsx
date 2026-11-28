@@ -1,13 +1,12 @@
 "use client";
 
 import { useTr } from "@/i18n/I18nProvider";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Reviews } from "@/components/sections/Reviews";
 import { Accent } from "@/components/ui/Accent";
 import { Tip } from "@/components/ui/Tip";
+import { CROPricing } from "@/components/services/CROPricing";
 
-/* Styles that repeat on this page (same values as the design canvas, DienstCRO.dc.html). */
-const srOnly: CSSProperties = { position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" };
 const h2Light: CSSProperties = {
   margin: "0",
   color: "#1F246C",
@@ -29,7 +28,6 @@ const secLight: CSSProperties = { background: "#F2F8FE", padding: "112px 40px 11
 const secWhite: CSSProperties = { background: "#FFFFFF", padding: "112px 40px 112px" };
 const wrap: CSSProperties = { maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" };
 const head: CSSProperties = { display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" };
-const headCenter: CSSProperties = { display: "flex", flexDirection: "column", alignItems: "center", gap: "16px", textAlign: "center" };
 const lead: CSSProperties = { margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#3A4150", maxWidth: "720px" };
 const kicker: CSSProperties = { fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: "#FAE84E" };
 const card: CSSProperties = { background: "#FFFFFF", borderRadius: "20px", padding: "32px", display: "flex", flexDirection: "column", gap: "12px" };
@@ -49,185 +47,8 @@ const CAL = "https://calendly.com/vrijblijvendgesprek/";
 
 /* Price table */
 const row: CSSProperties = { display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) repeat(3, minmax(0, 1fr))", borderTop: "1px solid #E4E6EA" };
-const cellBase: CSSProperties = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  textAlign: "center",
-  padding: "20px 12px",
-  fontSize: "14px",
-  fontWeight: "600",
-  color: "#1F246C",
-};
-const cellSide: CSSProperties = { borderLeft: "1px solid #E4E6EA", ...cellBase };
-const cellMid: CSSProperties = { ...cellBase, background: "#F6F2FF" };
-const checkDot = (size: string): CSSProperties => ({
-  width: size,
-  height: size,
-  borderRadius: "50%",
-  background: "#EFE8FD",
-  color: "#8639FA",
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-});
-const planHead: CSSProperties = {
-  position: "relative",
-  borderRadius: "24px 24px 0 0",
-  padding: "40px 24px 28px",
-  boxSizing: "border-box",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  textAlign: "center",
-  gap: "8px",
-};
-const planLight: CSSProperties = { ...planHead, background: "#FFFFFF", color: "#1F246C" };
-const planFeat: CSSProperties = { ...planHead, background: "linear-gradient(160deg, #8639FA 0%, #0F8AE5 100%)", color: "#FFFFFF" };
-const planName: CSSProperties = { margin: "0", fontFamily: "var(--font-display)", fontWeight: "700", fontSize: "34px", lineHeight: "1", color: "inherit" };
-const planPrice: CSSProperties = {
-  fontFamily: "var(--font-display)",
-  fontWeight: "700",
-  fontSize: "56px",
-  lineHeight: "1",
-  letterSpacing: "-0.02em",
-  marginTop: "16px",
-  color: "inherit",
-};
-const planBtn: CSSProperties = {
-  textDecoration: "none",
-  padding: "16px 20px",
-  borderRadius: "8px",
-  fontWeight: "700",
-  fontSize: "16px",
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "100%",
-  boxSizing: "border-box",
-};
-const mRow: CSSProperties = { padding: "16px 24px", borderTop: "1px solid #E4E6EA", display: "flex", flexDirection: "column", gap: "4px" };
-const mDesc: CSSProperties = { fontSize: "13px", lineHeight: "1.55", color: "#5A6273" };
-const navBtn: CSSProperties = {
-  width: "44px",
-  height: "44px",
-  borderRadius: "50%",
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  cursor: "pointer",
-  padding: "0",
-  border: "1px solid #1F246C",
-  background: "transparent",
-  color: "#1F246C",
-};
 
 type Plan = { id: "Basic" | "Standard" | "Premium"; name: string; sub: string; price: string; pm: string; who: string; feat?: boolean };
-const PLANS: Plan[] = [
-  {
-    id: "Basic",
-    name: "Basic",
-    sub: "Quick Flow Scan",
-    price: "€797",
-    pm: "eenmalig of per maand, ex. btw",
-    who: "Een laagdrempelige analyse van je site, gericht op quick wins en zichtbare knelpunten.",
-  },
-  {
-    id: "Standard",
-    name: "Advanced",
-    sub: "Full CRO Audit",
-    price: "€1.297",
-    pm: "per maand, ex. btw",
-    who: "Een diepgaande analyse op basis van data: hoe bezoekers je site gebruiken en waar ze afhaken.",
-    feat: true,
-  },
-  {
-    id: "Premium",
-    name: "Premium",
-    sub: "Complete CRO Analysis",
-    price: "€1.797",
-    pm: "per maand, ex. btw",
-    who: "Een complete CRO-strategie die je hele klantreis structureel verbetert.",
-  },
-];
-
-/** [title, text before the info dot, info dot, text after it, included in Basic/Advanced/Premium] */
-type Feature = [string, string, string | null, string | null, [boolean, boolean, boolean]];
-const FEATURES: Feature[] = [
-  [
-    "Quick-win-analyse",
-    "Visuele analyse van je belangrijkste pagina’s | Gebruikerservaring op desktop en mobiel | Analyse van CTA’s, navigatie en formulieren",
-    "CTA (call-to-action): een knop of link die de bezoeker vraagt iets te doen, zoals ‘Plan je groeigesprek’.",
-    "| Beoordeling van de websitestructuur",
-    [true, true, true],
-  ],
-  [
-    "Verbetervoorstellen",
-    "Directe conversieknelpunten in kaart | Concrete optimalisatievoorstellen | Maandelijkse rapportage met geprioriteerde verbeterpunten",
-    null,
-    null,
-    [true, true, true],
-  ],
-  [
-    "Data en gedrag",
-    "Uitgebreide UX/UI-analyse | Heatmapanalyse",
-    "Heatmap: een kaart van waar bezoekers klikken en scrollen. UX/UI: hoe je site werkt en eruitziet voor bezoekers. GA4: Google Analytics 4, waarmee je meet wat bezoekers op je site doen.",
-    "| Analyse van sessie-opnames | GA4-data-analyse",
-    [false, true, true],
-  ],
-  [
-    "Afhaakmomenten en koopbarrières",
-    "Analyse van de conversiefunnel en uitstapmomenten",
-    "Conversiefunnel: de stappen die een bezoeker zet tot een aankoop of aanvraag, en waar hij onderweg afhaakt.",
-    "| Onderzoek naar vertrouwen, overtuigingskracht en koopbarrières",
-    [false, true, true],
-  ],
-  [
-    "Testen en evalueren",
-    "A/B-testvoorstellen",
-    "A/B-test: twee versies van een pagina tegelijk tonen en meten welke beter werkt.",
-    "| Evaluatie van doorgevoerde optimalisaties",
-    [false, true, true],
-  ],
-  [
-    "Klantreis en onderzoek",
-    "Uitgebreide customer journey-analyse",
-    "Customer journey: alle stappen die een bezoeker zet, van eerste bezoek tot aankoop of aanvraag.",
-    "| Verdiepend gebruikersonderzoek | Analyse van verschillende bezoekerssegmenten | Concurrentieanalyse en benchmarking",
-    [false, false, true],
-  ],
-  [
-    "Doorlopend testen",
-    "Doorlopende A/B-teststrategie | Analyse en evaluatie van testresultaten | Uitgebreide UX/UI-verbetervoorstellen",
-    null,
-    null,
-    [false, false, true],
-  ],
-  ["Strategie en bijsturing", "Strategische CRO-roadmap | Tweewekelijkse evaluatie en bijsturing", null, null, [false, false, true]],
-];
-
-const FAQ: [string, string][] = [
-  [
-    "Meet je al wat je bezoekers doen?",
-    "Dan kijken we eerst naar wat je al hebt: je analytics, eerdere tests en je belangrijkste pagina’s. Daarna krijg je van ons een voorstel: welk pakket bij je past en wat we als eerste testen. Meet je nog niets? Dan richten we de meting samen met jou in.",
-  ],
-  [
-    "Wat we van jou nodig hebben",
-    "Toegang tot je website of webshop en tot je analytics, zodat we de meting goed kunnen inrichten. Of je genoeg bezoekers hebt om betrouwbaar te testen, bekijken we samen in het groeigesprek. En jouw kennis van je klanten: daar beginnen we mee.",
-  ],
-  [
-    "Wat er niet in zit",
-    "Bezoekers naar je site halen: daarvoor hebben we Search Engine Advertising en Social Media Advertising. Ook werk dat niet in de roadmap staat, zoals een nieuwe website bouwen, valt erbuiten. Dat kan wel als meerwerk voor €130 per uur of via onze andere diensten, altijd pas na jouw akkoord.",
-  ],
-  [
-    "Webshop of dienstverlener",
-    "Allebei. Bij een webshop testen we vooral productpagina’s, winkelwagen en afrekenen. Bij een dienstverlener vooral je landingspagina’s en formulieren. Waar de meeste winst zit, bepalen we in de analyse.",
-  ],
-  [
-    "Na afloop van je pakket",
-    "Dan kies jij: doorgaan, overstappen naar een ander pakket of stoppen. Je krijgt altijd een overzicht van alle analyses, tests en wat we hebben doorgevoerd.",
-  ],
-];
 
 const BARS: [string, number][] = [
   ["Extra kosten te hoog", 40],
@@ -244,14 +65,6 @@ const TEAM: [string, string, CSSProperties][] = [
   ["abdelmonim", "#E3F1FD", { position: "absolute", left: "-14%", top: "0", width: "128%", height: "auto" }],
   ["niek", "#FFF6C7", { position: "absolute", left: "-14%", top: "0", width: "128%", height: "auto" }],
 ];
-
-function CheckIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 12.5l4.5 4.5L19 7.5"></path>
-    </svg>
-  );
-}
 
 function ArrowIcon({ className, size = 18 }: { className?: string; size?: number }) {
   return (
@@ -273,7 +86,7 @@ function ArrowIcon({ className, size = 18 }: { className?: string; size?: number
 }
 
 export function DienstCROContent() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // "Op deze pagina": sticks under the header and highlights the section you are reading.
   const jumpRef = useRef<HTMLElement>(null);
@@ -304,134 +117,12 @@ export function DienstCROContent() {
   }, []);
 
   // Price plans on phones: a swipeable row of cards, centred on the selected plan (Advanced first).
-  const tfmTrackRef = useRef<HTMLDivElement>(null);
-  const [tfmI, setTfmI] = useState(1);
-  const tfmGo = useCallback((i: number, smooth: boolean) => {
-    const tr = tfmTrackRef.current;
-    if (!tr) return;
-    const k = Math.max(0, Math.min(tr.children.length - 1, i));
-    const c = tr.children[k] as HTMLElement | undefined;
-    if (!c) return;
-    tr.scrollTo({ left: c.offsetLeft - (tr.clientWidth - c.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
-  }, []);
-  useEffect(() => {
-    const el = tfmTrackRef.current;
-    if (!el) return;
-    tfmGo(1, false);
-    const onScroll = () => {
-      const mid = el.scrollLeft + el.clientWidth / 2;
-      let best = 0,
-        bd = Infinity;
-      Array.from(el.children).forEach((c, i) => {
-        const e = c as HTMLElement;
-        const d = Math.abs(e.offsetLeft + e.offsetWidth / 2 - mid);
-        if (d < bd) {
-          bd = d;
-          best = i;
-        }
-      });
-      setTfmI(best);
-    };
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
-  }, [tfmGo]);
-  const [tfmReq, setTfmReq] = useState({ i: 1, n: 0 });
-  useEffect(() => {
-    if (tfmReq.n > 0) tfmGo(tfmReq.i, true);
-  }, [tfmReq, tfmGo]);
 
   const jl = (id: string, label: string) => (
     <a key={id} href={`#${id}`} className={`em-jl ${act === id ? "is-on" : ""}`} aria-current={act === id}>
       {t(label)}
     </a>
   );
-  const desc = (f: Feature) =>
-    f[2] ? (
-      <>
-        {t(f[1])}
-        <Tip label={ta("Uitleg")}>{t(f[2])}</Tip> {t(f[3] ?? "")}
-      </>
-    ) : (
-      t(f[1])
-    );
-  const yes = (
-    <>
-      <span aria-hidden="true" style={checkDot("36px")}>
-        <CheckIcon />
-      </span>
-      <span className="sr-only" style={srOnly}>
-        {t("Inbegrepen")}
-      </span>
-    </>
-  );
-  const no = (
-    <>
-      <span aria-hidden="true" style={{ color: "#B8BFCC" }}>
-        {t("–")}
-      </span>
-      <span className="sr-only" style={srOnly}>
-        {t("Niet inbegrepen")}
-      </span>
-    </>
-  );
-  const planCard = (p: Plan, desktop: boolean) => (
-    <div style={{ ...(p.feat ? planFeat : planLight), ...(desktop ? { height: "100%", width: "100%" } : {}) }}>
-      {p.feat && (
-        <span
-          className="tf-badge"
-          style={{
-            position: "absolute",
-            top: "-13px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            fontSize: "11px",
-            fontWeight: "700",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "#6B2BD9",
-            background: "#FFFFFF",
-            border: "1px solid #EFE8FD",
-            padding: "4px 12px",
-            borderRadius: "999px",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {t("Aanbevolen")}
-        </span>
-      )}
-      <h3 className="tf-pname" translate="no" style={planName}>
-        {p.name}
-      </h3>
-      <span style={{ fontSize: "14px", color: p.feat ? "#E6E9F8" : "#5A6273" }}>{t(p.sub)}</span>
-      <span className="tf-price" style={planPrice}>
-        {t(p.price)}
-      </span>
-      <span className="tf-pm" style={{ fontSize: "14px", fontWeight: "600", color: p.feat ? "#E6E9F8" : "#5A6273" }}>
-        {t(p.pm)}
-      </span>
-      <span style={{ width: "100%", height: "1px", background: p.feat ? "rgba(255,255,255,.25)" : "#E4E6EA", margin: "16px 0 12px" }}></span>
-      <p className="tf-who" style={{ margin: "16px 0 20px", fontSize: "15px", lineHeight: "1.55", color: p.feat ? "#E6E9F8" : "#5A6273" }}>
-        {t(p.who)}
-      </p>
-      <div style={{ marginTop: "auto", width: "100%" }}>
-        <a
-          href={CAL}
-          target="_blank"
-          rel="noopener"
-          className={p.feat ? "tf-k4" : "k3-out"}
-          style={
-            p.feat
-              ? { ...planBtn, background: "#FFFFFF", color: "#1F246C" }
-              : { ...planBtn, background: "transparent", color: "#1F246C", border: "1px solid #1F246C" }
-          }
-        >
-          {t("Plan je groeigesprek")}
-          <ArrowIcon className={p.feat ? "tf-k4a" : undefined} />
-        </a>
-      </div>
-    </div>
-  );
-
   return (
     <>
       <section
@@ -575,7 +266,7 @@ export function DienstCROContent() {
             </Accent>
           </h1>
           <p style={{ margin: "0", maxWidth: "640px", fontSize: "20px", lineHeight: "1.55", color: "#FFFFFF" }}>
-            {t("Met Conversion Rate Optimization (CRO) worden meer van je bezoekers klant. We zoeken uit waar ze afhaken, testen verbeteringen en houden wat aantoonbaar werkt.")}
+            {lk(t("Met Conversion Rate Optimization (CRO) worden meer van je bezoekers klant. We zoeken uit waar ze afhaken, testen verbeteringen en houden wat aantoonbaar werkt."))}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 28px" }}>
             <a href={CAL} target="_blank" rel="noopener" className="glow d2" style={cta}>
@@ -655,7 +346,7 @@ export function DienstCROContent() {
             ].map(([h3, p]) => (
               <li key={h3} style={card}>
                 <h3 style={cardH3}>{t(h3)}</h3>
-                <p style={cardP}>{t(p)}</p>
+                <p style={cardP}>{lk(t(p))}</p>
               </li>
             ))}
           </ul>
@@ -699,7 +390,7 @@ export function DienstCROContent() {
             <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "24px" }}>
               {["Je aanbod en je prijs", "Wie er op je site komt", "De snelheid van je site", "Vertrouwen en reviews", "Het seizoen"].map((x) => (
                 <li key={x} style={{ paddingLeft: "20px", borderLeft: "3px solid #FAE84E", fontSize: "18px", lineHeight: "1.6", color: "#FFFFFF", fontWeight: "500" }}>
-                  {t(x)}
+                  {lk(t(x))}
                 </li>
               ))}
             </ul>
@@ -763,7 +454,7 @@ export function DienstCROContent() {
                   >
                     <path d="M4 12.5l5 5L20 6.5"></path>
                   </svg>
-                  <span>{t(x)}</span>
+                  <span>{lk(t(x))}</span>
                 </li>
               ))}
             </ul>
@@ -812,7 +503,7 @@ export function DienstCROContent() {
                   key={label}
                   style={{ display: "grid", gridTemplateColumns: "168px minmax(0, 1fr) 48px", alignItems: "center", gap: "16px", fontSize: "15px", fontWeight: "600", color: "#FFFFFF" }}
                 >
-                  <span>{t(label)}</span>
+                  <span>{lk(t(label))}</span>
                   <div style={{ height: "14px", borderRadius: "999px", background: "rgba(255, 255, 255, 0.15)", overflow: "hidden" }}>
                     <div
                       style={{
@@ -880,9 +571,9 @@ export function DienstCROContent() {
                     border: "1px solid rgba(255, 255, 255, 0.14)",
                   }}
                 >
-                  <span style={{ fontFamily: "var(--font-display)", fontWeight: "700", fontSize: "48px", lineHeight: "1", letterSpacing: "-0.02em", color: "#FAE84E" }}>{t(n)}</span>
-                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#FFFFFF" }}>{t(p)}</p>
-                  <span style={{ marginTop: "auto", fontSize: "13px", lineHeight: "1.5", color: "#C9CFF0" }}>{t(src)}</span>
+                  <span style={{ fontFamily: "var(--font-display)", fontWeight: "700", fontSize: "48px", lineHeight: "1", letterSpacing: "-0.02em", color: "#FAE84E" }}>{lk(t(n))}</span>
+                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#FFFFFF" }}>{lk(t(p))}</p>
+                  <span style={{ marginTop: "auto", fontSize: "13px", lineHeight: "1.5", color: "#C9CFF0" }}>{lk(t(src))}</span>
                 </li>
               ))}
             </ul>
@@ -902,7 +593,7 @@ export function DienstCROContent() {
                   className="grad-text"
                   style={{ ...gradDark, fontFamily: "var(--font-display)", fontWeight: "700", lineHeight: "1", letterSpacing: "-0.02em", alignSelf: "flex-start", fontSize: "52px" }}
                 >
-                  {t(n)}
+                  {lk(t(n))}
                 </span>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3A4150" }}>
                   {p ? (
@@ -917,7 +608,7 @@ export function DienstCROContent() {
                     </>
                   )}
                 </p>
-                <span style={{ marginTop: "auto", fontSize: "13px", lineHeight: "1.5", color: "#5A6273" }}>{t(src)}</span>
+                <span style={{ marginTop: "auto", fontSize: "13px", lineHeight: "1.5", color: "#5A6273" }}>{lk(t(src))}</span>
               </li>
             ))}
           </ul>
@@ -945,10 +636,10 @@ export function DienstCROContent() {
             ].map(([n, h3, p]) => (
               <li key={n} style={{ ...card, background: "#F2F8FE" }}>
                 <span className="grad-text" aria-hidden="true" style={{ ...gradDark, alignSelf: "flex-start", fontFamily: "var(--font-display)", fontWeight: "700", fontSize: "40px", lineHeight: "1" }}>
-                  {t(n)}
+                  {lk(t(n))}
                 </span>
                 <h3 style={cardH3}>{t(h3)}</h3>
-                <p style={cardP}>{t(p)}</p>
+                <p style={cardP}>{lk(t(p))}</p>
               </li>
             ))}
           </ul>
@@ -1043,7 +734,7 @@ export function DienstCROContent() {
                     </>
                   )}
                   <h3 style={{ margin: "0", color: "#FFFFFF", fontFamily: "var(--font-display)", fontWeight: "700", fontSize: "24px", lineHeight: "1.1", letterSpacing: "-0.01em" }}>{t(h3)}</h3>
-                  <p style={{ margin: "0", maxWidth: "300px", fontSize: "16px", lineHeight: "1.6", color: "#C9CFF0" }}>{t(p)}</p>
+                  <p style={{ margin: "0", maxWidth: "300px", fontSize: "16px", lineHeight: "1.6", color: "#C9CFF0" }}>{lk(t(p))}</p>
                 </li>
               ))}
             </ol>
@@ -1107,207 +798,7 @@ export function DienstCROContent() {
         </figure>
       </section>
 
-      <section id="pakketten" className="pj-wrap pj-sec" style={secLight}>
-        <div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "48px" }}>
-          <div style={headCenter}>
-            <h2 style={h2Light}>
-              {t("Kies jouw")}{" "}
-              <Accent from="#8639FA" to="#0F8AE5">
-                <span className="grad-text" style={gradDark}>
-                  {t("groeiplan.")}
-                </span>
-              </Accent>
-            </h2>
-            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#3A4150", fontWeight: "600" }}>
-              {t("Van een snelle scan op quick wins tot een complete CRO-strategie voor je hele klantreis.")}
-            </p>
-            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#3A4150" }}>
-              {t("Basic kun je ook")} <strong style={{ color: "#1F246C" }}>{t("eenmalig")}</strong> {t("afnemen, als losse scan van je site.")}
-            </p>
-          </div>
-          <div className="tf-scroll" style={{ width: "100%", maxWidth: "1200px", margin: "0 auto", paddingTop: "16px" }}>
-            <div className="tf-table tf-combo" data-sel={PLANS[tfmI].id} style={{ background: "transparent", borderRadius: "24px", overflow: "visible" }}>
-              <div className="tf-row tf-cardrow" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) repeat(3, minmax(0, 1fr))", alignItems: "stretch" }}>
-                <div></div>
-                {PLANS.map((p) => (
-                  <div key={p.id} className="tf-pcell" style={{ display: "flex" }}>
-                    {planCard(p, true)}
-                  </div>
-                ))}
-              </div>
-              {FEATURES.map((f) => (
-                <div key={f[0]} className="tf-row" style={row}>
-                  <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <strong style={{ fontSize: "15px", color: "#1F246C" }}>{t(f[0])}</strong>
-                    <span style={{ fontSize: "14px", lineHeight: "1.55", color: "#3A4150" }}>{desc(f)}</span>
-                  </div>
-                  {PLANS.map((p, i) => (
-                    <div key={p.id} className="tf-cell" data-plan={p.id} style={i === 1 ? cellMid : cellSide}>
-                      {f[4][i] ? yes : no}
-                    </div>
-                  ))}
-                </div>
-              ))}
-              <div className="tf-row" style={row}>
-                <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                  <strong style={{ fontSize: "15px", color: "#1F246C" }}>{t("Meerwerk")}</strong>
-                  <span style={{ fontSize: "14px", lineHeight: "1.55", color: "#3A4150" }}>{t("Bespreken we altijd vooraf en voeren we alleen uit na jouw akkoord.")}</span>
-                </div>
-                {PLANS.map((p, i) => (
-                  <div key={p.id} className="tf-cell" data-plan={p.id} style={i === 1 ? cellMid : cellSide}>
-                    {t("€130 p/uur")}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="tfm" style={{ display: "none", flexDirection: "column", gap: "20px", width: "100%" }}>
-            <div
-              ref={tfmTrackRef}
-              className="tfm-track"
-              dir="ltr"
-              style={{
-                display: "flex",
-                gap: "12px",
-                overflowX: "auto",
-                overflowY: "hidden",
-                scrollSnapType: "x mandatory",
-                scrollbarWidth: "none",
-                margin: "0 -20px",
-                padding: "20px 7% 8px",
-                alignItems: "flex-start",
-              }}
-            >
-              {PLANS.map((p, i) => (
-                <div
-                  key={p.id}
-                  className="tfm-slide"
-                  dir="auto"
-                  style={{
-                    flex: "0 0 86%",
-                    scrollSnapAlign: "center",
-                    boxSizing: "border-box",
-                    background: "#FFFFFF",
-                    borderRadius: "24px",
-                    display: "flex",
-                    flexDirection: "column",
-                    ...(p.feat ? { boxShadow: "0 0 0 2px #8639FA" } : {}),
-                  }}
-                >
-                  {planCard(p, false)}
-                  {FEATURES.map((f) => (
-                    <div key={f[0]} style={mRow}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
-                        <strong style={{ fontSize: "15px", color: "#1F246C" }}>{t(f[0])}</strong>
-                        {f[4][i] ? (
-                          <span style={{ flexShrink: "0", display: "inline-flex" }}>
-                            <span aria-hidden="true" style={checkDot("32px")}>
-                              <CheckIcon />
-                            </span>
-                            <span className="sr-only" style={srOnly}>
-                              {t("Inbegrepen")}
-                            </span>
-                          </span>
-                        ) : (
-                          <span style={{ flexShrink: "0", display: "inline-flex", fontSize: "18px", fontWeight: "700" }}>{no}</span>
-                        )}
-                      </div>
-                      <span style={mDesc}>{desc(f)}</span>
-                    </div>
-                  ))}
-                  <div style={mRow}>
-                    <strong style={{ fontSize: "15px", color: "#1F246C" }}>{t("Meerwerk")}</strong>
-                    <span style={{ fontSize: "15px", fontWeight: "700", color: "#1F246C" }}>{t("€130 p/uur")}</span>
-                    <span style={mDesc}>{t("Bespreken we altijd vooraf en voeren we alleen uit na jouw akkoord.")}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "16px" }}>
-              <button
-                type="button"
-                className="gal-btn"
-                aria-label={ta("Vorig pakket")}
-                onClick={() => setTfmReq((r) => ({ i: tfmI - 1, n: r.n + 1 }))}
-                style={{ ...navBtn, opacity: tfmI === 0 ? "0.35" : "1" }}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M19 12H5"></path>
-                  <path d="M11 6l-6 6 6 6"></path>
-                </svg>
-              </button>
-              <span translate="no" aria-live="polite" style={{ minWidth: "48px", textAlign: "center", fontSize: "15px", fontWeight: "600", color: "#1F246C" }}>
-                {`${tfmI + 1} / 3`}
-              </span>
-              <button
-                type="button"
-                className="gal-btn"
-                aria-label={ta("Volgend pakket")}
-                onClick={() => setTfmReq((r) => ({ i: tfmI + 1, n: r.n + 1 }))}
-                style={{ ...navBtn, opacity: tfmI === 2 ? "0.35" : "1" }}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="M13 6l6 6-6 6"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="goed-om-te-weten" className="pj-wrap pj-sec" style={secWhite}>
-        <div style={{ maxWidth: "900px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "32px" }}>
-          <div style={headCenter}>
-            <h2 style={h2Light}>
-              {t("Goed om te")}{" "}
-              <Accent from="#8639FA" to="#0F8AE5">
-                <span className="grad-text" style={gradDark}>
-                  {t("weten.")}
-                </span>
-              </Accent>
-            </h2>
-            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#3A4150" }}>{t("Duidelijkheid vooraf, zodat je precies weet waar je aan toe bent.")}</p>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-            {FAQ.map(([q, a]) => (
-              <details key={q} className="tf-faq" style={{ background: "#F2F8FE", borderRadius: "16px", padding: "0 24px" }}>
-                <summary
-                  style={{
-                    listStyle: "none",
-                    cursor: "pointer",
-                    minHeight: "60px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: "16px",
-                    fontSize: "16px",
-                    fontWeight: "600",
-                    color: "#1F246C",
-                  }}
-                >
-                  {t(q)}
-                  <svg
-                    className="tf-faq-ar"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M9 6l6 6-6 6"></path>
-                  </svg>
-                </summary>
-                <p style={{ margin: "0 0 20px", fontSize: "15px", lineHeight: "1.65", color: "#3A4150" }}>{t(a)}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CROPricing />
 
       <section id="start" className="pj-wrap cta-arrows" style={{ background: "linear-gradient(90deg, #8639FA 0%, #0F8AE5 100%)", color: "#FFFFFF", padding: "96px 40px" }}>
         <div className="pj-cta" style={{ maxWidth: "1080px", margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "24px" }}>

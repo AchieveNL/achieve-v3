@@ -10,7 +10,7 @@ import { LazyVideo } from "@/components/ui/LazyVideo";
 import { VidButton } from "@/components/ui/VidButton";
 
 export function FeaturedCase() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Featured case gallery plays by itself: 5.5 s per photo, holds on hover; segments fill up like stories.
   const GAL_MS = 5500;
@@ -186,7 +186,7 @@ export function FeaturedCase() {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  {t(String(h.galCounter))}
+                  {lk(t(String(h.galCounter)))}
                 </span>
                 <span
                   aria-live="polite"
@@ -199,7 +199,7 @@ export function FeaturedCase() {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  {t(String(h.galLabel))}
+                  {lk(t(String(h.galLabel)))}
                 </span>
                 <button
                   type="button"

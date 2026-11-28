@@ -7,7 +7,7 @@ import { Accent } from "@/components/ui/Accent";
 import { Tip } from "@/components/ui/Tip";
 
 export function DienstUGCMarketingContent() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // "Op deze pagina": sticks under the header and highlights the section you are reading.
   const jumpRef = useRef<HTMLElement>(null);
@@ -569,7 +569,7 @@ export function DienstUGCMarketingContent() {
                 </Accent>
               </h2>
               <p style={{ margin: "0", fontSize: "20px", fontWeight: "600", lineHeight: "1.45", color: "#FFFFFF" }}>
-                {t("Echte ervaringen en verhalen raken meer dan welke gelikte advertentie ook. Precies daar komt UGC marketing")}
+                {lk(t("Echte ervaringen en verhalen raken meer dan welke gelikte advertentie ook. Precies daar komt UGC marketing"))}
                 <Tip label={ta("Uitleg")} plain>
                   {t("UGC (user-generated content): video's gemaakt door echte mensen in plaats van door een reclamebureau.")}
                 </Tip>{" "}

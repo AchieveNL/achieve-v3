@@ -665,7 +665,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                       className="foot-link"
                       style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
                     >
-                      {t("AI Advertising")}
+                      {t("AI-native advertising")}
                     </a>
                   </li>
                   <li>

@@ -12,7 +12,7 @@ import { LazyVideo } from "@/components/ui/LazyVideo";
 export function CaseSharkysContent() {
   // Hero video: fetch its poster (the LCP image) right away.
   preload("/media/cases/sharkys-poster.webp", { as: "image", fetchPriority: "high", imageSrcSet: srcSet("/media/cases/sharkys-poster.webp"), imageSizes: IMG_SIZES });
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Video pause button = the site-wide animation switch; photo slider and media carousel are click-through.
   const { paused, toggle } = useMotion();
@@ -661,7 +661,7 @@ export function CaseSharkysContent() {
                   whiteSpace: "nowrap",
                 }}
               >
-                {t(String(h.mkCounter))}
+                {lk(t(String(h.mkCounter)))}
               </span>
               <button
                 type="button"

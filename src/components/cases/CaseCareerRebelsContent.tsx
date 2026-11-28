@@ -11,7 +11,7 @@ import { LazyVideo } from "@/components/ui/LazyVideo";
 export function CaseCareerRebelsContent() {
   // Hero photo (the LCP image): fetch it right away.
   preload("/media/projects/career-rebels-01.webp", { as: "image", fetchPriority: "high", imageSrcSet: srcSet("/media/projects/career-rebels-01.webp"), imageSizes: IMG_SIZES });
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Photo slider and media carousel are click-through.
   const [csI, setCsI] = useState(0);
@@ -534,9 +534,9 @@ export function CaseCareerRebelsContent() {
                 {t("Oplossing")}
               </h3>
               <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#3A4150" }}>
-                {t(
+                {lk(t(
                   "De oplossing lag in het inzetten van deze aantrekkelijke, korte video’s (shorts) in combinatie met gerichte Social Media Advertising. Door deze combinatie waren we in staat om op schaal de juiste doelgroep te bereiken en de aandacht effectief om te zetten in concrete sollicitaties.",
-                )}
+                ))}
               </p>
             </li>
             <li
@@ -577,9 +577,9 @@ export function CaseCareerRebelsContent() {
                 {t("Impact")}
               </h3>
               <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#3A4150" }}>
-                {t(
+                {lk(t(
                   "Door het runnen van Social Media Advertising via Meta Ads en het optimaliseren van de zichtbaarheid en positionering van de vacatures, hebben wij in één weekend meer dan 100 sollicitaties gegenereerd. Dit resulteerde in een sterke toename van kwalitatieve kandidaten, een kortere doorlooptijd in het wervingsproces en directe verlichting van de interne capaciteit, waardoor verdere groei sneller en efficiënter mogelijk werd.",
-                )}
+                ))}
               </p>
             </li>
           </ol>

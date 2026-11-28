@@ -880,7 +880,7 @@ export function Services() {
                     letterSpacing: "-0.02em",
                   }}
                 >
-                  {t("AI Advertising")}
+                  {t("AI-native advertising")}
                 </h3>
                 <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#3A4150" }}>
                   {t("Zichtbaar in ChatGPT, op het moment dat klanten een vraag stellen.")}
@@ -918,7 +918,7 @@ export function Services() {
                 </span>
                 <a
                   href={href("DienstAIA")}
-                  aria-label={ta("Ontdek AI Advertising")}
+                  aria-label={ta("Ontdek AI-native advertising")}
                   style={{ position: "absolute", top: "0", right: "0", bottom: "0", left: "0", borderRadius: "24px" }}
                 ></a>
               </article>

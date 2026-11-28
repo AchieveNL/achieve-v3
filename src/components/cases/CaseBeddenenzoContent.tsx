@@ -12,7 +12,7 @@ import { LazyVideo } from "@/components/ui/LazyVideo";
 export function CaseBeddenenzoContent() {
   // Hero video: fetch its poster (the LCP image) right away.
   preload("/media/projects/beddenenzo-02.webp", { as: "image", fetchPriority: "high", imageSrcSet: srcSet("/media/projects/beddenenzo-02.webp"), imageSizes: IMG_SIZES });
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Video pause button = the site-wide animation switch; photo slider and media carousel are click-through.
   const { paused, toggle } = useMotion();
@@ -706,7 +706,7 @@ export function CaseBeddenenzoContent() {
                   whiteSpace: "nowrap",
                 }}
               >
-                {t(String(h.csCounter))}
+                {lk(t(String(h.csCounter)))}
               </span>
               <button
                 type="button"

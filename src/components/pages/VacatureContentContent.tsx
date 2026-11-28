@@ -7,7 +7,7 @@ import { Accent } from "@/components/ui/Accent";
 import { JumpNav } from "@/components/ui/JumpNav";
 
 export function VacatureContentContent() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Contact/application form: native validation, then send everything (files included) to info@achieve.nl (lib/sendLead) and show the thank-you page.
   const send = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -2802,8 +2802,8 @@ export function VacatureContentContent() {
               <h3 translate="no" style={{ margin: "0", paddingRight: "48px", fontSize: "24px", fontWeight: "600", color: "#1F246C" }}>
                 {h.wbRevName}
               </h3>
-              <span style={{ fontSize: "16px", color: "#8639FA" }}>{t(String(h.wbRevRole))}</span>
-              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.8", color: "#3A4150" }}>{t(String(h.wbRevQuote))}</p>
+              <span style={{ fontSize: "16px", color: "#8639FA" }}>{lk(t(String(h.wbRevRole)))}</span>
+              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.8", color: "#3A4150" }}>{lk(t(String(h.wbRevQuote)))}</p>
             </div>
           </>
         )}

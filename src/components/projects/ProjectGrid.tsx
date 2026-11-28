@@ -11,7 +11,7 @@ import { LazyVideo } from "@/components/ui/LazyVideo";
 const ALL = [...projects].sort((a, b) => (b.year || 0) - (a.year || 0));
 
 export function ProjectGrid() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   const [flt, setFlt] = useState<string>("alle");
   const [cardGal, setCardGal] = useState<Record<string, number>>({});
@@ -74,7 +74,7 @@ export function ProjectGrid() {
               </Accent>
             </h2>
             <span aria-live="polite" style={{ fontSize: "15px", color: "#5A6273" }}>
-              {t(String(h.countLabel))}
+              {lk(t(String(h.countLabel)))}
             </span>
           </div>
           <div
@@ -263,7 +263,7 @@ export function ProjectGrid() {
                               whiteSpace: "nowrap",
                             }}
                           >
-                            {t(String(p.counter))}
+                            {lk(t(String(p.counter)))}
                           </span>
                           <button
                             type="button"
@@ -326,7 +326,7 @@ export function ProjectGrid() {
                               color: "rgba(255, 255, 255, 0.92)",
                             }}
                           >
-                            {t(String(p.initials))}
+                            {lk(t(String(p.initials)))}
                           </span>
                           <span
                             style={{
@@ -383,10 +383,10 @@ export function ProjectGrid() {
                           {t(String(p.name))}
                         </a>
                       </h3>
-                      <span style={{ fontSize: "14px", color: "#5A6273" }}>{t(String(p.sector))}</span>
+                      <span style={{ fontSize: "14px", color: "#5A6273" }}>{lk(t(String(p.sector)))}</span>
                     </div>
                     <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.4", fontWeight: "600", color: "#1F246C" }}>
-                      {t(String(p.result))}
+                      {lk(t(String(p.result)))}
                     </p>
                     <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                       <span
@@ -401,7 +401,7 @@ export function ProjectGrid() {
                         {t("Uitdaging")}
                       </span>
                       <p className="pj-challenge" style={{ margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#3A4150" }}>
-                        {t(String(p.challenge))}
+                        {lk(t(String(p.challenge)))}
                       </p>
                     </div>
                     <a

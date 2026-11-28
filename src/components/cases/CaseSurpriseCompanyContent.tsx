@@ -11,7 +11,7 @@ import { LazyVideo } from "@/components/ui/LazyVideo";
 export function CaseSurpriseCompanyContent() {
   // Hero photo (the LCP image): fetch it right away.
   preload("/media/projects/surprise-company-01.webp", { as: "image", fetchPriority: "high", imageSrcSet: srcSet("/media/projects/surprise-company-01.webp"), imageSizes: IMG_SIZES });
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Photo slider and media carousel are click-through.
   const [csI, setCsI] = useState(0);
@@ -144,7 +144,7 @@ export function CaseSurpriseCompanyContent() {
             {"Surprise Company"}
           </h1>
           <p style={{ margin: "0", maxWidth: "640px", fontSize: "20px", lineHeight: "1.55", color: "#FFFFFF" }}>
-            {t("Een complete rebranding met brand book en nieuwe website, in tien weken klaar voor de kerst")}
+            {lk(t("Een complete rebranding met brand book en nieuwe website, in tien weken klaar voor de kerst"))}
           </p>
           <span style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
 <span
@@ -495,7 +495,7 @@ export function CaseSurpriseCompanyContent() {
               </Accent>
             </h2>
             <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#3A4150" }}>
-              {t("Het nieuwe merk van Surprise Company, van brand book tot website.")}
+              {lk(t("Het nieuwe merk van Surprise Company, van brand book tot website."))}
             </p>
           </div>
           <div
@@ -601,7 +601,7 @@ export function CaseSurpriseCompanyContent() {
                   whiteSpace: "nowrap",
                 }}
               >
-                {t(String(h.csCounter))}
+                {lk(t(String(h.csCounter)))}
               </span>
               <button
                 type="button"

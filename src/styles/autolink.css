@@ -1,0 +1,4 @@
+/* Internal links in running text (service names), see src/i18n/autolink.tsx */
+.auto-link{color:inherit;font-weight:inherit;text-decoration:underline;text-decoration-color:rgba(134,57,250,0.45);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:color .2s ease,text-decoration-color .2s ease}
+.auto-link:hover,.auto-link:focus-visible{color:#8639FA;text-decoration-color:#8639FA}
+.sv-dark .auto-link:hover,.sv-dark .auto-link:focus-visible{color:#FAE84E;text-decoration-color:#FAE84E}

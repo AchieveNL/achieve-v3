@@ -74,7 +74,7 @@ const Plus = () => (
 );
 
 export function GuidePage({ g }: { g: Guide }) {
-  const { t } = useTr();
+  const { t, lk } = useTr();
   const readDone = () => {
     try {
       return localStorage.getItem(g.store) || "{}";
@@ -145,14 +145,14 @@ export function GuidePage({ g }: { g: Guide }) {
         <span className="dot" style={{ right: "30%", bottom: "18%", background: "#FAE84E", width: 6, height: 6 }} aria-hidden="true" />
         <div className="wrap">
           <div className="hero-in">
-            <p className="eyebrow">{t(g.eyebrow)}</p>
+            <p className="eyebrow">{lk(t(g.eyebrow))}</p>
             <h1>
               {t("Geef ons toegang tot")}{" "}
               <Accent from="#B48DFF" to="#5EC0FA">
                 <span className="gt3">{g.brand}</span>
               </Accent>
             </h1>
-            <p className="intro">{t(g.intro)}</p>
+            <p className="intro">{lk(t(g.intro))}</p>
             <div className="facts">
               <span className="fact">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18" /></svg>
@@ -203,7 +203,7 @@ export function GuidePage({ g }: { g: Guide }) {
                 </span>
                 <div>
                   <h3>{t(h)}</h3>
-                  <p>{t(p)}</p>
+                  <p>{lk(t(p))}</p>
                 </div>
               </div>
             ))}
@@ -211,7 +211,7 @@ export function GuidePage({ g }: { g: Guide }) {
 
           <div className="idbox">
             <div>
-              <small>{t(g.idLabel)}</small>
+              <small>{lk(t(g.idLabel))}</small>
               <div className="num">{g.id}</div>
               <p>{fill(t("Dit nummer heb je nodig in stap {n}."), { n: total })}</p>
             </div>
@@ -245,7 +245,7 @@ export function GuidePage({ g }: { g: Guide }) {
                   <div className="num-big" aria-hidden="true">{pad(n)}</div>
                   <div>
                     <h3>{t(s.title)}</h3>
-                    <p className="why">{t(s.why)}</p>
+                    <p className="why">{lk(t(s.why))}</p>
                     {s.skip && (
                       <span className="skip">
                         <span>{r(s.skip)}</span>
@@ -257,7 +257,7 @@ export function GuidePage({ g }: { g: Guide }) {
                           {s.path.map((p, j) => (
                             <span key={j} style={{ display: "contents" }}>
                               {j > 0 && <span className="sep">›</span>}
-                              <span className="pill">{t(p)}</span>
+                              <span className="pill">{lk(t(p))}</span>
                             </span>
                           ))}
                         </div>

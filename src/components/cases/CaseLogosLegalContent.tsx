@@ -11,7 +11,7 @@ import { LazyVideo } from "@/components/ui/LazyVideo";
 export function CaseLogosLegalContent() {
   // Hero photo (the LCP image): fetch it right away.
   preload("/media/projects/logos-legal-02.webp", { as: "image", fetchPriority: "high", imageSrcSet: srcSet("/media/projects/logos-legal-02.webp"), imageSizes: IMG_SIZES });
-  const { t, ta, href } = useTr();
+  const { t, ta, href, lk } = useTr();
 
   // Photo slider and media carousel are click-through.
   const [csI, setCsI] = useState(0);
@@ -569,7 +569,7 @@ export function CaseLogosLegalContent() {
                   whiteSpace: "nowrap",
                 }}
               >
-                {t(String(h.csCounter))}
+                {lk(t(String(h.csCounter)))}
               </span>
               <button
                 type="button"
