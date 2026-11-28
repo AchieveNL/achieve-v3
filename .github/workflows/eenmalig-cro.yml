@@ -1,0 +1,35 @@
+name: Eenmalig - CRO tarieven, menufoto, AI-native, interne links, vertalingen
+on:
+  push:
+    branches: [cro-tarieven]
+    paths: [".github/workflows/eenmalig-cro.yml"]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Menufoto uit Figma
+        run: |
+          curl -fsSL -o /tmp/cro.png "https://www.figma.com/api/mcp/asset/4891963c-499c-4f26-a969-d2c22a6b4419.png"
+          pip install --quiet pillow
+          python3 -c "from PIL import Image; Image.open('/tmp/cro.png').convert('RGB').resize((640,853), Image.LANCZOS).save('public/media/nav/cro.webp', quality=80, method=6)"
+      - name: Wijzigingen
+        run: bash .oneoff/run.sh
+      - name: Controle
+        run: |
+          rm -rf .oneoff
+          npx tsc --noEmit -p .
+      - name: Commit
+        run: |
+          git rm -q .github/workflows/eenmalig-cro.yml .github/workflows/test-recht.yml
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "CRO op /tarieven#conversion-rate-optimization, CRO-menufoto, AI-native advertising (nieuwe URL), interne links, vertalingen"
+          git push
