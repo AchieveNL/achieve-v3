@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { TarievenContent } from "@/components/pages/TarievenContent";
+import { FloatCta } from "@/components/ui/FloatCta";
 import { isLocale, type Locale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
 import "@/styles/pages/projecten.css";
@@ -26,6 +27,7 @@ export default async function Page({ params }: Props) {
   return (
     <PageShell locale={locale} page="Tarieven">
       <TarievenContent />
+      <FloatCta />
     </PageShell>
   );
 }

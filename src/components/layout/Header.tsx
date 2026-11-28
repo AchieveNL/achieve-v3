@@ -3,7 +3,78 @@
 import { useTr } from "@/i18n/I18nProvider";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { localeNames, navSection, pathFor, type Locale } from "@/i18n/config";
-import { Tip } from "@/components/ui/Tip";
+import { ServicesMenu } from "@/components/layout/ServicesMenu";
+
+/** Languages in the language menu, in this order. */
+const LANGS: Locale[] = ["nl", "en", "es", "fr", "de", "pl", "tr", "ar"];
+
+/** "Tarieven" dropdown: anchor on the pricing page, key for the hover picture, name, picture, vanaf-price. */
+const PRICES: [string, string, string, string, string][] = [
+  ["strategy", "brand-strategy", "Brand Strategy", "strategy", "€1.747"],
+  ["legal", "legal", "Legal", "legal", "€197"],
+  ["brand", "brand-book", "Brand Book", "brand-book", "€1.497"],
+  ["custom", "custom-website", "Custom website", "web-development", "€4.497"],
+  ["shopify", "shopify-webshop", "Shopify webshop", "web-development", "€4.497"],
+  ["email", "email-marketing", "Email Marketing", "email-marketing", "€997"],
+  ["video", "video-marketing", "Video Marketing", "video-marketing", "€1.447"],
+  ["ugc", "ugc-marketing", "UGC Marketing", "ugc-marketing", "€997"],
+  ["sea", "search-engine-advertising", "Search Engine Advertising", "search-engine-advertising", "€1.197"],
+  ["sma", "social-media-advertising", "Social Media Advertising", "social-media-advertising", "€897"],
+  ["aia", "ai-advertising", "AI Advertising", "ai-advertising", "€999"],
+  ["smm", "social-media-management", "Social Media Management", "social-media-management", "€497"],
+  ["dash", "dashboard", "Dashboard", "dashboard", "€997"],
+];
+/** Order of the hover pictures in the Tarieven feature card. */
+const PRICE_MEDIA = ["strategy", "legal", "brand", "custom", "shopify", "sea", "sma", "aia", "smm", "email", "video", "ugc", "dash"];
+
+const navLink = { color: "#0E1116", textDecoration: "none", padding: "12px 12px", fontWeight: "500" };
+const ddLink = { ...navLink, display: "inline-flex", alignItems: "center", gap: "8px" };
+
+function Flag({ l }: { l: Locale }) {
+  return (
+    <span style={{ display: "inline-flex", width: "18px", height: "18px", flexShrink: "0" }} aria-hidden="true">
+      <img src={`/media/flags/${l}.png`} alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
+    </span>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg
+      className="nav-dd-chev"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6 9l6 6 6-6"></path>
+    </svg>
+  );
+}
+
+function Arrow({ className }: { className: string }) {
+  return (
+    <svg
+      className={className}
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14M13 6l6 6-6 6"></path>
+    </svg>
+  );
+}
 
 export function Header() {
   const { t, ta, href } = useTr();
@@ -71,59 +142,95 @@ export function Header() {
     setLangOpen(false);
     window.location.assign(pathFor(l, page) + window.location.hash);
   };
-  const cur = locale.toUpperCase();
-  const flag = (l: Locale) => ({
-    Bg: locale === l ? "#F2F8FE" : "transparent",
-    Weight: locale === l ? "700" : "400",
+
+  /** Language button with its menu; shown in the bar on phones (lang-m) and in the menu on desktop. */
+  const langMenu = (
+    <>
+      <button
+        type="button"
+        onClick={() => setLangOpen((v) => !v)}
+        aria-haspopup="true"
+        aria-expanded={langOpen}
+        aria-label={ta(String(`Taal kiezen, huidige taal ${localeNames[locale]}`))}
+        style={{
+          font: "inherit",
+          fontWeight: "700",
+          fontSize: "15px",
+          color: "#0E1116",
+          background: "transparent",
+          border: "none",
+          padding: "12px 12px",
+          minHeight: "44px",
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          cursor: "pointer",
+        }}
+      >
+        <Flag l={locale} />
+        <span>{t(String(locale.toUpperCase()))}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </button>
+      {langOpen && (
+        <div
+          style={{
+            position: "absolute",
+            top: "100%",
+            right: "0",
+            zIndex: "10",
+            background: "#FFFFFF",
+            border: "1px solid #E4E6EA",
+            borderRadius: "5px",
+            boxShadow: "0 10px 28px rgba(31, 36, 108, 0.18)",
+            padding: "8px",
+            display: "flex",
+            flexDirection: "column",
+            minWidth: "150px",
+          }}
+        >
+          {LANGS.map((l) => (
+            <button
+              key={l}
+              type="button"
+              onClick={pick(l)}
+              style={{
+                font: "inherit",
+                fontSize: "15px",
+                color: "#0E1116",
+                border: "none",
+                borderRadius: "4px",
+                padding: "12px 16px",
+                textAlign: "left",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                fontWeight: locale === l ? "700" : "400",
+                background: locale === l ? "#F2F8FE" : "transparent",
+              }}
+            >
+              <Flag l={l} />
+              {l === "ar" ? (
+                <span lang="ar" dir="rtl">
+                  {t(localeNames[l])}
+                </span>
+              ) : (
+                t(localeNames[l])
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  );
+
+  const current = (p: string) => ({
+    "aria-current": navSection(page) === p ? ("page" as const) : undefined,
+    className: navSection(page) === p ? "nav-current" : undefined,
   });
-  const h = {
-    lang: cur,
-    langName: localeNames[locale],
-    langOpen,
-    toggleLang: () => setLangOpen((v) => !v),
-    navOpen,
-    navClosed: !navOpen,
-    navCls: navOpen ? "is-open" : "",
-    toggleNav: () => setNavOpen((v) => !v),
-    dienstenOpen,
-    dienstenCls: dienstenOpen ? "is-open" : "",
-    tapDiensten: tapMobile(setDienstenOpen),
-    tarievenOpen,
-    tarievenCls: tarievenOpen ? "is-open" : "",
-    tapTarieven: tapMobile(setTarievenOpen),
-    isNL: locale === "nl",
-    isEN: locale === "en",
-    isES: locale === "es",
-    isFR: locale === "fr",
-    isDE: locale === "de",
-    isPL: locale === "pl",
-    isTR: locale === "tr",
-    isAR: locale === "ar",
-    nlBg: flag("nl").Bg,
-    nlWeight: flag("nl").Weight,
-    enBg: flag("en").Bg,
-    enWeight: flag("en").Weight,
-    esBg: flag("es").Bg,
-    esWeight: flag("es").Weight,
-    frBg: flag("fr").Bg,
-    frWeight: flag("fr").Weight,
-    deBg: flag("de").Bg,
-    deWeight: flag("de").Weight,
-    plBg: flag("pl").Bg,
-    plWeight: flag("pl").Weight,
-    trBg: flag("tr").Bg,
-    trWeight: flag("tr").Weight,
-    arBg: flag("ar").Bg,
-    arWeight: flag("ar").Weight,
-    pickNL: pick("nl"),
-    pickEN: pick("en"),
-    pickES: pick("es"),
-    pickFR: pick("fr"),
-    pickDE: pick("de"),
-    pickPL: pick("pl"),
-    pickTR: pick("tr"),
-    pickAR: pick("ar"),
-  };
+
   return (
     <>
       <div
@@ -155,500 +262,26 @@ export function Header() {
             href={href("Main")}
             className="logo-link"
             onClick={onLogo}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "2px",
-              color: "#1F246C",
-              textDecoration: "none",
-              padding: "4px 0",
-            }}
+            style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2px", color: "#1F246C", textDecoration: "none", padding: "4px 0" }}
           >
-            <span
-              style={{
-                fontFamily: "var(--font-logo)",
-                fontWeight: "700",
-                fontSize: "28px",
-                letterSpacing: "0.14em",
-                paddingLeft: "0.14em",
-                lineHeight: "1",
-              }}
-            >
+            <span style={{ fontFamily: "var(--font-logo)", fontWeight: "700", fontSize: "28px", letterSpacing: "0.14em", paddingLeft: "0.14em", lineHeight: "1" }}>
               {t("ACHIEVE")}
             </span>
             <span
-              style={{
-                fontFamily: "var(--font-logo-sub)",
-                fontWeight: "400",
-                fontSize: "11.5px",
-                letterSpacing: "0.28em",
-                paddingLeft: "0.28em",
-                lineHeight: "1",
-              }}
+              style={{ fontFamily: "var(--font-logo-sub)", fontWeight: "400", fontSize: "11.5px", letterSpacing: "0.28em", paddingLeft: "0.28em", lineHeight: "1" }}
             >
               {t("DIGITAL AGENCY")}
             </span>
           </a>
           <div className="nav-tools" style={{ alignItems: "center", gap: "4px" }}>
             <div className="lang-m" style={{ position: "relative" }}>
-              <button
-                type="button"
-                onClick={h.toggleLang}
-                aria-haspopup="true"
-                aria-expanded={h.langOpen}
-                aria-label={ta(String(`Taal kiezen, huidige taal ${h.langName}`))}
-                style={{
-                  font: "inherit",
-                  fontWeight: "700",
-                  fontSize: "15px",
-                  color: "#0E1116",
-                  background: "transparent",
-                  border: "none",
-                  padding: "12px 12px",
-                  minHeight: "44px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  cursor: "pointer",
-                }}
-              >
-                {h.isNL && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/nl.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isEN && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/en.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isES && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/es.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isFR && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/fr.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isDE && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/de.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isPL && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/pl.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isTR && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/tr.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isAR && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/ar.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                <span>{t(String(h.lang))}</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 9l6 6 6-6"></path>
-                </svg>
-              </button>
-              {h.langOpen && (
-                <>
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: "100%",
-                      right: "0",
-                      zIndex: "10",
-                      background: "#FFFFFF",
-                      border: "1px solid #E4E6EA",
-                      borderRadius: "5px",
-                      boxShadow: "0 10px 28px rgba(31, 36, 108, 0.18)",
-                      padding: "8px",
-                      display: "flex",
-                      flexDirection: "column",
-                      minWidth: "150px",
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={h.pickNL}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.nlWeight,
-                        background: h.nlBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/nl.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Nederlands")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickEN}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.enWeight,
-                        background: h.enBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/en.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("English")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickES}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.esWeight,
-                        background: h.esBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/es.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Español")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickFR}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.frWeight,
-                        background: h.frBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/fr.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Français")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickDE}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.deWeight,
-                        background: h.deBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/de.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Deutsch")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickPL}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.plWeight,
-                        background: h.plBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/pl.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Polski")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickTR}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.trWeight,
-                        background: h.trBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/tr.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Türkçe")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickAR}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.arWeight,
-                        background: h.arBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/ar.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      <span lang="ar" dir="rtl">
-                        {t("العربية")}
-                      </span>
-                    </button>
-                  </div>
-                </>
-              )}
+              {langMenu}
             </div>
             <button
               type="button"
               className="nav-burger"
-              onClick={h.toggleNav}
-              aria-expanded={h.navOpen}
+              onClick={() => setNavOpen((v) => !v)}
+              aria-expanded={navOpen}
               aria-controls="hoofdmenu"
               aria-label={ta("Menu")}
               style={{
@@ -665,1286 +298,84 @@ export function Header() {
                 cursor: "pointer",
               }}
             >
-              {h.navClosed && (
-                <>
-                  <svg
-                    width="32"
-                    height="32"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 6.5h18M3 12h18M3 17.5h18"></path>
-                  </svg>
-                </>
-              )}
-              {h.navOpen && (
-                <>
-                  <svg
-                    width="30"
-                    height="30"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 5l14 14M19 5L5 19"></path>
-                  </svg>
-                </>
+              {navOpen ? (
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M5 5l14 14M19 5L5 19"></path>
+                </svg>
+              ) : (
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M3 6.5h18M3 12h18M3 17.5h18"></path>
+                </svg>
               )}
             </button>
           </div>
           <nav
             id="hoofdmenu"
             aria-label={ta("Hoofdmenu")}
-            className={`main-nav ${h.navCls}`}
+            className={`main-nav ${navOpen ? "is-open" : ""}`}
             style={{ display: "flex", flexWrap: "wrap", gap: "4px", alignItems: "center" }}
           >
-            <div className={`nav-dd ${h.dienstenCls}`}>
-              <a
-                href={href("Main", "diensten")}
-                aria-haspopup="true"
-                aria-expanded={h.dienstenOpen}
-                onClick={h.tapDiensten}
-                style={{
-                  color: "#0E1116",
-                  textDecoration: "none",
-                  padding: "12px 12px",
-                  fontWeight: "500",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
-              >
+            <div className={`nav-dd ${dienstenOpen ? "is-open" : ""}`}>
+              <a href={href("Main", "diensten")} aria-haspopup="true" aria-expanded={dienstenOpen} onClick={tapMobile(setDienstenOpen)} style={ddLink}>
                 {t("Diensten")}
-                <svg
-                  className="nav-dd-chev"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 9l6 6 6-6"></path>
-                </svg>
+                <Chevron />
               </a>
-              <div className="nav-dd-panel" aria-label={ta("Alle diensten")}>
-                <div className="nav-dd-feature">
-                  <div>
-                    <span className="nav-dd-feature-bar" aria-hidden="true"></span>
-                    <p className="nav-dd-feature-title">{t("Alles in huis om je ambitie waar te maken.")}</p>
-                    <p className="nav-dd-feature-text">{t("Van strategie tot advertenties: kies waar je wilt beginnen.")}</p>
-                  </div>
-                  <a href="https://calendly.com/vrijblijvendgesprek/" className="nav-dd-feature-cta" target="_blank" rel="noopener">
-                    {t("Plan je groeigesprek")}
-                    <svg
-                      className=""
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6"></path>
-                    </svg>
-                  </a>
-                  <div className="nav-dd-media" data-svc="brand-strategy" aria-hidden="true">
-                    <img src="/media/nav/strategy.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Brand Strategy")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="legal" aria-hidden="true">
-                    <img src="/media/nav/legal.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Legal")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="brand-book" aria-hidden="true">
-                    <img src="/media/nav/brand-book.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Brand Book")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="web-development" aria-hidden="true">
-                    <img src="/media/nav/web-development.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Web Development")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="search-engine-advertising" aria-hidden="true">
-                    <img src="/media/nav/search-engine-advertising.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Search Engine Advertising")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="social-media-advertising" aria-hidden="true">
-                    <img src="/media/nav/social-media-advertising.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Social Media Advertising")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="ai-advertising" aria-hidden="true">
-                    <img src="/media/nav/ai-advertising.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("AI Advertising")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="social-media-management" aria-hidden="true">
-                    <img src="/media/nav/social-media-management.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Social Media Management")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="email-marketing" aria-hidden="true">
-                    <img src="/media/nav/email-marketing.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Email Marketing")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="video-marketing" aria-hidden="true">
-                    <img src="/media/nav/video-marketing.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Video Marketing")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="ugc-marketing" aria-hidden="true">
-                    <img src="/media/nav/ugc-marketing.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("UGC Marketing")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="dashboard" aria-hidden="true">
-                    <img src="/media/nav/dashboard.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Dashboard")}</span>
-                  </div>
-                </div>
-                <div className="nav-dd-grid">
-                  <a href={href("DienstStrategy")} className="nav-dd-link" data-svc="brand-strategy">
-                    <span className="nav-dd-name">
-                      {t("Brand Strategy")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Positionering en merkrichting")}</span>
-                  </a>
-                  <a href={href("DienstLegal")} className="nav-dd-link" data-svc="legal">
-                    <span className="nav-dd-name">
-                      {t("Legal")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Algemene voorwaarden en contracten")}</span>
-                  </a>
-                  <a href={href("DienstBrandBook")} className="nav-dd-link" data-svc="brand-book">
-                    <span className="nav-dd-name">
-                      {t("Brand Book")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Huisstijl vastgelegd in één boek")}</span>
-                  </a>
-                  <a href={href("DienstWebDevelopment")} className="nav-dd-link" data-svc="web-development">
-                    <span className="nav-dd-name">
-                      {t("Web Development")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Websites en webshops die converteren")}</span>
-                  </a>
-                  <a href={href("DienstEmailMarketing")} className="nav-dd-link" data-svc="email-marketing">
-                    <span className="nav-dd-name">
-                      {t("Email Marketing")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Nieuwsbrieven en automatische flows")}
-                      <Tip label={ta("Uitleg")} plain>
-                        {t("Flow: een reeks e-mails die automatisch verstuurd wordt na een actie, zoals een aankoop of inschrijving.")}
-                      </Tip>
-                    </span>
-                  </a>
-                  <a href={href("DienstVideoMarketing")} className="nav-dd-link" data-svc="video-marketing">
-                    <span className="nav-dd-name">
-                      {t("Video Marketing")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Video's die je verhaal vertellen")}</span>
-                  </a>
-                  <a href={href("DienstUGCMarketing")} className="nav-dd-link" data-svc="ugc-marketing">
-                    <span className="nav-dd-name">
-                      {t("UGC Marketing")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Echte content van echte mensen")}</span>
-                  </a>
-                  <a href={href("DienstSEA")} className="nav-dd-link" data-svc="search-engine-advertising">
-                    <span className="nav-dd-name">
-                      {t("Search Engine Advertising")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Gevonden worden in Google")}</span>
-                  </a>
-                  <a href={href("DienstSMA")} className="nav-dd-link" data-svc="social-media-advertising">
-                    <span className="nav-dd-name">
-                      {t("Social Media Advertising")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Advertenties op Meta, TikTok en LinkedIn")}</span>
-                  </a>
-                  <a href={href("DienstAIA")} className="nav-dd-link" data-svc="ai-advertising">
-                    <span className="nav-dd-name">
-                      {t("AI Advertising")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Advertenties in ChatGPT")}</span>
-                  </a>
-                  <a href={href("DienstSMM")} className="nav-dd-link" data-svc="social-media-management">
-                    <span className="nav-dd-name">
-                      {t("Social Media Management")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Content en community op je kanalen")}</span>
-                  </a>
-                  <a href={href("DienstDashboard")} className="nav-dd-link" data-svc="dashboard">
-                    <span className="nav-dd-name">
-                      {t("Dashboard")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">{t("Al je resultaten in één overzicht")}</span>
-                  </a>
-                </div>
-              </div>
+              <ServicesMenu />
             </div>
-            <a
-              href={href("Projecten")}
-              aria-current={navSection(page) === "Projecten" ? "page" : undefined}
-              className={navSection(page) === "Projecten" ? "nav-current" : undefined}
-              style={{ color: "#0E1116", textDecoration: "none", padding: "12px 12px", fontWeight: "500" }}
-            >
+            <a href={href("Projecten")} {...current("Projecten")} style={navLink}>
               {t("Projecten")}
             </a>
-            <div className={`nav-dd ${h.tarievenCls}`}>
-              <a
-                href={href("Tarieven")}
-                aria-haspopup="true"
-                aria-expanded={h.tarievenOpen}
-                onClick={h.tapTarieven}
-                style={{
-                  color: "#0E1116",
-                  textDecoration: "none",
-                  padding: "12px 12px",
-                  fontWeight: "500",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
-              >
+            <div className={`nav-dd ${tarievenOpen ? "is-open" : ""}`}>
+              <a href={href("Tarieven")} aria-haspopup="true" aria-expanded={tarievenOpen} onClick={tapMobile(setTarievenOpen)} style={ddLink}>
                 {t("Tarieven")}
-                <svg
-                  className="nav-dd-chev"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 9l6 6 6-6"></path>
-                </svg>
+                <Chevron />
               </a>
               <div className="nav-dd-panel" aria-label={ta("Tarieven per dienst")}>
                 <div className="nav-dd-feature">
                   <div>
                     <span className="nav-dd-feature-bar" aria-hidden="true"></span>
                     <p className="nav-dd-feature-title">{t("Vooraf weten waar je aan toe bent.")}</p>
-                    <p className="nav-dd-feature-text">
-                      {t("Heldere vanaf-prijzen per dienst. In je voorstel zie je precies wat jouw traject kost.")}
-                    </p>
+                    <p className="nav-dd-feature-text">{t("Heldere vanaf-prijzen per dienst. In je voorstel zie je precies wat jouw traject kost.")}</p>
                   </div>
                   <a href="https://calendly.com/vrijblijvendgesprek/" className="nav-dd-feature-cta" target="_blank" rel="noopener">
                     {t("Plan je groeigesprek")}
-                    <svg
-                      className=""
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6"></path>
-                    </svg>
+                    <Arrow className="" />
                   </a>
-                  <div className="nav-dd-media" data-svc="brand-strategy" aria-hidden="true">
-                    <img src="/media/nav/strategy.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Brand Strategy")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="legal" aria-hidden="true">
-                    <img src="/media/nav/legal.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Legal")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="brand-book" aria-hidden="true">
-                    <img src="/media/nav/brand-book.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Brand Book")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="custom-website" aria-hidden="true">
-                    <img src="/media/nav/web-development.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Custom website")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="shopify-webshop" aria-hidden="true">
-                    <img src="/media/nav/web-development.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Shopify webshop")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="search-engine-advertising" aria-hidden="true">
-                    <img src="/media/nav/search-engine-advertising.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Search Engine Advertising")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="social-media-advertising" aria-hidden="true">
-                    <img src="/media/nav/social-media-advertising.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Social Media Advertising")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="ai-advertising" aria-hidden="true">
-                    <img src="/media/nav/ai-advertising.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("AI Advertising")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="social-media-management" aria-hidden="true">
-                    <img src="/media/nav/social-media-management.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Social Media Management")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="email-marketing" aria-hidden="true">
-                    <img src="/media/nav/email-marketing.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Email Marketing")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="video-marketing" aria-hidden="true">
-                    <img src="/media/nav/video-marketing.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Video Marketing")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="ugc-marketing" aria-hidden="true">
-                    <img src="/media/nav/ugc-marketing.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("UGC Marketing")}</span>
-                  </div>
-                  <div className="nav-dd-media" data-svc="dashboard" aria-hidden="true">
-                    <img src="/media/nav/dashboard.webp" alt="" loading="lazy" decoding="async" />
-                    <span className="nav-dd-media-label">{t("Dashboard")}</span>
-                  </div>
+                  {PRICE_MEDIA.map((a) => {
+                    const [, svc, name, img] = PRICES.find((p) => p[0] === a)!;
+                    return (
+                      <div key={svc} className="nav-dd-media" data-svc={svc} aria-hidden="true">
+                        <img src={`/media/nav/${img}.webp`} alt="" loading="lazy" decoding="async" />
+                        <span className="nav-dd-media-label">{t(name)}</span>
+                      </div>
+                    );
+                  })}
                 </div>
                 <div className="nav-dd-grid">
-                  <a href={href("Tarieven", "strategy")} className="nav-dd-link" data-svc="brand-strategy">
-                    <span className="nav-dd-name">
-                      {t("Brand Strategy")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€1.747")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "legal")} className="nav-dd-link" data-svc="legal">
-                    <span className="nav-dd-name">
-                      {t("Legal")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€197")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "brand")} className="nav-dd-link" data-svc="brand-book">
-                    <span className="nav-dd-name">
-                      {t("Brand Book")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€1.497")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "custom")} className="nav-dd-link" data-svc="custom-website">
-                    <span className="nav-dd-name">
-                      {t("Custom website")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€4.497")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "shopify")} className="nav-dd-link" data-svc="shopify-webshop">
-                    <span className="nav-dd-name">
-                      {t("Shopify webshop")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€4.497")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "email")} className="nav-dd-link" data-svc="email-marketing">
-                    <span className="nav-dd-name">
-                      {t("Email Marketing")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€997")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "video")} className="nav-dd-link" data-svc="video-marketing">
-                    <span className="nav-dd-name">
-                      {t("Video Marketing")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€1.447")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "ugc")} className="nav-dd-link" data-svc="ugc-marketing">
-                    <span className="nav-dd-name">
-                      {t("UGC Marketing")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€997")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "sea")} className="nav-dd-link" data-svc="search-engine-advertising">
-                    <span className="nav-dd-name">
-                      {t("Search Engine Advertising")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€1.197")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "sma")} className="nav-dd-link" data-svc="social-media-advertising">
-                    <span className="nav-dd-name">
-                      {t("Social Media Advertising")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€897")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "aia")} className="nav-dd-link" data-svc="ai-advertising">
-                    <span className="nav-dd-name">
-                      {t("AI Advertising")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€999")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "smm")} className="nav-dd-link" data-svc="social-media-management">
-                    <span className="nav-dd-name">
-                      {t("Social Media Management")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€497")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
-                  <a href={href("Tarieven", "dash")} className="nav-dd-link" data-svc="dashboard">
-                    <span className="nav-dd-name">
-                      {t("Dashboard")}
-                      <svg
-                        className="nav-dd-arrow"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                      </svg>
-                    </span>
-                    <span className="nav-dd-desc">
-                      {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t("€997")}</strong> {t("ex. btw")}
-                    </span>
-                  </a>
+                  {PRICES.map(([a, svc, name, , price]) => (
+                    <a key={svc} href={href("Tarieven", a)} className="nav-dd-link" data-svc={svc}>
+                      <span className="nav-dd-name">
+                        {t(name)}
+                        <Arrow className="nav-dd-arrow" />
+                      </span>
+                      <span className="nav-dd-desc">
+                        {t("Vanaf")} <strong style={{ color: "#1F246C", fontWeight: "700" }}>{t(price)}</strong> {t("ex. btw")}
+                      </span>
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
-            <a
-              href={href("WerkenBij")}
-              aria-current={navSection(page) === "WerkenBij" ? "page" : undefined}
-              className={navSection(page) === "WerkenBij" ? "nav-current" : undefined}
-              style={{ color: "#0E1116", textDecoration: "none", padding: "12px 12px", fontWeight: "500" }}
-            >
+            <a href={href("WerkenBij")} {...current("WerkenBij")} style={navLink}>
               {t("Werken bij")}
             </a>
-            <a
-              href={href("OverOns")}
-              aria-current={navSection(page) === "OverOns" ? "page" : undefined}
-              className={navSection(page) === "OverOns" ? "nav-current" : undefined}
-              style={{ color: "#0E1116", textDecoration: "none", padding: "12px 12px", fontWeight: "500" }}
-            >
+            <a href={href("OverOns")} {...current("OverOns")} style={navLink}>
               {t("Over ons")}
             </a>
-            <a
-              href={href("Contact")}
-              aria-current={navSection(page) === "Contact" ? "page" : undefined}
-              className={navSection(page) === "Contact" ? "nav-current" : undefined}
-              style={{ color: "#0E1116", textDecoration: "none", padding: "12px 12px", fontWeight: "500" }}
-            >
+            <a href={href("Contact")} {...current("Contact")} style={navLink}>
               {t("Contact")}
             </a>
-            <div style={{ position: "relative", marginLeft: "4px" }}>
-              <button
-                type="button"
-                onClick={h.toggleLang}
-                aria-haspopup="true"
-                aria-expanded={h.langOpen}
-                aria-label={ta(String(`Taal kiezen, huidige taal ${h.langName}`))}
-                style={{
-                  font: "inherit",
-                  fontWeight: "700",
-                  fontSize: "15px",
-                  color: "#0E1116",
-                  background: "transparent",
-                  border: "none",
-                  padding: "12px 12px",
-                  minHeight: "44px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  cursor: "pointer",
-                }}
-              >
-                {h.isNL && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/nl.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isEN && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/en.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isES && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/es.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isFR && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/fr.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isDE && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/de.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isPL && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/pl.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isTR && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/tr.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                {h.isAR && (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        width: "18px",
-                        height: "18px",
-                        
-                        flexShrink: "0",
-                      }}
-                      aria-hidden="true"
-                    >
-                      <img src="/media/flags/ar.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                    </span>
-                  </>
-                )}
-                <span>{t(String(h.lang))}</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 9l6 6 6-6"></path>
-                </svg>
-              </button>
-              {h.langOpen && (
-                <>
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: "100%",
-                      right: "0",
-                      zIndex: "10",
-                      background: "#FFFFFF",
-                      border: "1px solid #E4E6EA",
-                      borderRadius: "5px",
-                      boxShadow: "0 10px 28px rgba(31, 36, 108, 0.18)",
-                      padding: "8px",
-                      display: "flex",
-                      flexDirection: "column",
-                      minWidth: "150px",
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={h.pickNL}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.nlWeight,
-                        background: h.nlBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/nl.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Nederlands")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickEN}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.enWeight,
-                        background: h.enBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/en.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("English")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickES}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.esWeight,
-                        background: h.esBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/es.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Español")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickFR}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.frWeight,
-                        background: h.frBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/fr.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Français")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickDE}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.deWeight,
-                        background: h.deBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/de.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Deutsch")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickPL}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.plWeight,
-                        background: h.plBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/pl.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Polski")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickTR}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.trWeight,
-                        background: h.trBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/tr.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      {t("Türkçe")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={h.pickAR}
-                      style={{
-                        font: "inherit",
-                        fontSize: "15px",
-                        color: "#0E1116",
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "12px 16px",
-                        textAlign: "left",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontWeight: h.arWeight,
-                        background: h.arBg,
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          width: "18px",
-                          height: "18px",
-                          
-                          flexShrink: "0",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <img src="/media/flags/ar.png" alt="" width="18" height="18" style={{ display: "block", width: "18px", height: "18px" }} />
-                      </span>
-                      <span lang="ar" dir="rtl">
-                        {t("العربية")}
-                      </span>
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
+            <div style={{ position: "relative", marginLeft: "4px" }}>{langMenu}</div>
             <a
               href="https://calendly.com/vrijblijvendgesprek/"
               target="_blank"
