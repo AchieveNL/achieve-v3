@@ -134,7 +134,7 @@ const PLANS: Plan[] = [
   },
 ];
 
-/** "Jouw eerste 12 maanden": per phase what happens, and per package (Basic 3, Advanced 6, Premium 12 months) whether it is included. */
+/** "Langere samenwerking, beter resultaat" (month 1-12 timeline): per phase what happens, and per package (Basic 3, Advanced 6, Premium 12 months) whether it is included. */
 type Step = { when: string; k: string; items: [string, string][]; v: [string, string, string] };
 const IN = "Inbegrepen";
 const EXT = "Bij verlenging";
@@ -592,10 +592,10 @@ export function CROPricing({ inTarieven = false }: { inTarieven?: boolean }) {
         <div style={wrap}>
           <div style={headCenter}>
             <h2 style={h2Light}>
-              {t("Jouw eerste")}{" "}
+              {t("Langere samenwerking,")}{" "}
               <Accent from="#8639FA" to="#0F8AE5">
                 <span className="grad-text" style={gradDark}>
-                  {t("12 maanden.")}
+                  {t("beter resultaat.")}
                 </span>
               </Accent>
             </h2>
