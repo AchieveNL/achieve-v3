@@ -29,6 +29,7 @@ export const routes = {
   DienstLegal: "diensten/legal",
   DienstBrandBook: "diensten/brand-book",
   DienstWebDevelopment: "diensten/web-development",
+  DienstCRO: "diensten/conversion-rate-optimization",
   DienstEmailMarketing: "diensten/email-marketing",
   DienstVideoMarketing: "diensten/video-marketing",
   DienstUGCMarketing: "diensten/ugc-marketing",
