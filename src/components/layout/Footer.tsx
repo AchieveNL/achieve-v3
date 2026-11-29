@@ -680,6 +680,16 @@ export function Footer({ tr }: { tr: ServerTr }) {
                   </li>
                   <li>
                     <a
+                      href={href("DienstCRO")}
+                      aria-current={navSection(page) === "DienstCRO" ? "page" : undefined}
+                      className="foot-link"
+                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                    >
+                      {t("Conversion Rate Optimization")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
                       href={href("DienstDashboard")}
                       aria-current={navSection(page) === "DienstDashboard" ? "page" : undefined}
                       className="foot-link"
