@@ -2,10 +2,39 @@ import type { ServerTr } from "@/i18n/server";
 
 import { navSection } from "@/i18n/config";
 import { reviewLinks } from "@/data/reviews";
+
+/** Footer column "Onze tarieven": one link per pricing anchor on Tarieven (same list as the Tarieven menu in the header). */
+const PRICE_LINKS: { a: string; name: string }[] = [
+  { a: "strategy", name: "Brand Strategy" },
+  { a: "brand", name: "Brand Book" },
+  { a: "legal", name: "Legal" },
+  { a: "custom", name: "Custom website" },
+  { a: "shopify", name: "Shopify webshop" },
+  { a: "video", name: "Video Marketing" },
+  { a: "ugc", name: "UGC Marketing" },
+  { a: "smm", name: "Social Media Management" },
+  { a: "sea", name: "Search Engine Advertising" },
+  { a: "sma", name: "Social Media Advertising" },
+  { a: "aia", name: "AI-native advertising" },
+  { a: "email", name: "Email Marketing" },
+  { a: "conversion-rate-optimization", name: "Conversion Rate Optimization" },
+  { a: "dash", name: "Dashboard" },
+];
+/** Heading for that column; the dictionaries don't have this sentence yet, so the translations live here. */
+const PRICES_HEADING: Record<string, string> = {
+  en: "Our pricing",
+  de: "Unsere Preise",
+  es: "Nuestras tarifas",
+  fr: "Nos tarifs",
+  pl: "Nasze ceny",
+  tr: "Fiyatlarımız",
+  ar: "أسعارنا",
+};
 export function Footer({ tr }: { tr: ServerTr }) {
   const { t, ta, href } = tr;
 
   const { page } = tr;
+  const pricesHeading = PRICES_HEADING[tr.locale] ?? "Onze tarieven";
   const h = { curYear: String(new Date().getFullYear()) };
   return (
     <>
@@ -698,6 +727,59 @@ export function Footer({ tr }: { tr: ServerTr }) {
                       {t("Dashboard")}
                     </a>
                   </li>
+                </ul>
+              </nav>
+              <nav
+                aria-label={pricesHeading}
+                style={{
+                  borderLeft: "1px solid rgba(255, 255, 255, 0.14)",
+                  padding: "4px 0 4px 32px",
+                  minWidth: "0",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "20px",
+                }}
+              >
+                <h2
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontWeight: "700",
+                    fontSize: "24px",
+                    color: "#FFFFFF",
+                    margin: "0",
+                    display: "inline-flex",
+                    flexDirection: "column",
+                    gap: "12px",
+                  }}
+                >
+                  {pricesHeading}
+                  <span
+                    aria-hidden="true"
+                    style={{ display: "block", width: "40px", height: "4px", borderRadius: "2px", background: "#FAE84E" }}
+                  ></span>
+                </h2>
+                <ul
+                  style={{
+                    margin: "0",
+                    padding: "0",
+                    listStyle: "none",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                    fontSize: "16px",
+                  }}
+                >
+                  {PRICE_LINKS.map((p) => (
+                    <li key={p.a}>
+                      <a
+                        href={href("Tarieven", p.a)}
+                        className="foot-link"
+                        style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                      >
+                        {t(p.name)}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </nav>
               <nav
