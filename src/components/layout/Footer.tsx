@@ -618,7 +618,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                 </ul>
               </nav>
               <nav
-                aria-label={ta("Onze diensten")}
+                aria-labelledby="foot-diensten"
                 style={{
                   borderLeft: "1px solid rgba(255, 255, 255, 0.14)",
                   padding: "4px 0 4px 32px",
@@ -629,6 +629,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                 }}
               >
                 <h2
+                  id="foot-diensten"
                   style={{
                     fontFamily: "var(--font-display)",
                     fontWeight: "700",
