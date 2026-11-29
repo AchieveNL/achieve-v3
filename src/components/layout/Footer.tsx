@@ -76,7 +76,7 @@ const PRICE_GROUPS: { label: string; items: { a: string; name: string }[] }[] = 
     ],
   },
 ];
-const groupLabel = { fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#B8BFCC" } as const;
+const groupLabel = { fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#FAE84E" } as const;
 const footLink = { color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" } as const;
 const groupList = { margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "20px", fontSize: "16px" } as const;
 const innerList = { margin: "4px 0 0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "0" } as const;
