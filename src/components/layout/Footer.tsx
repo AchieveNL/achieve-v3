@@ -3,24 +3,84 @@ import type { ServerTr } from "@/i18n/server";
 import { navSection } from "@/i18n/config";
 import { reviewLinks } from "@/data/reviews";
 
-/** Footer column "Onze tarieven": one link per pricing anchor on Tarieven (same list as the Tarieven menu in the header). */
-const PRICE_LINKS: { a: string; name: string }[] = [
-  { a: "strategy", name: "Brand Strategy" },
-  { a: "brand", name: "Brand Book" },
-  { a: "legal", name: "Legal" },
-  { a: "custom", name: "Custom website" },
-  { a: "shopify", name: "Shopify webshop" },
-  { a: "video", name: "Video Marketing" },
-  { a: "ugc", name: "UGC Marketing" },
-  { a: "smm", name: "Social Media Management" },
-  { a: "sea", name: "Search Engine Advertising" },
-  { a: "sma", name: "Social Media Advertising" },
-  { a: "aia", name: "AI-native advertising" },
-  { a: "email", name: "Email Marketing" },
-  { a: "conversion-rate-optimization", name: "Conversion Rate Optimization" },
-  { a: "dash", name: "Dashboard" },
+/** Footer columns "Onze diensten" and "Onze tarieven", grouped like the mega menus in the header. */
+const SERVICE_GROUPS: { label: string; items: { page: string; name: string }[] }[] = [
+  {
+    label: "Merk en website",
+    items: [
+      { page: "DienstStrategy", name: "Brand Strategy" },
+      { page: "DienstBrandBook", name: "Brand Book" },
+      { page: "DienstLegal", name: "Legal" },
+      { page: "DienstWebDevelopment", name: "Web Development" },
+    ],
+  },
+  {
+    label: "Content en social",
+    items: [
+      { page: "DienstVideoMarketing", name: "Video Marketing" },
+      { page: "DienstUGCMarketing", name: "UGC Marketing" },
+      { page: "DienstSMM", name: "Social Media Management" },
+    ],
+  },
+  {
+    label: "Adverteren",
+    items: [
+      { page: "DienstSEA", name: "Search Engine Advertising" },
+      { page: "DienstSMA", name: "Social Media Advertising" },
+      { page: "DienstAIA", name: "AI-native advertising" },
+    ],
+  },
+  {
+    label: "Converteren en meten",
+    items: [
+      { page: "DienstEmailMarketing", name: "Email Marketing" },
+      { page: "DienstCRO", name: "Conversion Rate Optimization" },
+      { page: "DienstDashboard", name: "Dashboard" },
+    ],
+  },
 ];
-/** Heading for that column; the dictionaries don't have this sentence yet, so the translations live here. */
+/** One link per pricing anchor on Tarieven (same list as the Tarieven menu in the header). */
+const PRICE_GROUPS: { label: string; items: { a: string; name: string }[] }[] = [
+  {
+    label: "Merk en website",
+    items: [
+      { a: "strategy", name: "Brand Strategy" },
+      { a: "brand", name: "Brand Book" },
+      { a: "legal", name: "Legal" },
+      { a: "custom", name: "Custom website" },
+      { a: "shopify", name: "Shopify webshop" },
+    ],
+  },
+  {
+    label: "Content en social",
+    items: [
+      { a: "video", name: "Video Marketing" },
+      { a: "ugc", name: "UGC Marketing" },
+      { a: "smm", name: "Social Media Management" },
+    ],
+  },
+  {
+    label: "Adverteren",
+    items: [
+      { a: "sea", name: "Search Engine Advertising" },
+      { a: "sma", name: "Social Media Advertising" },
+      { a: "aia", name: "AI-native advertising" },
+    ],
+  },
+  {
+    label: "Converteren en meten",
+    items: [
+      { a: "email", name: "Email Marketing" },
+      { a: "conversion-rate-optimization", name: "Conversion Rate Optimization" },
+      { a: "dash", name: "Dashboard" },
+    ],
+  },
+];
+const groupLabel = { fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#B8BFCC" } as const;
+const footLink = { color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" } as const;
+const groupList = { margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "20px", fontSize: "16px" } as const;
+const innerList = { margin: "4px 0 0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "0" } as const;
+/** Heading for the pricing column; the dictionaries don't have this sentence yet, so the translations live here. */
 const PRICES_HEADING: Record<string, string> = {
   en: "Our pricing",
   de: "Unsere Preise",
@@ -586,147 +646,26 @@ export function Footer({ tr }: { tr: ServerTr }) {
                     style={{ display: "block", width: "40px", height: "4px", borderRadius: "2px", background: "#FAE84E" }}
                   ></span>
                 </h2>
-                <ul
-                  style={{
-                    margin: "0",
-                    padding: "0",
-                    listStyle: "none",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "4px",
-                    fontSize: "16px",
-                  }}
-                >
-                  <li>
-                    <a
-                      href={href("DienstStrategy")}
-                      aria-current={navSection(page) === "DienstStrategy" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Brand Strategy")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstLegal")}
-                      aria-current={navSection(page) === "DienstLegal" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Legal")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstBrandBook")}
-                      aria-current={navSection(page) === "DienstBrandBook" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Brand Book")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstWebDevelopment")}
-                      aria-current={navSection(page) === "DienstWebDevelopment" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Web Development")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstEmailMarketing")}
-                      aria-current={navSection(page) === "DienstEmailMarketing" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Email Marketing")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstVideoMarketing")}
-                      aria-current={navSection(page) === "DienstVideoMarketing" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Video Marketing")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstUGCMarketing")}
-                      aria-current={navSection(page) === "DienstUGCMarketing" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("UGC Marketing")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstSEA")}
-                      aria-current={navSection(page) === "DienstSEA" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Search Engine Advertising")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstSMA")}
-                      aria-current={navSection(page) === "DienstSMA" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Social Media Advertising")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstAIA")}
-                      aria-current={navSection(page) === "DienstAIA" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("AI-native advertising")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstSMM")}
-                      aria-current={navSection(page) === "DienstSMM" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Social Media Management")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstCRO")}
-                      aria-current={navSection(page) === "DienstCRO" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Conversion Rate Optimization")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("DienstDashboard")}
-                      aria-current={navSection(page) === "DienstDashboard" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Dashboard")}
-                    </a>
-                  </li>
+                <ul style={groupList}>
+                  {SERVICE_GROUPS.map((g) => (
+                    <li key={g.label}>
+                      <span style={groupLabel}>{t(g.label)}</span>
+                      <ul style={innerList}>
+                        {g.items.map((p) => (
+                          <li key={p.page}>
+                            <a
+                              href={href(p.page)}
+                              aria-current={navSection(page) === p.page ? "page" : undefined}
+                              className="foot-link"
+                              style={footLink}
+                            >
+                              {t(p.name)}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
                 </ul>
               </nav>
               <nav
@@ -758,26 +697,19 @@ export function Footer({ tr }: { tr: ServerTr }) {
                     style={{ display: "block", width: "40px", height: "4px", borderRadius: "2px", background: "#FAE84E" }}
                   ></span>
                 </h2>
-                <ul
-                  style={{
-                    margin: "0",
-                    padding: "0",
-                    listStyle: "none",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "4px",
-                    fontSize: "16px",
-                  }}
-                >
-                  {PRICE_LINKS.map((p) => (
-                    <li key={p.a}>
-                      <a
-                        href={href("Tarieven", p.a)}
-                        className="foot-link"
-                        style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                      >
-                        {t(p.name)}
-                      </a>
+                <ul style={groupList}>
+                  {PRICE_GROUPS.map((g) => (
+                    <li key={g.label}>
+                      <span style={groupLabel}>{t(g.label)}</span>
+                      <ul style={innerList}>
+                        {g.items.map((p) => (
+                          <li key={p.a}>
+                            <a href={href("Tarieven", p.a)} className="foot-link" style={footLink}>
+                              {t(p.name)}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     </li>
                   ))}
                 </ul>
