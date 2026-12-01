@@ -1,7 +1,11 @@
 import type { ServerTr } from "@/i18n/server";
 
 import { navSection } from "@/i18n/config";
-import { reviewLinks } from "@/data/reviews";
+import { reviewLinks, reviews } from "@/data/reviews";
+import { FooterReview } from "./FooterReview";
+
+/** Short reviews that rotate in the footer card (names as in data/reviews.ts). */
+const FOOTER_REVIEWS = ["Sarbjit Singh Mann", "Jim Davids", "J.S Konings", "Sara Kamah"];
 
 /** Footer columns "Onze diensten" and "Onze tarieven", grouped like the mega menus in the header. */
 const SERVICE_GROUPS: { label: string; items: { page: string; name: string }[] }[] = [
@@ -495,6 +499,13 @@ export function Footer({ tr }: { tr: ServerTr }) {
                   <dt style={{ color: "#D5DAE3" }}>{t("Zaterdag – zondag")}</dt>
                   <dd style={{ margin: "0", color: "#B8BFCC" }}>{t("Gesloten")}</dd>
                 </dl>
+              </div>
+              <div className="foot-review-wrap" style={{ marginTop: "auto", paddingTop: "24px" }}>
+                <FooterReview
+                  items={FOOTER_REVIEWS.map((n) => reviews.find((r) => r.name === n))
+                    .filter((r) => r !== undefined)
+                    .map((r) => ({ quote: t(r.quote), name: r.name, role: r.role ? t(r.role) : "", src: r.src }))}
+                />
               </div>
             </div>
             <div
