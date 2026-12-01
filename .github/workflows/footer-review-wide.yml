@@ -1,0 +1,28 @@
+name: footer-review-wide (one-off)
+on:
+  push:
+    branches: [claude/footer-review-wide]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: git apply --whitespace=nowarn .oneoff/footer-review-wide.patch
+      - name: Clean up
+        run: git rm -rq .oneoff .github/workflows/footer-review-wide.yml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit -p .
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Footer: reviewkaart breder, Menu-lijn korter (patch toegepast)"
+          git push
