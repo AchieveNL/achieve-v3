@@ -212,7 +212,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
             </div>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "48px 56px", justifyContent: "space-between", padding: "56px 0" }}>
-            <div style={{ flex: "1.3 1 260px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
+            <div className="foot-brand" style={{ flex: "1.3 1 260px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
               <span
                 className="foot-tagline"
                 style={{ fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: "700", fontStyle: "italic", color: "#FAE84E" }}
@@ -498,6 +498,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
               </div>
             </div>
             <div
+              className="foot-cols"
               style={{
                 flex: "0 1 820px",
                 maxWidth: "820px",
@@ -508,6 +509,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
               }}
             >
               <nav
+                className="foot-col"
                 aria-label={ta("Menu")}
                 style={{
                   borderLeft: "1px solid rgba(255, 255, 255, 0.14)",
@@ -618,6 +620,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                 </ul>
               </nav>
               <nav
+                className="foot-col"
                 aria-labelledby="foot-diensten"
                 style={{
                   borderLeft: "1px solid rgba(255, 255, 255, 0.14)",
@@ -647,7 +650,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                     style={{ display: "block", width: "40px", height: "4px", borderRadius: "2px", background: "#FAE84E" }}
                   ></span>
                 </h2>
-                <ul style={groupList}>
+                <ul className="foot-groups" style={groupList}>
                   {SERVICE_GROUPS.map((g) => (
                     <li key={g.label}>
                       <span style={groupLabel}>{t(g.label)}</span>
@@ -670,6 +673,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                 </ul>
               </nav>
               <nav
+                className="foot-col"
                 aria-label={pricesHeading}
                 style={{
                   borderLeft: "1px solid rgba(255, 255, 255, 0.14)",
@@ -698,7 +702,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                     style={{ display: "block", width: "40px", height: "4px", borderRadius: "2px", background: "#FAE84E" }}
                   ></span>
                 </h2>
-                <ul style={groupList}>
+                <ul className="foot-groups" style={groupList}>
                   {PRICE_GROUPS.map((g) => (
                     <li key={g.label}>
                       <span style={groupLabel}>{t(g.label)}</span>
@@ -716,6 +720,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                 </ul>
               </nav>
               <nav
+                className="foot-col"
                 aria-label={ta("Over Achieve")}
                 style={{
                   borderLeft: "1px solid rgba(255, 255, 255, 0.14)",
