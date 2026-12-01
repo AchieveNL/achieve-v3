@@ -481,25 +481,6 @@ export function Footer({ tr }: { tr: ServerTr }) {
                   </span>
                 </p>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "12px" }}>
-                <span style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#B8BFCC" }}>
-                  {t("Openingstijden")}
-                </span>
-                <dl
-                  style={{
-                    margin: "0",
-                    display: "grid",
-                    gridTemplateColumns: "max-content max-content",
-                    gap: "8px 24px",
-                    fontSize: "15px",
-                  }}
-                >
-                  <dt style={{ color: "#D5DAE3" }}>{t("Maandag – vrijdag")}</dt>
-                  <dd style={{ margin: "0", color: "#FFFFFF", fontWeight: "600" }}>{t("09:00 – 17:30")}</dd>
-                  <dt style={{ color: "#D5DAE3" }}>{t("Zaterdag – zondag")}</dt>
-                  <dd style={{ margin: "0", color: "#B8BFCC" }}>{t("Gesloten")}</dd>
-                </dl>
-              </div>
               <div className="foot-review-wrap" style={{ marginTop: "auto", paddingTop: "24px" }}>
                 <FooterReview
                   items={FOOTER_REVIEWS.map((n) => reviews.find((r) => r.name === n))
@@ -731,7 +712,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                 </ul>
               </nav>
               <nav
-                className="foot-col"
+                className="foot-col foot-about"
                 aria-label={ta("Over Achieve")}
                 style={{
                   borderLeft: "1px solid rgba(255, 255, 255, 0.14)",
@@ -831,6 +812,17 @@ export function Footer({ tr }: { tr: ServerTr }) {
                     </a>
                   </li>
                 </ul>
+                <div className="foot-hours" style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "16px" }}>
+                  <span style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#B8BFCC" }}>
+                    {t("Openingstijden")}
+                  </span>
+                  <dl style={{ margin: "0", display: "grid", gridTemplateColumns: "max-content", gap: "2px", fontSize: "15px" }}>
+                    <dt style={{ color: "#D5DAE3" }}>{t("Maandag – vrijdag")}</dt>
+                    <dd style={{ margin: "0 0 8px", color: "#FFFFFF", fontWeight: "600" }}>{t("09:00 – 17:30")}</dd>
+                    <dt style={{ color: "#D5DAE3" }}>{t("Zaterdag – zondag")}</dt>
+                    <dd style={{ margin: "0", color: "#B8BFCC" }}>{t("Gesloten")}</dd>
+                  </dl>
+                </div>
               </nav>
             </div>
           </div>
