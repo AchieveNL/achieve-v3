@@ -587,3 +587,16 @@ body .tfm-slide .tf-tip-box{position:fixed;left:16px;right:16px;top:auto;margin-
 footer a.foot-link:is([href^="tel:"],[href^="mailto:"]){align-self:flex-start}
 /* Desktop: the review card keeps 32px clear of the next column's divider. */
 @media (min-width:1100px){.foot-review{max-width:min(360px,calc(100% - 32px)) !important}}
+/* Footer contact strip below desktop: the grid may shrink to the screen (min-width 0), so auto-fit no longer counts
+   four 200px columns from the 900px max-width and pushes Mail ons, Bezoek ons and Openingstijden off screen. */
+@media (max-width:1099px){footer :is([style*="flex: 0 1 900px"],[style*="flex:0 1 900px"]){flex:1 1 100% !important;min-width:0 !important;max-width:none !important}}
+/* Tablets: 2 × 2 instead of three blocks and Openingstijden alone on the second row. */
+@media (min-width:601px) and (max-width:899px){footer :is([style*="flex: 0 1 900px"],[style*="flex:0 1 900px"]){grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+/* Phones: the four contact blocks as a 2 × 2 grid, and no empty band with two lines between the strip and Menu. */
+@media (max-width: 600px){
+footer :is([style*="flex: 0 1 900px"],[style*="flex:0 1 900px"]){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:24px 16px !important}
+footer :is([style*="flex: 0 1 900px"],[style*="flex:0 1 900px"])>div{padding:4px 0 4px 16px !important;overflow-wrap:anywhere}
+footer :is([style*="flex: 0 1 900px"],[style*="flex:0 1 900px"])>div>:nth-child(2){font-size:16px !important}
+footer :is([style*="gap: 48px 56px"],[style*="gap:48px 56px"]){padding-top:0 !important}
+footer .foot-cols>nav:first-child{border-top:none !important}
+}
