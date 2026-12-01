@@ -1,0 +1,30 @@
+name: oneoff-footer-desktop
+on:
+  push:
+    branches: [claude/footer-desktop]
+    paths: [".oneoff/**", ".github/workflows/oneoff-footer-desktop.yml"]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/footer-desktop
+      - name: Apply patch
+        run: git apply .oneoff/footer.patch
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Typecheck
+        run: npm ci --no-audit --no-fund && npx tsc --noEmit
+      - name: Clean up and commit
+        run: |
+          rm -rf .oneoff .github/workflows/oneoff-footer-desktop.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Footer desktop: kolommen netjes uitgelijnd, pijltje duwt links niet meer naar een nieuwe regel"
+          git push
