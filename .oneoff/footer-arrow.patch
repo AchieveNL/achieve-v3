@@ -1,0 +1,18 @@
+diff --git a/src/styles/achieve.css b/src/styles/achieve.css
+index b520c2f..b0e36b2 100644
+--- a/src/styles/achieve.css
++++ b/src/styles/achieve.css
+@@ -149,8 +149,11 @@ footer .foot-link:not(.social-btn):hover::after,footer .foot-link:not(.social-bt
+ @media (min-width:1100px){
+ .foot-brand{flex:0 1 264px !important}
+ .foot-social{grid-template-columns:minmax(0,1fr) !important;max-width:264px !important}
+-.foot-cols{flex:1 1 820px !important;max-width:none !important;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) !important;grid-template-rows:repeat(5,auto);gap:20px 0 !important;align-items:stretch !important}
+-.foot-col{grid-row:span 5;display:grid !important;grid-template-rows:subgrid;gap:20px !important;padding-left:24px !important;padding-right:8px !important}
++.foot-cols{flex:1 1 820px !important;max-width:none !important;grid-template-columns:minmax(0,122fr) minmax(0,280fr) minmax(0,280fr) minmax(0,198fr) !important;grid-template-rows:repeat(5,auto);gap:20px 0 !important;align-items:stretch !important}
++.foot-col{grid-row:span 5;display:grid !important;grid-template-rows:subgrid;gap:20px !important;padding-left:20px !important;padding-right:0 !important}
++/* Leave room for the hover arrow inside the column, so it never crosses the divider; on narrow desktops the link wraps instead. */
++footer .foot-col .foot-link:not(.social-btn){max-width:calc(100% - 18px)}
++footer .foot-col .foot-link:not(.social-btn)::after{width:10px;height:10px;top:calc(50% - 5px);margin-inline-start:6px;background-size:10px 10px}
+ .foot-col>ul{grid-row:span 4;align-self:start}
+ .foot-col>ul.foot-groups{display:grid !important;grid-template-rows:subgrid;align-self:stretch}}
+ .hero-orb{animation:heroOrbIn 1.8s cubic-bezier(.22,.61,.36,1) .15s both}
