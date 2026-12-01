@@ -10,7 +10,7 @@ export function Team() {
 
   // Team portraits slowly orbit around "Jouw ambitie".
   const root = useRef<HTMLElement | null>(null);
-  const ORDER = ["Karim", "Abdelmonim", "Niek", "Seyma", "Jonas", "Denise"];
+  const ORDER = ["Karim", "Abdelmonim", "Niek", "Seyma", "Jonas", "Deborah"];
   // Static layout is set once; each frame only writes `translate` (no layout reads per frame, so no forced reflow).
   const box = useRef({ w: 0, h: 0, ready: false });
   const lastT = useRef(0);
@@ -413,7 +413,7 @@ export function Team() {
               </div>
               <div
                 className="team-bubble"
-                data-name="Denise"
+                data-name="Deborah"
                 style={{ position: "absolute", left: "-4.001%", top: "49.888%", width: "23%", aspectRatio: "1 / 1" }}
               >
                 <div
@@ -438,8 +438,8 @@ export function Team() {
                     }}
                   >
                     <img
-                      src="/media/team/small/denise.webp"
-                      alt={ta("Portret van Denise")}
+                      src="/media/team/small/deborah.webp"
+                      alt={ta("Portret van Deborah")}
                       className="team-img"
                       style={{ maxWidth: "none", position: "absolute", left: "-5%", top: "0", width: "110%", height: "auto" }}
                     />
@@ -462,9 +462,9 @@ export function Team() {
                   }}
                 >
                   <strong style={{ fontFamily: "var(--font-display)", fontSize: "17px", fontWeight: "700", color: "#1F246C" }}>
-                    {t("Denise")}
+                    {t("Deborah")}
                   </strong>
-                  <span style={{ fontSize: "12px", fontWeight: "600", color: "#8639FA" }}>{t("Growth advisor")}</span>
+                  <span style={{ fontSize: "12px", fontWeight: "600", color: "#8639FA" }}>{t("Research strategist")}</span>
                 </div>
               </div>
             </div>

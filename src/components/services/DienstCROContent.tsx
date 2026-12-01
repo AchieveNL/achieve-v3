@@ -61,7 +61,7 @@ const BARS: [string, number][] = [
 
 const TEAM: [string, string, CSSProperties][] = [
   ["karim", "#EFE8FD", { position: "absolute", left: "-14%", top: "0", width: "128%", height: "auto" }],
-  ["denise", "#FFF6C7", { position: "absolute", left: "-5%", top: "0", width: "110%", height: "auto" }],
+  ["deborah", "#FFF6C7", { position: "absolute", left: "-5%", top: "0", width: "110%", height: "auto" }],
   ["abdelmonim", "#E3F1FD", { position: "absolute", left: "-14%", top: "0", width: "128%", height: "auto" }],
   ["niek", "#FFF6C7", { position: "absolute", left: "-14%", top: "0", width: "128%", height: "auto" }],
 ];

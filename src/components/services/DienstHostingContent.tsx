@@ -3219,7 +3219,7 @@ export function DienstHostingContent() {
                 }}
               >
                 <img
-                  src="/media/team/small/denise.webp"
+                  src="/media/team/small/deborah.webp"
                   alt=""
                   style={{ position: "absolute", left: "-5%", top: "0", width: "110%", height: "auto" }}
                 />

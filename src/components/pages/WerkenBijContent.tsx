@@ -299,12 +299,12 @@ export function WerkenBijContent() {
               }}
             >
               <img
-                src="/media/team/small/denise.webp"
+                src="/media/team/small/deborah.webp"
                 alt=""
                 style={{ position: "absolute", left: "-5%", top: "0", width: "110%", height: "auto" }}
               />
             </div>
-            <span className="wbt-n">{t("Denise")}</span>
+            <span className="wbt-n">{t("Deborah")}</span>
           </div>
           <div
             className="wbt-you"
