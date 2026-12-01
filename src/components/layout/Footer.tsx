@@ -145,12 +145,6 @@ export function Footer({ tr }: { tr: ServerTr }) {
                   {t("DIGITAL AGENCY")}
                 </span>
               </span>
-              <span
-                className="foot-tagline"
-                style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: "700", fontStyle: "italic", color: "#FAE84E" }}
-              >
-                {t("Ambition, delivered.")}
-              </span>
             </div>
             <div
               style={{
@@ -241,8 +235,128 @@ export function Footer({ tr }: { tr: ServerTr }) {
             </div>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "48px 56px", justifyContent: "space-between", padding: "56px 0" }}>
-            <div className="foot-brand" style={{ flex: "1.3 1 260px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "0" }}>
+            <div
+              className="foot-cols"
+              style={{
+                flex: "0 1 820px",
+                maxWidth: "820px",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gap: "24px 0",
+                alignItems: "start",
+              }}
+            >
+              <nav
+                className="foot-col foot-menu"
+                aria-label={ta("Menu")}
+                style={{
+                  borderLeft: "1px solid rgba(255, 255, 255, 0.14)",
+                  padding: "4px 0 4px 32px",
+                  minWidth: "0",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "20px",
+                }}
+              >
+                <h2
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontWeight: "700",
+                    fontSize: "24px",
+                    color: "#FFFFFF",
+                    margin: "0",
+                    display: "inline-flex",
+                    flexDirection: "column",
+                    gap: "12px",
+                  }}
+                >
+                  {t("Menu")}
+                  <span
+                    aria-hidden="true"
+                    style={{ display: "block", width: "40px", height: "4px", borderRadius: "2px", background: "#FAE84E" }}
+                  ></span>
+                </h2>
+                <ul
+                  style={{
+                    margin: "0",
+                    padding: "0",
+                    listStyle: "none",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                    fontSize: "16px",
+                  }}
+                >
+                  <li>
+                    <a
+                      href={href("Main")}
+                      aria-current={navSection(page) === "Main" ? "page" : undefined}
+                      className="foot-link"
+                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                    >
+                      {t("Home")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={href("Main", "diensten")}
+                      className="foot-link"
+                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                    >
+                      {t("Diensten")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={href("Projecten")}
+                      aria-current={navSection(page) === "Projecten" ? "page" : undefined}
+                      className="foot-link"
+                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                    >
+                      {t("Projecten")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={href("Tarieven")}
+                      aria-current={navSection(page) === "Tarieven" ? "page" : undefined}
+                      className="foot-link"
+                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                    >
+                      {t("Tarieven")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={href("WerkenBij")}
+                      aria-current={navSection(page) === "WerkenBij" ? "page" : undefined}
+                      className="foot-link"
+                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                    >
+                      {t("Werken bij")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={href("OverOns")}
+                      className="foot-link"
+                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                    >
+                      {t("Over ons")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={href("Contact")}
+                      aria-current={navSection(page) === "Contact" ? "page" : undefined}
+                      className="foot-link"
+                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                    >
+                      {t("Contact")}
+                    </a>
+                  </li>
+                </ul>
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "16px" }}>
                 <span style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#B8BFCC" }}>
                   {t("Wat klanten zeggen")}
                 </span>
@@ -358,135 +472,13 @@ export function Footer({ tr }: { tr: ServerTr }) {
                   </span>
                 </p>
               </div>
-              <div className="foot-review-wrap" style={{ marginTop: "auto", paddingTop: "24px" }}>
+              <div className="foot-review-wrap" style={{ marginTop: "4px" }}>
                 <FooterReview
                   items={FOOTER_REVIEWS.map((n) => reviews.find((r) => r.name === n))
                     .filter((r) => r !== undefined)
                     .map((r) => ({ quote: t(r.quote), name: r.name, role: r.role ? t(r.role) : "", src: r.src }))}
                 />
               </div>
-            </div>
-            <div
-              className="foot-cols"
-              style={{
-                flex: "0 1 820px",
-                maxWidth: "820px",
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                gap: "24px 0",
-                alignItems: "start",
-              }}
-            >
-              <nav
-                className="foot-col"
-                aria-label={ta("Menu")}
-                style={{
-                  borderLeft: "1px solid rgba(255, 255, 255, 0.14)",
-                  padding: "4px 0 4px 32px",
-                  minWidth: "0",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "20px",
-                }}
-              >
-                <h2
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: "700",
-                    fontSize: "24px",
-                    color: "#FFFFFF",
-                    margin: "0",
-                    display: "inline-flex",
-                    flexDirection: "column",
-                    gap: "12px",
-                  }}
-                >
-                  {t("Menu")}
-                  <span
-                    aria-hidden="true"
-                    style={{ display: "block", width: "40px", height: "4px", borderRadius: "2px", background: "#FAE84E" }}
-                  ></span>
-                </h2>
-                <ul
-                  style={{
-                    margin: "0",
-                    padding: "0",
-                    listStyle: "none",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "4px",
-                    fontSize: "16px",
-                  }}
-                >
-                  <li>
-                    <a
-                      href={href("Main")}
-                      aria-current={navSection(page) === "Main" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Home")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("Main", "diensten")}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Diensten")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("Projecten")}
-                      aria-current={navSection(page) === "Projecten" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Projecten")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("Tarieven")}
-                      aria-current={navSection(page) === "Tarieven" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Tarieven")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("WerkenBij")}
-                      aria-current={navSection(page) === "WerkenBij" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Werken bij")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("OverOns")}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Over ons")}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={href("Contact")}
-                      aria-current={navSection(page) === "Contact" ? "page" : undefined}
-                      className="foot-link"
-                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
-                    >
-                      {t("Contact")}
-                    </a>
-                  </li>
-                </ul>
               </nav>
               <nav
                 className="foot-col"

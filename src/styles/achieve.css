@@ -147,10 +147,8 @@ footer .foot-link:not(.social-btn):hover::after,footer .foot-link:not(.social-bt
 /* Footer on desktop: the brand column is as wide as the opening hours (social buttons stacked), the four link columns share the rest,
    every divider runs the full height, and the groups in Onze diensten and Onze tarieven line up (subgrid). */
 @media (min-width:1100px){
-.foot-brand{flex:0 1 216px !important}
-footer div:has(> .foot-brand){column-gap:32px !important}
 .foot-social{grid-template-columns:minmax(0,1fr) !important;max-width:136px !important}
-.foot-cols{flex:1 1 820px !important;max-width:none !important;grid-template-columns:minmax(0,194fr) minmax(0,280fr) minmax(0,280fr) minmax(0,198fr) !important;grid-template-rows:repeat(5,auto);gap:20px 0 !important;align-items:stretch !important}
+.foot-cols{flex:1 1 820px !important;max-width:none !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;grid-template-rows:repeat(5,auto);gap:20px 0 !important;align-items:stretch !important}
 .foot-col{grid-row:span 5;display:grid !important;grid-template-rows:subgrid;gap:20px !important;padding-left:20px !important;padding-right:0 !important}
 /* Leave room for the hover arrow inside the column, so it never crosses the divider; on narrow desktops the link wraps instead. */
 footer .foot-col .foot-link:not(.social-btn){max-width:calc(100% - 18px)}
@@ -582,10 +580,6 @@ body .tfm-slide .tf-tip-box{position:fixed;left:16px;right:16px;top:auto;margin-
 .rate-link{border-radius:6px}.rate-link:hover span,.rate-link:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 /* Footer review card: full width on phones. */
 @media (max-width: 600px){.foot-review{max-width:none !important}.foot-review-body{min-height:112px !important}}
-/* Desktop: the Menu column's divider stops above the widened review card (FooterReview sets --foot-line-cut). */
-@media (min-width:1100px){footer .foot-cols>.foot-col:first-child{border-left-color:transparent !important;background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) no-repeat 0 0/1px calc(100% - var(--foot-line-cut,0px));background-origin:border-box}}
 /* Desktop: Over Achieve stacks its links and the opening hours (no subgrid rows needed). */
-@media (min-width:1100px){.foot-col.foot-about{display:flex !important}.foot-col.foot-about>ul{align-self:stretch}}
-/* Desktop: FooterReview places the review card just below the Menu block (inline margin-top). */
-@media (min-width:1100px){.foot-review-wrap{padding-top:0 !important}}
+@media (min-width:1100px){.foot-col:is(.foot-about,.foot-menu){display:flex !important}.foot-col:is(.foot-about,.foot-menu)>ul{align-self:stretch}}
 @media (max-width: 600px){.foot-logo-wrap{margin-left:auto;margin-right:auto}}
