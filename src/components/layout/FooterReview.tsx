@@ -10,7 +10,7 @@ const STAR =
 
 /**
  * Review card at the bottom of the footer's brand column. Rotates every 6 s; stops on hover/focus and with reduced motion.
- * On desktop (>= 1100px) it widens to just short of the end of the Menu column, and the Menu column's divider stops above it
+ * On desktop (>= 1100px) it widens to just short of the end of the Menu column, and the Menu column's divider stops level with the opening hours
  * (via --foot-line-cut, see achieve.css).
  */
 export function FooterReview({ items }: { items: FooterReviewItem[] }) {
@@ -35,8 +35,9 @@ export function FooterReview({ items }: { items: FooterReviewItem[] }) {
       const b = brand.getBoundingClientRect();
       const m = menu.getBoundingClientRect();
       setWide(Math.max(264, Math.round(m.right - 24 - b.left)));
-      const c = el.getBoundingClientRect();
-      menu.style.setProperty("--foot-line-cut", `${Math.max(0, Math.round(m.bottom - c.top + 24))}px`);
+      // The divider ends level with the bottom of the block above the card (opening hours).
+      const above = el.parentElement?.previousElementSibling?.getBoundingClientRect().bottom ?? el.getBoundingClientRect().top - 24;
+      menu.style.setProperty("--foot-line-cut", `${Math.max(0, Math.round(m.bottom - above))}px`);
     };
     fit();
     const ro = new ResizeObserver(fit);
