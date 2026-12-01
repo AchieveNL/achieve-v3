@@ -240,148 +240,6 @@ export function Footer({ tr }: { tr: ServerTr }) {
               >
                 {t("Ambition, delivered.")}
               </span>
-              <div className="foot-social" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "8px", maxWidth: "300px" }}>
-                <a
-                  href="https://www.facebook.com/achieve.nl/"
-                  target="_blank"
-                  rel="noopener"
-                  className="foot-link social-btn"
-                  style={{
-                    color: "#FFFFFF",
-                    textDecoration: "none",
-                    fontSize: "14px",
-                    fontWeight: "600",
-                    padding: "12px 16px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                    border: "1px solid rgba(255, 255, 255, 0.3)",
-                    borderRadius: "8px",
-                  }}
-                >
-                  {t("Facebook")}
-                  <svg
-                    className="slide-arrow"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                  </svg>
-                </a>
-                <a
-                  href="https://www.instagram.com/achieve.nl/"
-                  target="_blank"
-                  rel="noopener"
-                  className="foot-link social-btn"
-                  style={{
-                    color: "#FFFFFF",
-                    textDecoration: "none",
-                    fontSize: "14px",
-                    fontWeight: "600",
-                    padding: "12px 16px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                    border: "1px solid rgba(255, 255, 255, 0.3)",
-                    borderRadius: "8px",
-                  }}
-                >
-                  {t("Instagram")}
-                  <svg
-                    className="slide-arrow"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                  </svg>
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/achieve-nl/"
-                  target="_blank"
-                  rel="noopener"
-                  className="foot-link social-btn"
-                  style={{
-                    color: "#FFFFFF",
-                    textDecoration: "none",
-                    fontSize: "14px",
-                    fontWeight: "600",
-                    padding: "12px 16px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                    border: "1px solid rgba(255, 255, 255, 0.3)",
-                    borderRadius: "8px",
-                  }}
-                >
-                  {t("LinkedIn")}
-                  <svg
-                    className="slide-arrow"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                  </svg>
-                </a>
-                <a
-                  href="https://www.youtube.com/@achievenl"
-                  target="_blank"
-                  rel="noopener"
-                  className="foot-link social-btn"
-                  style={{
-                    color: "#FFFFFF",
-                    textDecoration: "none",
-                    fontSize: "14px",
-                    fontWeight: "600",
-                    padding: "12px 16px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                    border: "1px solid rgba(255, 255, 255, 0.3)",
-                    borderRadius: "8px",
-                  }}
-                >
-                  {t("YouTube")}
-                  <svg
-                    className="slide-arrow"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                  </svg>
-                </a>
-              </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "12px" }}>
                 <span style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#B8BFCC" }}>
                   {t("Wat klanten zeggen")}
@@ -829,6 +687,148 @@ export function Footer({ tr }: { tr: ServerTr }) {
                     </a>
                   </li>
                 </ul>
+                <div className="foot-social" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "8px", maxWidth: "300px", marginTop: "16px" }}>
+                  <a
+                    href="https://www.facebook.com/achieve.nl/"
+                    target="_blank"
+                    rel="noopener"
+                    className="foot-link social-btn"
+                    style={{
+                      color: "#FFFFFF",
+                      textDecoration: "none",
+                      fontSize: "14px",
+                      fontWeight: "600",
+                      padding: "12px 16px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
+                      border: "1px solid rgba(255, 255, 255, 0.3)",
+                      borderRadius: "8px",
+                    }}
+                  >
+                    {t("Facebook")}
+                    <svg
+                      className="slide-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/achieve.nl/"
+                    target="_blank"
+                    rel="noopener"
+                    className="foot-link social-btn"
+                    style={{
+                      color: "#FFFFFF",
+                      textDecoration: "none",
+                      fontSize: "14px",
+                      fontWeight: "600",
+                      padding: "12px 16px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
+                      border: "1px solid rgba(255, 255, 255, 0.3)",
+                      borderRadius: "8px",
+                    }}
+                  >
+                    {t("Instagram")}
+                    <svg
+                      className="slide-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/company/achieve-nl/"
+                    target="_blank"
+                    rel="noopener"
+                    className="foot-link social-btn"
+                    style={{
+                      color: "#FFFFFF",
+                      textDecoration: "none",
+                      fontSize: "14px",
+                      fontWeight: "600",
+                      padding: "12px 16px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
+                      border: "1px solid rgba(255, 255, 255, 0.3)",
+                      borderRadius: "8px",
+                    }}
+                  >
+                    {t("LinkedIn")}
+                    <svg
+                      className="slide-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@achievenl"
+                    target="_blank"
+                    rel="noopener"
+                    className="foot-link social-btn"
+                    style={{
+                      color: "#FFFFFF",
+                      textDecoration: "none",
+                      fontSize: "14px",
+                      fontWeight: "600",
+                      padding: "12px 16px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
+                      border: "1px solid rgba(255, 255, 255, 0.3)",
+                      borderRadius: "8px",
+                    }}
+                  >
+                    {t("YouTube")}
+                    <svg
+                      className="slide-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                  </a>
+                </div>
               </nav>
             </div>
           </div>
