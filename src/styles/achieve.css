@@ -600,3 +600,5 @@ footer :is([style*="flex: 0 1 900px"],[style*="flex:0 1 900px"])>div>:nth-child(
 footer :is([style*="gap: 48px 56px"],[style*="gap:48px 56px"]){padding-top:0 !important}
 footer .foot-cols>nav:first-child{border-top:none !important}
 }
+/* Reviews below desktop: the Google and Trustpilot links stack, with the play/pause button above them instead of under them. */
+@media (max-width:899px){.rev-links{flex-direction:column !important}.rev-links .motion-toggle{order:-1}}
