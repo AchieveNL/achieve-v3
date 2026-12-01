@@ -1,0 +1,22 @@
+name: footer-menu-wider (one-off)
+on:
+  push:
+    branches: [claude/footer-menu-wider]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: git apply --whitespace=nowarn .oneoff/footer-menu-wider.patch
+      - name: Clean up
+        run: git rm -rq .oneoff .github/workflows/footer-menu-wider.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Footer: Menu-kolom breder, socialknoppen smaller (patch toegepast)"
+          git push

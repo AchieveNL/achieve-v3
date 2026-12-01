@@ -1,0 +1,17 @@
+diff --git a/src/styles/achieve.css b/src/styles/achieve.css
+index 1276ff3..9867dea 100644
+--- a/src/styles/achieve.css
++++ b/src/styles/achieve.css
+@@ -147,9 +147,9 @@ footer .foot-link:not(.social-btn):hover::after,footer .foot-link:not(.social-bt
+ /* Footer on desktop: the brand column is as wide as the opening hours (social buttons stacked), the four link columns share the rest,
+    every divider runs the full height, and the groups in Onze diensten and Onze tarieven line up (subgrid). */
+ @media (min-width:1100px){
+-.foot-brand{flex:0 1 264px !important}
+-.foot-social{grid-template-columns:minmax(0,1fr) !important;max-width:264px !important}
+-.foot-cols{flex:1 1 820px !important;max-width:none !important;grid-template-columns:minmax(0,122fr) minmax(0,280fr) minmax(0,280fr) minmax(0,198fr) !important;grid-template-rows:repeat(5,auto);gap:20px 0 !important;align-items:stretch !important}
++.foot-brand{flex:0 1 224px !important}
++.foot-social{grid-template-columns:minmax(0,1fr) !important;max-width:224px !important}
++.foot-cols{flex:1 1 820px !important;max-width:none !important;grid-template-columns:minmax(0,162fr) minmax(0,280fr) minmax(0,280fr) minmax(0,198fr) !important;grid-template-rows:repeat(5,auto);gap:20px 0 !important;align-items:stretch !important}
+ .foot-col{grid-row:span 5;display:grid !important;grid-template-rows:subgrid;gap:20px !important;padding-left:20px !important;padding-right:0 !important}
+ /* Leave room for the hover arrow inside the column, so it never crosses the divider; on narrow desktops the link wraps instead. */
+ footer .foot-col .foot-link:not(.social-btn){max-width:calc(100% - 18px)}
