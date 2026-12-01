@@ -15,7 +15,7 @@ const TEAM = [
   { name: "Niek", img: "/media/team/small/niek.webp", bg: "#FFF6C7", left: "-14%", w: "128%" },
   { name: "Seyma", img: "/media/team/small/seyma.webp", bg: "#EFE8FD", left: "-5%", w: "110%" },
   { name: "Jonas", img: "/media/team/small/jonas.webp", bg: "#E3F1FD", left: "-14%", w: "128%" },
-  { name: "Denise", img: "/media/team/small/denise.webp", bg: "#FFF6C7", left: "-5%", w: "110%" },
+  { name: "Deborah", img: "/media/team/small/deborah.webp", bg: "#FFF6C7", left: "-5%", w: "110%" },
 ];
 const LINES = [
   "Momentje…",
