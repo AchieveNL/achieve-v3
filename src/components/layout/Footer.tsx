@@ -115,35 +115,43 @@ export function Footer({ tr }: { tr: ServerTr }) {
               borderBottom: "1px solid rgba(255, 255, 255, 0.16)",
             }}
           >
-            <span
-              className="foot-logo"
-              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2px", color: "#FFFFFF", marginLeft: "-5.6px" }}
-            >
+            <div className="foot-logo-wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
               <span
-                style={{
-                  fontFamily: "var(--font-logo)",
-                  fontWeight: "700",
-                  fontSize: "40px",
-                  letterSpacing: "0.14em",
-                  paddingLeft: "0.14em",
-                  lineHeight: "1",
-                }}
+                className="foot-logo"
+                style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2px", color: "#FFFFFF", marginLeft: "-5.6px" }}
               >
-                {t("ACHIEVE")}
+                <span
+                  style={{
+                    fontFamily: "var(--font-logo)",
+                    fontWeight: "700",
+                    fontSize: "40px",
+                    letterSpacing: "0.14em",
+                    paddingLeft: "0.14em",
+                    lineHeight: "1",
+                  }}
+                >
+                  {t("ACHIEVE")}
+                </span>
+                <span
+                  style={{
+                    fontFamily: "var(--font-logo-sub)",
+                    fontWeight: "400",
+                    fontSize: "16px",
+                    letterSpacing: "0.28em",
+                    paddingLeft: "0.28em",
+                    lineHeight: "1",
+                  }}
+                >
+                  {t("DIGITAL AGENCY")}
+                </span>
               </span>
               <span
-                style={{
-                  fontFamily: "var(--font-logo-sub)",
-                  fontWeight: "400",
-                  fontSize: "16px",
-                  letterSpacing: "0.28em",
-                  paddingLeft: "0.28em",
-                  lineHeight: "1",
-                }}
+                className="foot-tagline"
+                style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: "700", fontStyle: "italic", color: "#FAE84E" }}
               >
-                {t("DIGITAL AGENCY")}
+                {t("Ambition, delivered.")}
               </span>
-            </span>
+            </div>
             <div
               style={{
                 flex: "0 1 900px",
@@ -234,13 +242,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "48px 56px", justifyContent: "space-between", padding: "56px 0" }}>
             <div className="foot-brand" style={{ flex: "1.3 1 260px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
-              <span
-                className="foot-tagline"
-                style={{ fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: "700", fontStyle: "italic", color: "#FAE84E" }}
-              >
-                {t("Ambition, delivered.")}
-              </span>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "12px" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "0" }}>
                 <span style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#B8BFCC" }}>
                   {t("Wat klanten zeggen")}
                 </span>
