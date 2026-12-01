@@ -34,7 +34,6 @@ import { CaseTurnedGovContent } from "@/components/cases/CaseTurnedGovContent";
 import { CaseBuruContent } from "@/components/cases/CaseBuruContent";
 import { PageShell } from "@/components/layout/PageShell";
 import { ProjectsCta } from "@/components/projects/ProjectsCta";
-import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { isLocale, locales, routes, type Locale, type PageId } from "@/i18n/config";
 import { getTr } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo";
@@ -232,7 +231,6 @@ export default async function CasePage({ params }: Props) {
     <PageShell locale={locale} page={id}>
       <Content />
       <ProjectsCta tr={tr} />
-      <ReadingProgress />
     </PageShell>
   );
 }

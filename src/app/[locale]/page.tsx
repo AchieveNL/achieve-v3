@@ -8,7 +8,6 @@ import { Hero } from "@/components/sections/Hero";
 import { Reviews } from "@/components/sections/Reviews";
 import { Services } from "@/components/sections/Services";
 import { Team } from "@/components/sections/Team";
-import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { isLocale, type Locale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
 
@@ -36,7 +35,6 @@ export default async function HomePage({ params }: Props) {
       <Team />
       <Reviews />
       <ContactCta />
-      <ReadingProgress />
     </PageShell>
   );
 }

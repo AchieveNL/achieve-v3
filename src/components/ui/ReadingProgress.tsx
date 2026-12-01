@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import { useTr } from "@/i18n/I18nProvider";
 
-/** Bar at the bottom of the screen that fills from 0 to 100% while you read the page (cases and service pages). */
+/** Bar at the bottom of the screen that fills from 0 to 100% while you read the page (every page, via PageShell and SimpleShell). Hidden when the page does not scroll. */
 export function ReadingProgress() {
   const { ta } = useTr();
   const [pct, setPct] = useState(0);
   const [bottom, setBottom] = useState(0);
+  const [scrolls, setScrolls] = useState(false);
   useEffect(() => {
     let raf = 0;
     const onScroll = () => {
@@ -17,6 +18,7 @@ export function ReadingProgress() {
       raf = 0;
       const t = document.scrollingElement || document.documentElement;
       const max = t.scrollHeight - t.clientHeight;
+      setScrolls(max >= 40);
       if (max < 40) return;
       setPct(Math.min(100, Math.max(0, Math.round((t.scrollTop / max) * 100))));
       // On phones the sticky "Plan je groeigesprek" bar sits at the bottom; keep the progress bar just above it.
@@ -32,6 +34,7 @@ export function ReadingProgress() {
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
+  if (!scrolls) return null;
   return (
     <div
       className="em-progress"
