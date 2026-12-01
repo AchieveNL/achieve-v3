@@ -68,6 +68,7 @@ export function ContactCta() {
     ctaRevRole: rv.role,
     ctaRevHasRole: !!rv.role,
     ctaRevLogo: rv.src === "trustpilot" ? "/media/icons/trustpilot.svg" : "/media/icons/google.svg",
+    ctaRevSrcName: rv.src === "trustpilot" ? "Trustpilot" : "Google",
     ctaRevPause: () => setHovered(true),
     ctaRevPlay: () => setHovered(false),
     ctaSent: sent,
@@ -245,6 +246,7 @@ export function ContactCta() {
                       boxSizing: "content-box",
                     }}
                   />
+                  <span style={{ fontSize: "14px", fontWeight: "600", color: "#FFFFFF", lineHeight: "1" }}>{t(h.ctaRevSrcName)}</span>
                 </span>
                 <button
                   type="button"
