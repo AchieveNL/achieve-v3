@@ -15,16 +15,19 @@ import { SvgDefs } from "./SvgDefs";
 /**
  * Light shell for thank-you, 404 and legal pages: logo, language and "Terug naar home" instead of the full menu.
  * Legal pages keep the full footer (without the sticky mobile CTA bar), the others get a one-line footer.
+ * progress={false} leaves out the reading progress bar (the guides have their own step progress).
  */
 export async function SimpleShell({
   locale,
   page,
   footer,
+  progress = true,
   children,
 }: {
   locale: Locale;
   page: PageId;
   footer: "simple" | "full";
+  progress?: boolean;
   children: ReactNode;
 }) {
   const dicts = await getDicts(locale, page);
@@ -50,7 +53,7 @@ export async function SimpleShell({
       <CalendlyPopup />
       <ButtonFit />
       <TipPlace />
-      <ReadingProgress />
+      {progress && <ReadingProgress />}
       <PageLoader />
     </I18nProvider>
   );

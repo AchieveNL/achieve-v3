@@ -22,7 +22,7 @@ export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <SimpleShell locale={locale} page="HandleidingMeta" footer="full">
+    <SimpleShell locale={locale} page="HandleidingMeta" footer="full" progress={false}>
       <HandleidingMetaContent />
     </SimpleShell>
   );
