@@ -1,0 +1,22 @@
+name: footer-social-narrow (one-off)
+on:
+  push:
+    branches: [claude/footer-social-narrow]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: git apply --whitespace=nowarn .oneoff/footer-social-narrow.patch
+      - name: Clean up
+        run: git rm -rq .oneoff .github/workflows/footer-social-narrow.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Footer: socialknoppen smaller, Menu breder (patch toegepast)"
+          git push
