@@ -10,7 +10,7 @@ const STAR =
 
 /**
  * Review card at the bottom of the footer's brand column. Rotates every 6 s; stops on hover/focus and with reduced motion.
- * On desktop (>= 1100px) it widens to just short of the end of the Menu column, and the Menu column's divider stops at its last link
+ * On desktop (>= 1100px) it widens to just short of the end of the Menu column, and starts just below the Menu block; the Menu column's divider stops at its last link
  * (via --foot-line-cut, see achieve.css).
  */
 export function FooterReview({ items }: { items: FooterReviewItem[] }) {
@@ -27,9 +27,11 @@ export function FooterReview({ items }: { items: FooterReviewItem[] }) {
     if (!el || !brand || !menu) return;
     const mq = window.matchMedia("(min-width: 1100px)");
     const fit = () => {
+      const wrap = el.parentElement;
       if (!mq.matches) {
         setWide(0);
         menu.style.removeProperty("--foot-line-cut");
+        if (wrap) wrap.style.marginTop = "auto";
         return;
       }
       const b = brand.getBoundingClientRect();
@@ -39,6 +41,9 @@ export function FooterReview({ items }: { items: FooterReviewItem[] }) {
       const links = menu.querySelectorAll(".foot-link");
       const end = links[links.length - 1]?.getBoundingClientRect().bottom ?? el.getBoundingClientRect().top - 24;
       menu.style.setProperty("--foot-line-cut", `${Math.max(0, Math.round(m.bottom - end))}px`);
+      // The card starts 32px below the Menu block (at least 24px below the ratings above it).
+      const above = wrap?.previousElementSibling?.getBoundingClientRect().bottom;
+      if (wrap && above !== undefined) wrap.style.marginTop = `${Math.max(24, Math.round(end + 32 - above))}px`;
     };
     fit();
     const ro = new ResizeObserver(fit);
