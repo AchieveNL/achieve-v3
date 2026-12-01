@@ -1,0 +1,24 @@
+name: oneoff-footer-social
+on:
+  push:
+    branches: [claude/footer-social-stack]
+    paths: [".oneoff/**", ".github/workflows/oneoff-footer-social.yml"]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/footer-social-stack
+      - name: Apply patch
+        run: git apply .oneoff/social.patch
+      - name: Clean up and commit
+        run: |
+          rm -rf .oneoff .github/workflows/oneoff-footer-social.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Footer desktop: socialknoppen onder elkaar, Menu-kolom breder"
+          git push
