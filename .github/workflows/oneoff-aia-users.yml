@@ -1,0 +1,28 @@
+name: oneoff-aia-users
+on:
+  push:
+    branches: [main]
+    paths: ['.oneoff/**', '.github/workflows/oneoff-aia-users.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 .oneoff/aia_users.py
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - name: Opruimen en committen
+        run: |
+          git rm -rq .oneoff .github/workflows/oneoff-aia-users.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src
+          git commit -m "AIA: ChatGPT-gebruikers bijgewerkt naar 1 mld+ (OpenAI, september 2026)"
+          git push
