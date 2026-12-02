@@ -601,9 +601,8 @@ export function DienstEmailMarketingContent() {
               <div className="em-flow-scroll" style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
                 <div
                   className="em-flow"
-                  translate="no"
                   role="img"
-                  aria-label="Voorbeeld van een automatische e-mailflow na een gepland groeigesprek"
+                  aria-label={ta("Voorbeeld van een automatische e-mailflow na een gepland groeigesprek")}
                   style={{ position: "relative", width: "1080px", height: "820px", margin: "0 auto", fontFamily: "var(--font-body)" }}
                 >
                   <svg
@@ -752,7 +751,7 @@ export function DienstEmailMarketingContent() {
                       <circle cx="12" cy="12" r="9"></circle>
                       <path d="M12 7v5l3 2"></path>
                     </svg>
-                    <span>{"Wacht tot Huidige tijd (Europe/Amsterdam) is 9 (9AM)"}</span>
+                    <span>{t("Wacht tot Huidige tijd (Europe/Amsterdam) is 9 (9AM)")}</span>
                   </div>
                   <div
                     style={{
@@ -793,7 +792,7 @@ export function DienstEmailMarketingContent() {
                       <path d="M12 17h.01"></path>
                     </svg>
                     <span>
-                      {"Wordt er aan de volgende voorwaarden voldaan? (Contact heeft tag calendly-integration-[Groeigesprek gepland])"}
+                      {t("Wordt er aan de volgende voorwaarden voldaan? (Contact heeft tag calendly-integration-[Groeigesprek gepland])")}
                     </span>
                   </div>
                   <div
@@ -815,7 +814,7 @@ export function DienstEmailMarketingContent() {
                       fontWeight: "700",
                     }}
                   >
-                    {"Ja"}
+                    {t("Ja")}
                   </div>
                   <div
                     style={{
@@ -836,7 +835,7 @@ export function DienstEmailMarketingContent() {
                       fontWeight: "700",
                     }}
                   >
-                    {"Nee"}
+                    {t("Nee")}
                   </div>
                   <div
                     style={{
@@ -875,7 +874,7 @@ export function DienstEmailMarketingContent() {
                       <path d="M12 3v18"></path>
                       <path d="M16.5 7.5c-.8-1.2-2.5-2-4.5-2-2.5 0-4 1.3-4 3s1.6 2.5 4 3 4 1.4 4 3.2-1.7 3.3-4.2 3.3c-2 0-3.8-.9-4.6-2.2"></path>
                     </svg>
-                    <span>{"Verplaats deal naar fase Sales Pipeline > Call ingepland"}</span>
+                    <span>{t("Verplaats deal naar fase Sales Pipeline > Call ingepland")}</span>
                   </div>
                   <div
                     style={{
@@ -914,7 +913,7 @@ export function DienstEmailMarketingContent() {
                       <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                       <path d="M3 7l9 6 9-6"></path>
                     </svg>
-                    <span>{"Een e-mail sturen ‘Ik kijk uit naar ons belletje!’ (Toon Rapporten)"}</span>
+                    <span>{t("Een e-mail sturen ‘Ik kijk uit naar ons belletje!’ (Toon Rapporten)")}</span>
                   </div>
                   <div
                     style={{
@@ -953,7 +952,7 @@ export function DienstEmailMarketingContent() {
                       <circle cx="12" cy="12" r="9"></circle>
                       <path d="M12 7v5l3 2"></path>
                     </svg>
-                    <span>{"Wacht tot Deal stadium is Leads in > Contact gehad"}</span>
+                    <span>{t("Wacht tot Deal stadium is Leads in > Contact gehad")}</span>
                   </div>
                   <div
                     style={{
@@ -992,7 +991,7 @@ export function DienstEmailMarketingContent() {
                       <path d="M12 3v18"></path>
                       <path d="M16.5 7.5c-.8-1.2-2.5-2-4.5-2-2.5 0-4 1.3-4 3s1.6 2.5 4 3 4 1.4 4 3.2-1.7 3.3-4.2 3.3c-2 0-3.8-.9-4.6-2.2"></path>
                     </svg>
-                    <span>{"Voeg taak “Bellen” toe aan een deal"}</span>
+                    <span>{t("Voeg taak “Bellen” toe aan een deal")}</span>
                   </div>
                   <div
                     style={{
@@ -1031,7 +1030,7 @@ export function DienstEmailMarketingContent() {
                       <circle cx="12" cy="12" r="9"></circle>
                       <path d="M12 7v5l3 2"></path>
                     </svg>
-                    <span>{"Wacht tot Deal stadium is Leads in > Contact gehad"}</span>
+                    <span>{t("Wacht tot Deal stadium is Leads in > Contact gehad")}</span>
                   </div>
                   <div
                     style={{
@@ -1072,7 +1071,7 @@ export function DienstEmailMarketingContent() {
                       <path d="M20 12a8 8 0 0 1-13.7 5.7L4 16"></path>
                       <path d="M4 20v-4h4"></path>
                     </svg>
-                    <span>{"Eindig deze automatische serie"}</span>
+                    <span>{t("Eindig deze automatische serie")}</span>
                   </div>
                   <div
                     style={{
@@ -1111,7 +1110,7 @@ export function DienstEmailMarketingContent() {
                       <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                       <path d="M3 7l9 6 9-6"></path>
                     </svg>
-                    <span>{"Een E-mail sturen ‘Ben je nog geïnteresseerd in een gesprek met ons?’ (Toon Rapporten)"}</span>
+                    <span>{t("Een E-mail sturen ‘Ben je nog geïnteresseerd in een gesprek met ons?’ (Toon Rapporten)")}</span>
                   </div>
                   <div
                     style={{
@@ -1150,7 +1149,7 @@ export function DienstEmailMarketingContent() {
                       <circle cx="12" cy="12" r="9"></circle>
                       <path d="M12 7v5l3 2"></path>
                     </svg>
-                    <span>{"Wacht op 14 dag(en)"}</span>
+                    <span>{t("Wacht op 14 dag(en)")}</span>
                   </div>
                   <div
                     style={{
@@ -1189,7 +1188,7 @@ export function DienstEmailMarketingContent() {
                       <circle cx="12" cy="8" r="4"></circle>
                       <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>
                     </svg>
-                    <span>{"Tag toevoegen: [STATUS] Lead website > koud geworden"}</span>
+                    <span>{t("Tag toevoegen: [STATUS] Lead website > koud geworden")}</span>
                   </div>
                   <div
                     style={{
@@ -1228,7 +1227,7 @@ export function DienstEmailMarketingContent() {
                       <circle cx="12" cy="8" r="4"></circle>
                       <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>
                     </svg>
-                    <span>{"Tag verwijderen: [LEAD] website"}</span>
+                    <span>{t("Tag verwijderen: [LEAD] website")}</span>
                   </div>
                   <div
                     style={{
@@ -1267,7 +1266,7 @@ export function DienstEmailMarketingContent() {
                       <path d="M12 3v18"></path>
                       <path d="M16.5 7.5c-.8-1.2-2.5-2-4.5-2-2.5 0-4 1.3-4 3s1.6 2.5 4 3 4 1.4 4 3.2-1.7 3.3-4.2 3.3c-2 0-3.8-.9-4.6-2.2"></path>
                     </svg>
-                    <span>{"Status van de transactie bijwerken naar “Verloren”"}</span>
+                    <span>{t("Status van de transactie bijwerken naar “Verloren”")}</span>
                   </div>
                   <div
                     style={{
@@ -1309,7 +1308,7 @@ export function DienstEmailMarketingContent() {
                       <path d="M6 7.5v9"></path>
                       <path d="M18 7.5c0 5-6 4-11 9"></path>
                     </svg>
-                    <span>{"Ga naar een andere actie"}</span>
+                    <span>{t("Ga naar een andere actie")}</span>
                   </div>
                   <div
                     style={{
@@ -1348,7 +1347,7 @@ export function DienstEmailMarketingContent() {
                       <circle cx="12" cy="8" r="4"></circle>
                       <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>
                     </svg>
-                    <span>{"Tag verwijderen: [LEAD] Website"}</span>
+                    <span>{t("Tag verwijderen: [LEAD] Website")}</span>
                   </div>
                   <div
                     style={{
@@ -1387,7 +1386,7 @@ export function DienstEmailMarketingContent() {
                       <path d="M12 3v18"></path>
                       <path d="M16.5 7.5c-.8-1.2-2.5-2-4.5-2-2.5 0-4 1.3-4 3s1.6 2.5 4 3 4 1.4 4 3.2-1.7 3.3-4.2 3.3c-2 0-3.8-.9-4.6-2.2"></path>
                     </svg>
-                    <span>{"Status van de transactie bijwerken naar “Verloren”"}</span>
+                    <span>{t("Status van de transactie bijwerken naar “Verloren”")}</span>
                   </div>
                   <div
                     style={{
@@ -1429,7 +1428,7 @@ export function DienstEmailMarketingContent() {
                       <path d="M6 7.5v9"></path>
                       <path d="M18 7.5c0 5-6 4-11 9"></path>
                     </svg>
-                    <span>{"Ga naar een andere actie"}</span>
+                    <span>{t("Ga naar een andere actie")}</span>
                   </div>
                 </div>
               </div>
