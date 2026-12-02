@@ -1058,13 +1058,13 @@ export function DienstSEAContent() {
                     color: "#FAE84E",
                   }}
                 >
-                  {t("900 miljoen")}
+                  {t("1 miljard+")}
                 </span>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#FFFFFF" }}>
                   {t("mensen gebruiken ChatGPT elke week.")}
                 </p>
                 <span style={{ marginTop: "auto", fontSize: "13px", lineHeight: "1.5", color: "#C9CFF0" }}>
-                  {t("Bron: TechCrunch, februari 2026")}
+                  {t("Bron: OpenAI, september 2026")}
                 </span>
               </li>
               <li
