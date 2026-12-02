@@ -877,12 +877,12 @@ export function DienstAIAContent() {
                   fontSize: "52px",
                 }}
               >
-                {t("900 mln+")}
+                {t("1 mld+")}
               </span>
               <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3A4150" }}>
                 {t("mensen gebruiken ChatGPT elke week.")}
               </p>
-              <span style={{ marginTop: "auto", fontSize: "13px", lineHeight: "1.5", color: "#5A6273" }}>{t("Bron: OpenAI, juni 2026")}</span>
+              <span style={{ marginTop: "auto", fontSize: "13px", lineHeight: "1.5", color: "#5A6273" }}>{t("Bron: OpenAI, september 2026")}</span>
             </li>
             <li
               style={{
