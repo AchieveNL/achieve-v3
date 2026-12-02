@@ -1,0 +1,159 @@
+{
+ "D": {
+  "Wacht tot Huidige tijd (Europe/Amsterdam) is 9 (9AM)": {
+   "en": "Wait until current time (Europe/Amsterdam) is 9 (9AM)",
+   "de": "Warten, bis aktuelle Uhrzeit (Europe/Amsterdam) 9 ist (9 Uhr)",
+   "es": "Esperar hasta que la hora actual (Europe/Amsterdam) sea 9 (9 a. m.)",
+   "fr": "Attendre que l’heure actuelle (Europe/Amsterdam) soit 9 h",
+   "pl": "Czekaj, aż bieżąca godzina (Europe/Amsterdam) to 9 (9:00)",
+   "tr": "Şu anki saat (Europe/Amsterdam) 9 olana kadar bekle (09:00)",
+   "ar": "انتظر حتى يصبح الوقت الحالي (Europe/Amsterdam) الساعة 9 صباحًا"
+  },
+  "Wordt er aan de volgende voorwaarden voldaan? (Contact heeft tag calendly-integration-[Groeigesprek gepland])": {
+   "en": "Are the following conditions met? (Contact has tag calendly-integration-[Groeigesprek gepland])",
+   "de": "Sind die folgenden Bedingungen erfüllt? (Kontakt hat Tag calendly-integration-[Groeigesprek gepland])",
+   "es": "¿Se cumplen las siguientes condiciones? (El contacto tiene la etiqueta calendly-integration-[Groeigesprek gepland])",
+   "fr": "Les conditions suivantes sont-elles remplies ? (Le contact a le tag calendly-integration-[Groeigesprek gepland])",
+   "pl": "Czy spełnione są następujące warunki? (Kontakt ma tag calendly-integration-[Groeigesprek gepland])",
+   "tr": "Aşağıdaki koşullar sağlanıyor mu? (Kişide calendly-integration-[Groeigesprek gepland] etiketi var)",
+   "ar": "هل تتحقق الشروط التالية؟ (لدى جهة الاتصال الوسم calendly-integration-[Groeigesprek gepland])"
+  },
+  "Ja": {
+   "en": "Yes",
+   "de": "Ja",
+   "es": "Sí",
+   "fr": "Oui",
+   "pl": "Tak",
+   "tr": "Evet",
+   "ar": "نعم"
+  },
+  "Nee": {
+   "en": "No",
+   "de": "Nein",
+   "es": "No",
+   "fr": "Non",
+   "pl": "Nie",
+   "tr": "Hayır",
+   "ar": "لا"
+  },
+  "Verplaats deal naar fase Sales Pipeline > Call ingepland": {
+   "en": "Move deal to stage Sales Pipeline > Call scheduled",
+   "de": "Deal in Phase Sales Pipeline > Call geplant verschieben",
+   "es": "Mover el trato a la fase Sales Pipeline > Llamada programada",
+   "fr": "Déplacer le deal vers l’étape Sales Pipeline > Appel planifié",
+   "pl": "Przenieś deal do etapu Sales Pipeline > Rozmowa zaplanowana",
+   "tr": "Fırsatı Sales Pipeline > Görüşme planlandı aşamasına taşı",
+   "ar": "انقل الصفقة إلى مرحلة Sales Pipeline > تم تحديد مكالمة"
+  },
+  "Een e-mail sturen ‘Ik kijk uit naar ons belletje!’ (Toon Rapporten)": {
+   "en": "Send an email ‘Looking forward to our call!’ (Show reports)",
+   "de": "E-Mail senden ‚Ich freue mich auf unser Gespräch!‘ (Berichte anzeigen)",
+   "es": "Enviar un correo «¡Hablamos pronto!» (Mostrar informes)",
+   "fr": "Envoyer un e-mail « Au plaisir de notre appel ! » (Afficher les rapports)",
+   "pl": "Wyślij e-mail „Do usłyszenia na rozmowie!” (Pokaż raporty)",
+   "tr": "E-posta gönder ‘Görüşmemizi dört gözle bekliyorum!’ (Raporları göster)",
+   "ar": "أرسل بريدًا إلكترونيًا «أتطلع إلى مكالمتنا!» (عرض التقارير)"
+  },
+  "Wacht tot Deal stadium is Leads in > Contact gehad": {
+   "en": "Wait until deal stage is Leads in > Contacted",
+   "de": "Warten, bis Deal-Phase Leads in > Kontakt gehabt ist",
+   "es": "Esperar hasta que la fase del trato sea Leads in > Contactado",
+   "fr": "Attendre que l’étape du deal soit Leads in > Contact établi",
+   "pl": "Czekaj, aż etap deala to Leads in > Kontakt nawiązany",
+   "tr": "Fırsat aşaması Leads in > İletişim kuruldu olana kadar bekle",
+   "ar": "انتظر حتى تصبح مرحلة الصفقة Leads in > تم التواصل"
+  },
+  "Voeg taak “Bellen” toe aan een deal": {
+   "en": "Add task “Call” to a deal",
+   "de": "Aufgabe „Anrufen“ zu einem Deal hinzufügen",
+   "es": "Añadir la tarea «Llamar» a un trato",
+   "fr": "Ajouter la tâche « Appeler » à un deal",
+   "pl": "Dodaj zadanie „Zadzwonić” do deala",
+   "tr": "Fırsata “Ara” görevi ekle",
+   "ar": "أضف مهمة «اتصال» إلى صفقة"
+  },
+  "Eindig deze automatische serie": {
+   "en": "End this automation",
+   "de": "Diese Automatisierung beenden",
+   "es": "Finalizar esta automatización",
+   "fr": "Terminer cette automatisation",
+   "pl": "Zakończ tę automatyzację",
+   "tr": "Bu otomasyonu sonlandır",
+   "ar": "أنهِ هذه السلسلة التلقائية"
+  },
+  "Een E-mail sturen ‘Ben je nog geïnteresseerd in een gesprek met ons?’ (Toon Rapporten)": {
+   "en": "Send an email ‘Are you still interested in a call with us?’ (Show reports)",
+   "de": "E-Mail senden ‚Noch Interesse an einem Gespräch mit uns?‘ (Berichte anzeigen)",
+   "es": "Enviar un correo «¿Sigues interesado en hablar con nosotros?» (Mostrar informes)",
+   "fr": "Envoyer un e-mail « Toujours partant pour un échange ? » (Afficher les rapports)",
+   "pl": "Wyślij e-mail „Nadal chcesz z nami porozmawiać?” (Pokaż raporty)",
+   "tr": "E-posta gönder ‘Bizimle görüşmek hâlâ ilgini çekiyor mu?’ (Raporları göster)",
+   "ar": "أرسل بريدًا إلكترونيًا «هل ما زلت مهتمًا بمحادثة معنا؟» (عرض التقارير)"
+  },
+  "Wacht op 14 dag(en)": {
+   "en": "Wait 14 day(s)",
+   "de": "14 Tag(e) warten",
+   "es": "Esperar 14 día(s)",
+   "fr": "Attendre 14 jour(s)",
+   "pl": "Czekaj 14 dni",
+   "tr": "14 gün bekle",
+   "ar": "انتظر 14 يومًا"
+  },
+  "Tag toevoegen: [STATUS] Lead website > koud geworden": {
+   "en": "Add tag: [STATUS] Lead website > gone cold",
+   "de": "Tag hinzufügen: [STATUS] Lead website > kalt geworden",
+   "es": "Añadir etiqueta: [STATUS] Lead website > se ha enfriado",
+   "fr": "Ajouter le tag : [STATUS] Lead website > refroidi",
+   "pl": "Dodaj tag: [STATUS] Lead website > ostygł",
+   "tr": "Etiket ekle: [STATUS] Lead website > soğudu",
+   "ar": "أضف وسمًا: [STATUS] Lead website > أصبح باردًا"
+  },
+  "Tag verwijderen: [LEAD] website": {
+   "en": "Remove tag: [LEAD] website",
+   "de": "Tag entfernen: [LEAD] website",
+   "es": "Quitar etiqueta: [LEAD] website",
+   "fr": "Retirer le tag : [LEAD] website",
+   "pl": "Usuń tag: [LEAD] website",
+   "tr": "Etiketi kaldır: [LEAD] website",
+   "ar": "أزل الوسم: [LEAD] website"
+  },
+  "Tag verwijderen: [LEAD] Website": {
+   "en": "Remove tag: [LEAD] Website",
+   "de": "Tag entfernen: [LEAD] Website",
+   "es": "Quitar etiqueta: [LEAD] Website",
+   "fr": "Retirer le tag : [LEAD] Website",
+   "pl": "Usuń tag: [LEAD] Website",
+   "tr": "Etiketi kaldır: [LEAD] Website",
+   "ar": "أزل الوسم: [LEAD] Website"
+  },
+  "Status van de transactie bijwerken naar “Verloren”": {
+   "en": "Update deal status to “Lost”",
+   "de": "Deal-Status auf „Verloren“ setzen",
+   "es": "Actualizar el estado del trato a «Perdido»",
+   "fr": "Mettre à jour le statut du deal : « Perdu »",
+   "pl": "Zmień status transakcji na „Utracona”",
+   "tr": "İşlem durumunu “Kaybedildi” olarak güncelle",
+   "ar": "حدّث حالة الصفقة إلى «خاسرة»"
+  },
+  "Ga naar een andere actie": {
+   "en": "Go to another action",
+   "de": "Zu einer anderen Aktion springen",
+   "es": "Ir a otra acción",
+   "fr": "Aller à une autre action",
+   "pl": "Przejdź do innej akcji",
+   "tr": "Başka bir eyleme git",
+   "ar": "انتقل إلى إجراء آخر"
+  }
+ },
+ "A": {
+  "Voorbeeld van een automatische e-mailflow na een gepland groeigesprek": {
+   "en": "Example of an automated email flow after a scheduled growth call",
+   "de": "Beispiel eines automatischen E-Mail-Flows nach einem geplanten Wachstumsgespräch",
+   "es": "Ejemplo de un flujo de correo automático tras una llamada de crecimiento programada",
+   "fr": "Exemple de flux d’e-mails automatique après un appel croissance planifié",
+   "pl": "Przykład automatycznego flow e-mailowego po umówionej rozmowie o wzroście",
+   "tr": "Planlanmış bir büyüme görüşmesinden sonraki otomatik e-posta akışı örneği",
+   "ar": "مثال على مسار بريد إلكتروني تلقائي بعد جلسة نمو مجدولة"
+  }
+ }
+}
