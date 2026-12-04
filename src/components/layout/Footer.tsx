@@ -643,6 +643,16 @@ export function Footer({ tr }: { tr: ServerTr }) {
                   </li>
                   <li>
                     <a
+                      href={href("Marketingtermen")}
+                      aria-current={navSection(page) === "Marketingtermen" ? "page" : undefined}
+                      className="foot-link"
+                      style={{ color: "#D5DAE3", textDecoration: "none", padding: "8px 0", display: "inline-block" }}
+                    >
+                      {t("Marketingtermen")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
                       href={href("Disclaimer")}
                       aria-current={navSection(page) === "Disclaimer" ? "page" : undefined}
                       className="foot-link"
