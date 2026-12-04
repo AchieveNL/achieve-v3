@@ -3,6 +3,7 @@
 import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Accent } from "@/components/ui/Accent";
 import { useTr } from "@/i18n/I18nProvider";
+import { NewsletterCard } from "@/components/sections/NewsletterCard";
 import { fill, rich } from "./rich";
 
 /**
@@ -290,6 +291,8 @@ export function GuidePage({ g }: { g: Guide }) {
           </div>
         </div>
       </section>
+
+      <NewsletterCard source="Handleiding" style={{ padding: "0 24px 72px" }} />
 
       <section className="faq on-light">
         <div className="wrap narrow">

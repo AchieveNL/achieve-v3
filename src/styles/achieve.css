@@ -624,3 +624,9 @@ footer .foot-cols>nav:first-child{border-top:none !important}
 /* Address links to Google Maps (route) */
 .addr-link{transition:color .2s ease}
 .addr-link:hover,.addr-link:focus-visible{text-decoration:underline !important;text-underline-offset:3px}
+/* Newsletter signup as a card inside a page (NewsletterCard.tsx) */
+.foot-news--card{max-width:1120px;background:#1F246C;border:0;border-radius:16px;padding:48px}
+@media (max-width:600px){.news-card-wrap{padding-left:20px !important;padding-right:20px !important}.foot-news--card{padding:32px 24px}}
+/* Card title stays white on pages that style their own h2 (guides), and sits closer to the team on Over ons */
+.foot-news .foot-news-title{color:#FFFFFF !important;font-size:24px !important;line-height:1.25 !important;letter-spacing:0 !important;margin:0 0 4px !important}
+@media (min-width:901px){#team + .news-card-wrap{margin-top:-56px}}
