@@ -2,6 +2,7 @@
 
 import { useTr } from "@/i18n/I18nProvider";
 import { sendLead } from "@/lib/sendLead";
+import { subscribeToMails } from "@/lib/klaviyo";
 import { useRef, useState, type MouseEvent } from "react";
 import { useMotion, useTick } from "@/components/motion/MotionProvider";
 import { reviews } from "@/data/reviews";
@@ -9,7 +10,7 @@ import { Accent } from "@/components/ui/Accent";
 import { LogoMarquee } from "@/components/ui/LogoMarquee";
 
 export function ContactCta() {
-  const { t, ta, href, lk } = useTr();
+  const { t, ta, href, lk, locale } = useTr();
 
   const { paused, toggle } = useMotion();
   const ctaStart = Math.max(
@@ -45,6 +46,9 @@ export function ContactCta() {
     }
     setErr(null);
     setSent(true);
+    if (q<HTMLInputElement>("nieuwsbrief")?.checked) {
+      await subscribeToMails({ email: mail!.value, firstName: naam!.value.trim().split(/\s+/)[0], locale, source: "Contactformulier homepage" });
+    }
     await sendLead(
       {
         naam: naam!.value,
@@ -584,6 +588,26 @@ export function ContactCta() {
                       </span>
                     </>
                   )}
+                  <label
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "12px",
+                      fontSize: "13px",
+                      fontWeight: "400",
+                      lineHeight: "1.5",
+                      color: "#5A6273",
+                      cursor: "pointer",
+                      padding: "4px 0",
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      name="nieuwsbrief"
+                      style={{ width: "18px", height: "18px", margin: "1px 0 0", flexShrink: "0", accentColor: "#8639FA", cursor: "pointer" }}
+                    />
+                    <span>{t("Stuur me af en toe een mail van Karim. Afmelden kan altijd.")}</span>
+                  </label>
                   <button
                     type="button"
                     onClick={h.ctaSend}

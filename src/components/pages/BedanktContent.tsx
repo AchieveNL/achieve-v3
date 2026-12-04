@@ -3,6 +3,7 @@
 import { useTr } from "@/i18n/I18nProvider";
 import { Accent } from "@/components/ui/Accent";
 import { reviewLinks } from "@/data/reviews";
+import { NewsletterCard } from "@/components/sections/NewsletterCard";
 
 export function BedanktContent() {
   const { t, ta, href } = useTr();
@@ -411,6 +412,7 @@ export function BedanktContent() {
           </div>
         </div>
       </section>
+      <NewsletterCard source="Bedankt-pagina" title={t("Tot ik reageer: mag ik je af en toe mailen?")} style={{ padding: "0 40px 88px" }} />
     </>
   );
 }

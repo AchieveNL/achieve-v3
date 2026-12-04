@@ -2,11 +2,12 @@
 
 import { useTr } from "@/i18n/I18nProvider";
 import { sendLead, type LeadValue } from "@/lib/sendLead";
+import { subscribeToMails } from "@/lib/klaviyo";
 import React from "react";
 import { Accent } from "@/components/ui/Accent";
 
 export function ContactContent() {
-  const { t, ta, href } = useTr();
+  const { t, ta, href, locale } = useTr();
 
   // Contact/application form: native validation, then send everything (files included) to info@achieve.nl (lib/sendLead) and show the thank-you page.
   const send = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -28,6 +29,10 @@ export function ContactContent() {
     }
     lead.bron = window.location.pathname;
     btn.disabled = true;
+    if (lead.nieuwsbrief === "ja" && typeof lead.email === "string") {
+      const naam = typeof lead.naam === "string" ? lead.naam.trim().split(/\s+/)[0] : undefined;
+      await subscribeToMails({ email: lead.email, firstName: naam, locale, source: "Contactformulier" });
+    }
     await sendLead(lead, href("Bedankt"));
     btn.disabled = false;
   };
@@ -829,6 +834,26 @@ export function ContactContent() {
                 </a>
                 {t(".")}
               </span>
+            </label>
+            <label
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: "12px",
+                fontSize: "13px",
+                fontWeight: "400",
+                lineHeight: "1.5",
+                color: "#5A6273",
+                cursor: "pointer",
+                padding: "4px 0",
+              }}
+            >
+              <input
+                type="checkbox"
+                name="nieuwsbrief"
+                style={{ width: "18px", height: "18px", margin: "1px 0 0", flexShrink: "0", accentColor: "#8639FA", cursor: "pointer" }}
+              />
+              <span>{t("Stuur me af en toe een mail van Karim. Afmelden kan altijd.")}</span>
             </label>
             <button
               type="button"
