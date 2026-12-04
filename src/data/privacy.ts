@@ -6,7 +6,7 @@ export type PrivacyItem = { b?: string; text: string };
 export type PrivacyBlock = { p: string } | { list: PrivacyItem[] };
 export type PrivacySection = { id: string; title: string; blocks: PrivacyBlock[] };
 
-export const privacyUpdated = "Laatst gewijzigd op 8 november 2026";
+export const privacyUpdated = "Laatst gewijzigd op 4 december 2026";
 export const privacyLeading = "Bij verschillen tussen de vertalingen is de Nederlandse tekst leidend.";
 
 export const privacySections: PrivacySection[] = [
@@ -64,6 +64,7 @@ export const privacySections: PrivacySection[] = [
           { b: "Sollicitaties:", text: "4 weken na de procedure, of 1 jaar als je daar toestemming voor geeft." },
           { b: "Klant- en factuurgegevens:", text: "7 jaar, omdat de wet dat verplicht." },
           { b: "Nieuwsbrief:", text: "tot je je afmeldt." },
+          { b: "Websitestatistieken (Google Analytics):", text: "maximaal 14 maanden." },
         ],
       },
     ],
@@ -80,10 +81,11 @@ export const privacySections: PrivacySection[] = [
           { b: "Vercel:", text: "hosting van de website" },
           { b: "Hosting.com:", text: "e-mail en bestanden, op servers in Amsterdam" },
           { b: "Klaviyo:", text: "nieuwsbrief" },
+          { b: "Google:", text: "websitestatistieken via Google Analytics, alleen met jouw toestemming" },
         ],
       },
       {
-        p: "FormSubmit, Calendly, Vercel en Klaviyo zijn Amerikaanse bedrijven. Gaan gegevens buiten de EU, dan gebeurt dat alleen met passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie of het EU-VS Data Privacy Framework. Verder delen we gegevens alleen als de wet ons daartoe verplicht.",
+        p: "FormSubmit, Calendly, Vercel, Klaviyo en Google zijn Amerikaanse bedrijven. Gaan gegevens buiten de EU, dan gebeurt dat alleen met passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie of het EU-VS Data Privacy Framework. Verder delen we gegevens alleen als de wet ons daartoe verplicht.",
       },
     ],
   },
@@ -91,9 +93,9 @@ export const privacySections: PrivacySection[] = [
     id: "cookies",
     title: "Cookies",
     blocks: [
-      {
-        p: "Achieve.nl plaatst geen cookies om je te volgen of te analyseren. Open je de agenda voor een groeigesprek, dan kan Calendly eigen cookies plaatsen die nodig zijn om de agenda te laten werken.",
-      },
+      { p: "Met jouw toestemming gebruiken we Google Analytics 4, via Google Tag Manager. Zo zien we hoe bezoekers onze site gebruiken, bijvoorbeeld welke pagina's ze bekijken, en kunnen we de site verbeteren. Google Analytics plaatst daarvoor cookies die maximaal 2 jaar bewaard blijven. Grondslag: jouw toestemming." },
+      { p: "Klik je op Weigeren, dan laden we Google Tag Manager en Google Analytics helemaal niet. Je keuze bewaren we 12 maanden in je browser. Je kunt hem altijd wijzigen via Cookie-instellingen onderaan de pagina." },
+      { p: "Open je de agenda voor een groeigesprek, dan kan Calendly eigen cookies plaatsen die nodig zijn om de agenda te laten werken." },
     ],
   },
   {
