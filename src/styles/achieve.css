@@ -604,12 +604,12 @@ footer .foot-cols>nav:first-child{border-top:none !important}
 @media (max-width:899px){.rev-links{flex-direction:column !important}.rev-links .motion-toggle{order:-1}}
 
 /* Newsletter signup in the footer (NewsletterSignup.tsx) */
-.foot-news{max-width:1280px;margin:0 auto;padding:40px;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:24px 64px;align-items:center}
+.foot-news{max-width:1280px;margin:0 auto;padding:40px;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:24px 64px;align-items:center}
 .foot-news-title{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.25;color:#FFFFFF;margin:0 0 4px}
 .foot-news-role{color:#FAE84E;font-size:13px;font-weight:600;letter-spacing:.02em;margin:0 0 12px}
 .foot-news-body{margin:0;color:#D5DAE3;font-size:16px;line-height:1.6;max-width:520px}
-.foot-news-form{display:flex;gap:8px}
-.foot-news-form input{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#FFFFFF;font:inherit;font-size:16px}
+.foot-news-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px}
+.foot-news-form input{min-width:0;height:48px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#FFFFFF;font:inherit;font-size:16px}
 .foot-news-form input::placeholder{color:#B8BFCC}
 .foot-news-form input:focus-visible{outline:2px solid #FAE84E;outline-offset:2px}
 .foot-news-form input[aria-invalid="true"]{border-color:#FF8A8A}
@@ -619,5 +619,8 @@ footer .foot-cols>nav:first-child{border-top:none !important}
 .foot-news-msg{display:block;margin-top:8px;color:#B8BFCC;font-size:13px;line-height:1.5}
 .foot-news-msg.is-error{color:#FFB4B4}
 .foot-news-done{margin:0;padding:16px;border-radius:8px;border:1px solid rgba(250,232,78,.4);background:rgba(250,232,78,.08);color:#FFFFFF;font-size:16px;line-height:1.5}
-@media (max-width:899px){.foot-news{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.foot-news{padding:32px 20px}.foot-news-form{flex-direction:column}.foot-news-form input{flex:none;width:100%}.foot-news-form button{width:100%}}
+@media (max-width:1099px){.foot-news{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.foot-news{padding:32px 20px}.foot-news-form{grid-template-columns:minmax(0,1fr)}.foot-news-form button{width:100%}}
+/* Address links to Google Maps (route) */
+.addr-link{transition:color .2s ease}
+.addr-link:hover,.addr-link:focus-visible{text-decoration:underline !important;text-underline-offset:3px}

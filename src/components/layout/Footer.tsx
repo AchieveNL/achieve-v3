@@ -213,8 +213,8 @@ export function Footer({ tr }: { tr: ServerTr }) {
                 <span style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "#B8BFCC" }}>
                   {t("Bezoek ons")}
                 </span>
-                <span style={{ fontSize: "18px", fontWeight: "600", color: "#FFFFFF", textDecoration: "none" }}>{t("Cypresbaan 3")}</span>
-                <span style={{ fontSize: "14px", color: "#B8BFCC" }}>{t("2908 LT Capelle aan den IJssel")}</span>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Achieve,+Cypresbaan+3,+2908+LT+Capelle+aan+den+IJssel" target="_blank" rel="noopener" className="foot-link" style={{ fontSize: "18px", fontWeight: "600", color: "#FFFFFF", textDecoration: "none" }}>{t("Cypresbaan 3")}</a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Achieve,+Cypresbaan+3,+2908+LT+Capelle+aan+den+IJssel" target="_blank" rel="noopener" className="addr-link" style={{ fontSize: "14px", color: "#B8BFCC", textDecoration: "none" }}>{t("2908 LT Capelle aan den IJssel")}</a>
               </div>
               <div
                 className="foot-hours"
@@ -834,6 +834,9 @@ export function Footer({ tr }: { tr: ServerTr }) {
             title: t("Mag ik je af en toe mailen?"),
             role: "Karim · Founder / Owner",
             body: t("Alleen als ik echt iets te vertellen heb: een nieuwe kans, een inzicht uit ons klantwerk of een tip die je meteen kunt gebruiken."),
+            nameLabel: t("Voornaam"),
+            namePlaceholder: t("Je voornaam"),
+            nameMissing: t("Vul je voornaam in."),
             label: t("E-mailadres"),
             placeholder: t("Je e-mailadres"),
             button: t("Aanmelden"),

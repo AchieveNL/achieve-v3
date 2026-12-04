@@ -77,7 +77,7 @@ export function SimpleFooter({ tr }: { tr: ServerTr }) {
             </span>
           </span>
           <span>
-            {t("Cypresbaan 3, 2908 LT Capelle aan den IJssel ·")}{" "}
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Achieve,+Cypresbaan+3,+2908+LT+Capelle+aan+den+IJssel" target="_blank" rel="noopener" className="addr-link" style={{ color: "inherit", textDecoration: "none" }}>{t("Cypresbaan 3, 2908 LT Capelle aan den IJssel ·")}</a>{" "}
             <a href="mailto:info@achieve.nl" style={{ color: "#FFFFFF" }}>
               {t("info@achieve.nl")}
             </a>

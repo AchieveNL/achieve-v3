@@ -442,7 +442,7 @@ export function VacatureContentContent() {
                 {t("Locatie")}
               </dt>
               <dd style={{ margin: "0", fontSize: "16px", fontWeight: "600", color: "#1F246C" }}>
-                {t("Cypresbaan 3, Capelle a/d IJssel")}
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Achieve,+Cypresbaan+3,+2908+LT+Capelle+aan+den+IJssel" target="_blank" rel="noopener" className="addr-link" style={{ color: "inherit", textDecoration: "none" }}>{t("Cypresbaan 3, Capelle a/d IJssel")}</a>
               </dd>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -2876,11 +2876,11 @@ export function VacatureContentContent() {
               <strong translate="no" style={{ fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: "700", color: "#1F246C" }}>
                 {"Achieve"}
               </strong>
-              <span translate="no" style={{ fontSize: "15px", lineHeight: "1.5", color: "#3A4150" }}>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Achieve,+Cypresbaan+3,+2908+LT+Capelle+aan+den+IJssel" target="_blank" rel="noopener" translate="no" className="addr-link" style={{ fontSize: "15px", lineHeight: "1.5", color: "#3A4150", textDecoration: "none" }}>
                 {"Cypresbaan 3"}
                 <br />
                 {"2908 LT Capelle aan den IJssel"}
-              </span>
+              </a>
               <span style={{ marginTop: "8px", fontSize: "14px", lineHeight: "1.6", color: "#5A6273" }}>
                 {t("Maandag – vrijdag: 09:00 – 17:30")}
                 <br />

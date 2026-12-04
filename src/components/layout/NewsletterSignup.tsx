@@ -11,6 +11,9 @@ export type NewsletterText = {
   title: string;
   role: string;
   body: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  nameMissing: string;
   label: string;
   placeholder: string;
   button: string;
@@ -20,16 +23,23 @@ export type NewsletterText = {
   error: string;
 };
 
-type State = "idle" | "busy" | "done" | "invalid" | "error";
+type State = "idle" | "busy" | "done" | "noname" | "invalid" | "error";
 
 export function NewsletterSignup({ locale, text }: { locale: string; text: NewsletterText }) {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
   const dutch = locale === "nl";
+  const failed = state === "noname" || state === "invalid" || state === "error";
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    const firstName = name.trim();
     const value = email.trim();
+    if (!firstName) {
+      setState("noname");
+      return;
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
       setState("invalid");
       return;
@@ -49,6 +59,7 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
                   type: "profile",
                   attributes: {
                     email: value,
+                    first_name: firstName,
                     properties: { taal: dutch ? "Nederlands" : "Engels", bron: "Website footer", websitetaal: locale },
                     subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } },
                   },
@@ -63,6 +74,10 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
     } catch {
       setState("error");
     }
+  }
+
+  function reset() {
+    if (failed) setState("idle");
   }
 
   return (
@@ -82,6 +97,21 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
         ) : (
           <form className="foot-news-form" onSubmit={submit} noValidate>
             <input
+              type="text"
+              name="given-name"
+              autoComplete="given-name"
+              required
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                reset();
+              }}
+              placeholder={text.namePlaceholder}
+              aria-label={text.nameLabel}
+              aria-invalid={state === "noname" || undefined}
+              aria-describedby="foot-news-msg"
+            />
+            <input
               type="email"
               name="email"
               autoComplete="email"
@@ -89,7 +119,7 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
-                if (state === "invalid" || state === "error") setState("idle");
+                reset();
               }}
               placeholder={text.placeholder}
               aria-label={text.label}
@@ -116,8 +146,8 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
           </form>
         )}
         {state !== "done" && (
-          <small id="foot-news-msg" className={state === "invalid" || state === "error" ? "foot-news-msg is-error" : "foot-news-msg"} role={state === "invalid" || state === "error" ? "alert" : undefined}>
-            {state === "invalid" ? text.invalid : state === "error" ? text.error : text.note}
+          <small id="foot-news-msg" className={failed ? "foot-news-msg is-error" : "foot-news-msg"} role={failed ? "alert" : undefined}>
+            {state === "noname" ? text.nameMissing : state === "invalid" ? text.invalid : state === "error" ? text.error : text.note}
           </small>
         )}
       </div>
