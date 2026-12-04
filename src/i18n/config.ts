@@ -24,6 +24,7 @@ export const routes = {
   FAQ: "faq",
   Handleidingen: "handleidingen",
   Marketingtermen: "marketingtermen",
+  MarketingbureauRotterdam: "marketingbureau-rotterdam",
   HandleidingMeta: "handleidingen/meta-toegang",
   HandleidingTikTok: "handleidingen/tiktok-toegang",
   DienstStrategy: "diensten/brand-strategy",
