@@ -184,7 +184,7 @@ export function Team() {
                   <strong style={{ fontFamily: "var(--font-display)", fontSize: "17px", fontWeight: "700", color: "#1F246C" }}>
                     {t("Karim")}
                   </strong>
-                  <span style={{ fontSize: "12px", fontWeight: "600", color: "#8639FA" }}>{t("Owner / Digital Creative")}</span>
+                  <span style={{ fontSize: "12px", fontWeight: "600", color: "#8639FA" }}>{t("Founder / Owner / Digital Creative")}</span>
                 </div>
               </div>
               <div
