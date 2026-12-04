@@ -1,0 +1,24 @@
+name: oneoff-regio
+on:
+  push:
+    branches: [marketingbureau-rotterdam]
+    paths: [".oneoff/regio.py"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 .oneoff/regio.py
+      - run: npm ci && npx tsc --noEmit -p .
+      - run: |
+          git rm -q .oneoff/regio.py .github/workflows/oneoff-regio.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rotterdam: zes cases uit de regio"
+          git push
