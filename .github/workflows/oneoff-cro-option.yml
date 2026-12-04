@@ -1,0 +1,25 @@
+name: oneoff-cro-option
+on:
+  push:
+    branches: [claude/nieuwsbrief-paginas]
+    paths: ['.oneoff/fix8.py', '.github/workflows/oneoff-cro-option.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: python3 .oneoff/fix8.py
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit -p .
+      - run: |
+          rm -rf .oneoff .github/workflows/oneoff-cro-option.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Contactformulier: Conversion Rate Optimization in de dienstenkeuze"
+          git push
