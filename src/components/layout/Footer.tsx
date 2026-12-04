@@ -832,7 +832,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
           locale={tr.locale}
           text={{
             title: t("Mag Karim je af en toe mailen?"),
-            role: t("Founder / Owner / Digital Creative bij Achieve"),
+            role: "Founder / Owner",
             body: t("Alleen als ik echt iets te vertellen heb: een nieuwe kans, een inzicht uit ons klantwerk of een tip die je meteen kunt gebruiken."),
             label: t("E-mailadres"),
             placeholder: t("Je e-mailadres"),
