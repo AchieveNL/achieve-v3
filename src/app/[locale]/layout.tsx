@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { FaviconMotion } from "@/components/ui/FaviconMotion";
 import { locales, isLocale } from "@/i18n/config";
+import { consentHeadScript } from "@/lib/consent";
 import "../globals.css";
 
 const poppins = Poppins({
@@ -47,6 +48,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       dir={locale === "ar" ? "rtl" : "ltr"}
       className={`${poppins.variable} ${sourceSans.variable} ${montserrat.variable} ${rajdhani.variable}`}
     >
+      <head>
+        {/* Consent Mode defaults; Google Tag Manager only loads after cookies are accepted. */}
+        <script dangerouslySetInnerHTML={{ __html: consentHeadScript }} />
+      </head>
       <body>
         <FaviconMotion />
         <MotionProvider>{children}</MotionProvider>

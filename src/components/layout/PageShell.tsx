@@ -11,6 +11,7 @@ import { DragScroll } from "@/components/behavior/DragScroll";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { SvgDefs } from "./SvgDefs";
+import { CookieBanner } from "./CookieBanner";
 
 /** Header + footer + shared behaviour around every page, including the reading progress bar. */
 export async function PageShell({ locale, page, children }: { locale: Locale; page: PageId; children: ReactNode }) {
@@ -29,6 +30,7 @@ export async function PageShell({ locale, page, children }: { locale: Locale; pa
       <TipPlace />
       <ReadingProgress />
       <PageLoader />
+      <CookieBanner />
       <DragScroll />
     </I18nProvider>
   );
