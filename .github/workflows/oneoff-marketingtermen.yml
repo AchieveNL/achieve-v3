@@ -1,0 +1,24 @@
+name: oneoff-marketingtermen
+on:
+  push:
+    branches: [marketingtermen]
+    paths: [".oneoff/marketingtermen.py"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 .oneoff/marketingtermen.py
+      - run: npm ci && npx tsc --noEmit -p .
+      - run: |
+          git rm -q .oneoff/marketingtermen.py .github/workflows/oneoff-marketingtermen.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Marketingtermen: route, footerlink en vertalingen"
+          git push
