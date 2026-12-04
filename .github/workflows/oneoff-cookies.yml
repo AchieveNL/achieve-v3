@@ -1,0 +1,24 @@
+name: oneoff-cookies
+on:
+  push:
+    branches: [cookiemelding]
+    paths: [".oneoff/cookies.py"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 .oneoff/cookies.py
+      - run: npm ci && npx tsc --noEmit -p .
+      - run: |
+          git rm -q .oneoff/cookies.py .github/workflows/oneoff-cookies.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Cookiemelding: koppelen in layout, footer en vertalingen"
+          git push
