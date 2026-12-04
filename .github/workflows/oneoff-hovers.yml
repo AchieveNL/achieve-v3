@@ -1,0 +1,20 @@
+name: oneoff-hovers
+on:
+  push:
+    branches: [marketingbureau-rotterdam]
+    paths: [".oneoff/hovers.py"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .oneoff/hovers.py
+      - run: |
+          git rm -q .oneoff/hovers.py .github/workflows/oneoff-hovers.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Hovers voor links op Rotterdam en Marketingtermen"
+          git push
