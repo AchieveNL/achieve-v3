@@ -14,6 +14,11 @@ const TONE: Record<string, string> = {
   Legal: "t0",
   Dashboard: "t0",
 };
+/** Two example cards floating on the right of the hero (decoration only). */
+const DECO = [
+  { term: "ROAS (return on ad spend)", short: "ROAS", cls: "mt-f1" },
+  { term: "CTA (call-to-action)", short: "CTA", cls: "mt-f2" },
+];
 const LETTERS = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 const letterOf = (term: string) => (/^[0-9]/.test(term) ? "#" : term[0].toUpperCase());
 
@@ -44,6 +49,23 @@ export function MarketingtermenContent() {
     <>
       <section className="mt-hero">
         <div className="mt-wrap">
+          <div className="mt-deco" aria-hidden="true">
+            <span className="mt-ring" style={{ width: 420, height: 420, right: -60, top: -90 }} />
+            <span className="mt-ring" style={{ width: 220, height: 220, right: 380, top: 170 }} />
+            <span className="mt-dot" style={{ right: 400, top: 20, background: "#5EC0FA" }} />
+            <span className="mt-dot" style={{ right: 30, top: 250, background: "#FAE84E", width: 10, height: 10 }} />
+            <span className="mt-dot" style={{ right: 200, top: 340, background: "#B48DFF", width: 6, height: 6 }} />
+            {DECO.map((d) => {
+              const x = terms.find((y) => y.term === d.term)!;
+              return (
+                <div key={d.term} className={`mt-float ${d.cls}`}>
+                  <b translate="no">{d.short}</b>
+                  <p>{t(x.uitleg)}</p>
+                  <span className={`mt-lbl ${TONE[x.dienst] ?? "t3"}`} translate="no">{x.dienst}</span>
+                </div>
+              );
+            })}
+          </div>
           <span className="mt-eyebrow">{t("Marketingtermen")}</span>
           <h1>
             {t("Marketing in")}{" "}
