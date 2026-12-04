@@ -23,22 +23,14 @@ const reasons = [
   },
 ];
 
-/** Work for clients in and around Rotterdam. */
+/** Work for clients in and around Rotterdam (images are 800px versions). */
 const cases: { page: PageId; img: string; place: string; name: string; text: string }[] = [
-  {
-    page: "CaseBuru",
-    img: "buru-construction-01",
-    place: "Rotterdam",
-    name: "Buru Construction",
-    text: "Een nieuw merk met een eigen stier als mascotte, en een website die erbij past.",
-  },
-  {
-    page: "CaseGromotion",
-    img: "gromotion-01",
-    place: "Hendrik-Ido-Ambacht",
-    name: "Gromotion",
-    text: "Een nieuw logo en een frisse website voor een fysiotherapiepraktijk.",
-  },
+  { page: "CaseBuru", img: "/media/projects/buru-construction-01-800.webp", place: "Rotterdam", name: "Buru Construction", text: "Een nieuw merk met een eigen stier als mascotte, en een website die erbij past." },
+  { page: "CaseCherries", img: "/media/projects/cherries-01-800.webp", place: "Rotterdam", name: "Cherries", text: "Een speelse Shopify-webshop voor trendy telefoonaccessoires." },
+  { page: "CaseSharkys", img: "/media/cases/sharkys-laptop-800.webp", place: "Capelle aan den IJssel", name: "Sharkys", text: "Een nieuwe website waarop bezoekers in één klik een try-out van 3 dagen claimen." },
+  { page: "CaseGreenTeam", img: "/media/projects/greenteam-01-800.webp", place: "Capelle aan den IJssel", name: "GreenTeam", text: "Een website met een prijscalculator die direct een eerlijke prijsindicatie geeft." },
+  { page: "CaseMinimasters", img: "/media/projects/minimasters-playground-22-800.webp", place: "Waddinxveen", name: "Minimasters Playground", text: "Een website en raamstickering, van idee tot oplevering." },
+  { page: "CaseGromotion", img: "/media/projects/gromotion-01-800.webp", place: "Hendrik-Ido-Ambacht", name: "Gromotion", text: "Een nieuw logo en een frisse website voor een fysiotherapiepraktijk." },
 ];
 
 export function MarketingbureauRotterdamContent() {
@@ -140,10 +132,10 @@ export function MarketingbureauRotterdamContent() {
             </Accent>
           </h2>
           <p className="mr-lead">{t("Een greep uit wat we deden voor ondernemers in en rond Rotterdam.")}</p>
-          <div className="mr-grid mr-grid-2">
+          <div className="mr-grid">
             {cases.map((c) => (
               <a className="mr-case" href={href(c.page)} key={c.page}>
-                <img src={`/media/projects/${c.img}-800.webp`} alt="" loading="lazy" width={800} height={500} />
+                <img src={c.img} alt="" loading="lazy" width={800} height={500} />
                 <div className="mr-case-in">
                   <span className="mr-place">{t(c.place)}</span>
                   <h3 translate="no">{c.name}</h3>
