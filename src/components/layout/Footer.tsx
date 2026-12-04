@@ -3,6 +3,7 @@ import type { ServerTr } from "@/i18n/server";
 import { navSection } from "@/i18n/config";
 import { reviewLinks, reviews } from "@/data/reviews";
 import { FooterReview } from "./FooterReview";
+import { NewsletterSignup } from "./NewsletterSignup";
 
 /** Short reviews that rotate in the footer card (names as in data/reviews.ts). */
 const FOOTER_REVIEWS = ["Sarbjit Singh Mann", "Jim Davids", "J.S Konings", "Sara Kamah"];
@@ -827,6 +828,21 @@ export function Footer({ tr }: { tr: ServerTr }) {
             </div>
           </div>
         </div>
+        <NewsletterSignup
+          locale={tr.locale}
+          text={{
+            title: t("Mag Karim je af en toe mailen?"),
+            role: "Founder / Owner",
+            body: t("Alleen als ik echt iets te vertellen heb: een nieuwe kans, een inzicht uit ons klantwerk of een tip die je meteen kunt gebruiken."),
+            label: t("E-mailadres"),
+            placeholder: t("Je e-mailadres"),
+            button: t("Aanmelden"),
+            note: t("Je krijgt eerst een mail om te bevestigen. Afmelden kan altijd."),
+            done: t("Bijna klaar! Check je inbox en bevestig je aanmelding."),
+            invalid: t("Vul een geldig e-mailadres in."),
+            error: t("Dat lukte niet. Probeer het later nog eens of mail naar info@achieve.nl."),
+          }}
+        />
         <div
           className="foot-bottom"
           style={{
