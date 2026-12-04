@@ -2723,9 +2723,11 @@ export function VoorwaardenContent() {
               {t("Correspondentieadres:")}
             </p>
             <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3A4150" }}>
-              {t("Cypresbaan 3")}
-              <br />
-              {t("2908 LT, Capelle aan den IJssel")}
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Achieve,+Cypresbaan+3,+2908+LT+Capelle+aan+den+IJssel" target="_blank" rel="noopener" className="addr-link" style={{ color: "inherit", textDecoration: "none" }}>
+                {t("Cypresbaan 3")}
+                <br />
+                {t("2908 LT, Capelle aan den IJssel")}
+              </a>
               <br />
               {t("Nederland")}
             </p>
