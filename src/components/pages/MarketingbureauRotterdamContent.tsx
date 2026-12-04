@@ -39,13 +39,6 @@ const cases: { page: PageId; img: string; place: string; name: string; text: str
     name: "Gromotion",
     text: "Een nieuw logo en een frisse website voor een fysiotherapiepraktijk.",
   },
-  {
-    page: "CaseDeLimes",
-    img: "de-limes-cover",
-    place: "Zuid-Holland",
-    name: "Huisartsenposten De Limes",
-    text: "Twee wervingsvideo's voor triagisten.",
-  },
 ];
 
 export function MarketingbureauRotterdamContent() {
@@ -147,7 +140,7 @@ export function MarketingbureauRotterdamContent() {
             </Accent>
           </h2>
           <p className="mr-lead">{t("Een greep uit wat we deden voor ondernemers in en rond Rotterdam.")}</p>
-          <div className="mr-grid">
+          <div className="mr-grid mr-grid-2">
             {cases.map((c) => (
               <a className="mr-case" href={href(c.page)} key={c.page}>
                 <img src={`/media/projects/${c.img}-800.webp`} alt="" loading="lazy" width={800} height={500} />

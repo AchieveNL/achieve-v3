@@ -106,7 +106,7 @@ export function CaseDeLimesContent() {
           }}
         >
           <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.12em", textTransform: "uppercase", color: "#FAE84E" }}>
-            <span>{t("Zorg")}</span> <span aria-hidden="true">{t("·")}</span> <span>{t("Zuid-Holland")}</span>
+            <span>{t("Zorg")}</span> <span aria-hidden="true">{t("·")}</span> <span>{t("Noord-Holland")}</span>
           </span>
           <h1
             translate="no"
@@ -232,7 +232,7 @@ export function CaseDeLimesContent() {
               <dt style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: "#8639FA" }}>
                 {t("Markt")}
               </dt>
-              <dd style={{ margin: "0", fontSize: "16px", fontWeight: "600", color: "#1F246C" }}>{t("Zuid-Holland")}</dd>
+              <dd style={{ margin: "0", fontSize: "16px", fontWeight: "600", color: "#1F246C" }}>{t("Noord-Holland")}</dd>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               <dt style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: "#8639FA" }}>
@@ -417,7 +417,7 @@ export function CaseDeLimesContent() {
               </h3>
               <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#3A4150" }}>
                 {t(
-                  "Huisartsenposten De Limes is een coöperatieve organisatie die 24/7 spoedeisende huisartsen­zorg biedt in de regio Zuid-Holland. Hun missie is om toegankelijke en hoogwaardige spoedzorg te leveren, terwijl medewerkers zich gewaardeerd voelen en nieuwe zorgprofessionals worden aangemoedigd om zich aan te sluiten. Onze taak was om een informatieve en inspirerende video te maken die de rol van een triagist belicht, een sleutelpositie waar veel mensen nog niet bekend mee zijn, om zo nieuw personeel aan te trekken en uit te leggen hoe de huisartsenpost buiten kantoortijden werkt.",
+                  "Huisartsenposten De Limes is een coöperatieve organisatie die 24/7 spoedeisende huisartsen­zorg biedt in de regio Noord-Holland. Hun missie is om toegankelijke en hoogwaardige spoedzorg te leveren, terwijl medewerkers zich gewaardeerd voelen en nieuwe zorgprofessionals worden aangemoedigd om zich aan te sluiten. Onze taak was om een informatieve en inspirerende video te maken die de rol van een triagist belicht, een sleutelpositie waar veel mensen nog niet bekend mee zijn, om zo nieuw personeel aan te trekken en uit te leggen hoe de huisartsenpost buiten kantoortijden werkt.",
                 )}
               </p>
             </li>
