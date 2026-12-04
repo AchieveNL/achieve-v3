@@ -1,11 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-
-/** Klaviyo account and lists (Klanten NL / Klanten EN). Both lists use double opt-in. */
-const KLAVIYO_COMPANY = "TVzgzw";
-const LIST_NL = "WRw8tB";
-const LIST_EN = "Sj8hss";
+import { useId, useState, type FormEvent } from "react";
+import { subscribeToMails } from "@/lib/klaviyo";
 
 export type NewsletterText = {
   title: string;
@@ -25,11 +21,21 @@ export type NewsletterText = {
 
 type State = "idle" | "busy" | "done" | "noname" | "invalid" | "error";
 
-export function NewsletterSignup({ locale, text }: { locale: string; text: NewsletterText }) {
+export function NewsletterSignup({
+  locale,
+  text,
+  variant = "footer",
+  source = "Website footer",
+}: {
+  locale: string;
+  text: NewsletterText;
+  variant?: "footer" | "card";
+  source?: string;
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
-  const dutch = locale === "nl";
+  const msgId = useId();
   const failed = state === "noname" || state === "invalid" || state === "error";
 
   async function submit(e: FormEvent) {
@@ -45,35 +51,8 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
       return;
     }
     setState("busy");
-    try {
-      const res = await fetch(`https://a.klaviyo.com/client/subscriptions?company_id=${KLAVIYO_COMPANY}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/vnd.api+json", revision: "2025-01-15" },
-        body: JSON.stringify({
-          data: {
-            type: "subscription",
-            attributes: {
-              custom_source: "achieve.nl footer",
-              profile: {
-                data: {
-                  type: "profile",
-                  attributes: {
-                    email: value,
-                    first_name: firstName,
-                    properties: { taal: dutch ? "Nederlands" : "Engels", bron: "Website footer", websitetaal: locale },
-                    subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } },
-                  },
-                },
-              },
-            },
-            relationships: { list: { data: { type: "list", id: dutch ? LIST_NL : LIST_EN } } },
-          },
-        }),
-      });
-      setState(res.ok ? "done" : "error");
-    } catch {
-      setState("error");
-    }
+    const ok = await subscribeToMails({ email: value, firstName, locale, source });
+    setState(ok ? "done" : "error");
   }
 
   function reset() {
@@ -81,7 +60,7 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
   }
 
   return (
-    <div className="foot-news">
+    <div className={variant === "card" ? "foot-news foot-news--card" : "foot-news"}>
       <div>
         <h2 className="foot-news-title">{text.title}</h2>
         <div className="foot-news-role" translate="no">
@@ -109,7 +88,7 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
               placeholder={text.namePlaceholder}
               aria-label={text.nameLabel}
               aria-invalid={state === "noname" || undefined}
-              aria-describedby="foot-news-msg"
+              aria-describedby={msgId}
             />
             <input
               type="email"
@@ -124,7 +103,7 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
               placeholder={text.placeholder}
               aria-label={text.label}
               aria-invalid={state === "invalid" || undefined}
-              aria-describedby="foot-news-msg"
+              aria-describedby={msgId}
             />
             <button type="submit" className="social-btn" disabled={state === "busy"}>
               {text.button}
@@ -146,7 +125,7 @@ export function NewsletterSignup({ locale, text }: { locale: string; text: Newsl
           </form>
         )}
         {state !== "done" && (
-          <small id="foot-news-msg" className={failed ? "foot-news-msg is-error" : "foot-news-msg"} role={failed ? "alert" : undefined}>
+          <small id={msgId} className={failed ? "foot-news-msg is-error" : "foot-news-msg"} role={failed ? "alert" : undefined}>
             {state === "noname" ? text.nameMissing : state === "invalid" ? text.invalid : state === "error" ? text.error : text.note}
           </small>
         )}
