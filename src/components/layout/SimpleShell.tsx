@@ -11,6 +11,7 @@ import { Footer } from "./Footer";
 import { SimpleFooter } from "./SimpleFooter";
 import { SimpleHeader } from "./SimpleHeader";
 import { SvgDefs } from "./SvgDefs";
+import { CookieBanner } from "./CookieBanner";
 
 /**
  * Light shell for thank-you, 404 and legal pages: logo, language and "Terug naar home" instead of the full menu.
@@ -55,6 +56,7 @@ export async function SimpleShell({
       <TipPlace />
       {progress && <ReadingProgress />}
       <PageLoader />
+      <CookieBanner />
     </I18nProvider>
   );
 }

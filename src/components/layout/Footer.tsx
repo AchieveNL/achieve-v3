@@ -4,6 +4,7 @@ import { navSection } from "@/i18n/config";
 import { reviewLinks, reviews } from "@/data/reviews";
 import { FooterReview } from "./FooterReview";
 import { NewsletterSignup } from "./NewsletterSignup";
+import { CookieSettingsLink } from "./CookieBanner";
 
 /** Short reviews that rotate in the footer card (names as in data/reviews.ts). */
 const FOOTER_REVIEWS = ["Sarbjit Singh Mann", "Jim Davids", "J.S Konings", "Sara Kamah"];
@@ -670,6 +671,9 @@ export function Footer({ tr }: { tr: ServerTr }) {
                     >
                       {t("Privacy Policy")}
                     </a>
+                  </li>
+                  <li>
+                    <CookieSettingsLink className="foot-cookie" />
                   </li>
                   <li>
                     <a
