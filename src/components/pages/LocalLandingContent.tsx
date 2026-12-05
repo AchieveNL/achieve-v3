@@ -3,37 +3,12 @@
 import { useTr } from "@/i18n/I18nProvider";
 import type { PageId } from "@/i18n/config";
 import { Accent } from "@/components/ui/Accent";
-import { rotterdamFaq } from "@/data/rotterdam";
+import type { LocalPage } from "@/data/locations";
 
 const MAPS = "https://www.google.com/maps/dir/?api=1&destination=Achieve,+Cypresbaan+3,+2908+LT+Capelle+aan+den+IJssel";
 
-/** Why a nearby agency: three short reasons. */
-const reasons = [
-  {
-    title: "Aan tafel, niet alleen op een scherm",
-    text: "Je groeigesprek kan gewoon bij ons op kantoor in Capelle aan den IJssel, vlak bij Rotterdam. Liever online? Dat kan ook.",
-  },
-  {
-    title: "Gevonden worden in je eigen regio",
-    text: "We zorgen dat Rotterdammers je vinden: met je Google Bedrijfsprofiel, lokale zoekwoorden en advertenties die alleen draaien in Rotterdam en omgeving.",
-  },
-  {
-    title: "Eén team voor merk, website en marketing",
-    text: "Per dienst een eigen specialist, en één vast aanspreekpunt. Je hoeft niet zelf drie bureaus aan elkaar te knopen.",
-  },
-];
-
-/** Work for clients in and around Rotterdam (images are 800px versions). */
-const cases: { page: PageId; img: string; place: string; name: string; text: string }[] = [
-  { page: "CaseBuru", img: "/media/projects/buru-construction-01-800.webp", place: "Rotterdam", name: "Buru Construction", text: "Een nieuw merk met een eigen stier als mascotte, en een website die erbij past." },
-  { page: "CaseCherries", img: "/media/projects/cherries-01-800.webp", place: "Rotterdam", name: "Cherries", text: "Een speelse Shopify-webshop voor trendy telefoonaccessoires." },
-  { page: "CaseSharkys", img: "/media/cases/sharkys-laptop-800.webp", place: "Capelle aan den IJssel", name: "Sharkys", text: "Een nieuwe website waarop bezoekers in één klik een try-out van 3 dagen claimen." },
-  { page: "CaseGreenTeam", img: "/media/projects/greenteam-01-800.webp", place: "Capelle aan den IJssel", name: "GreenTeam", text: "Een website met een prijscalculator die direct een eerlijke prijsindicatie geeft." },
-  { page: "CaseMinimasters", img: "/media/projects/minimasters-playground-22-800.webp", place: "Waddinxveen", name: "Minimasters Playground", text: "Een website en raamstickering, van idee tot oplevering." },
-  { page: "CaseGromotion", img: "/media/projects/gromotion-01-800.webp", place: "Hendrik-Ido-Ambacht", name: "Gromotion", text: "Een nieuw logo en een frisse website voor een fysiotherapiepraktijk." },
-];
-
-export function MarketingbureauRotterdamContent() {
+/** Local landing page ("Marketingbureau <plaats>"); the text per city lives in data/locations.ts. */
+export function LocalLandingContent({ data }: { data: LocalPage }) {
   const { t, href } = useTr();
   const rich = (a: string, link?: PageId) => {
     const txt = t(a);
@@ -55,16 +30,12 @@ export function MarketingbureauRotterdamContent() {
           <div className="mr-hero-txt">
             <span className="mr-eyebrow">{t("Achieve · Capelle aan den IJssel")}</span>
             <h1>
-              {t("Marketingbureau voor Rotterdam,")}{" "}
+              {t(data.h1)}{" "}
               <Accent from="#B48DFF" to="#5EC0FA">
-                <span className="mr-grad">{t("om de hoek.")}</span>
+                <span className="mr-grad">{t(data.h1Accent)}</span>
               </Accent>
             </h1>
-            <p className="mr-intro">
-              {t(
-                "Achieve zit in Capelle aan den IJssel, vlak bij Rotterdam. Merk, website en online marketing onder één dak, met mensen die je ook gewoon in het echt spreekt.",
-              )}
-            </p>
+            <p className="mr-intro">{t(data.intro)}</p>
             <div className="mr-ctas">
               <a className="glow d2 mr-btn" href="https://calendly.com/vrijblijvendgesprek/" target="_blank" rel="noopener">
                 {t("Plan je groeigesprek")}
@@ -113,7 +84,7 @@ export function MarketingbureauRotterdamContent() {
             </Accent>
           </h2>
           <div className="mr-grid">
-            {reasons.map((r) => (
+            {data.reasons.map((r) => (
               <article className="mr-card" key={r.title}>
                 <h3>{t(r.title)}</h3>
                 <p>{t(r.text)}</p>
@@ -131,9 +102,9 @@ export function MarketingbureauRotterdamContent() {
               <span className="mr-grad2">{t("de regio.")}</span>
             </Accent>
           </h2>
-          <p className="mr-lead">{t("Een greep uit wat we deden voor ondernemers in en rond Rotterdam.")}</p>
+          <p className="mr-lead">{t(data.casesLead)}</p>
           <div className="mr-grid">
-            {cases.map((c) => (
+            {data.cases.map((c) => (
               <a className="mr-case" href={href(c.page)} key={c.page}>
                 <img src={c.img} alt="" loading="lazy" width={800} height={500} />
                 <div className="mr-case-in">
@@ -153,11 +124,11 @@ export function MarketingbureauRotterdamContent() {
           <h2>
             {t("Vragen uit")}{" "}
             <Accent from="#8639FA" to="#0F8AE5">
-              <span className="mr-grad2">{t("Rotterdam.")}</span>
+              <span className="mr-grad2">{t(data.faqAccent)}</span>
             </Accent>
           </h2>
           <div className="mr-faq">
-            {rotterdamFaq.map((f) => (
+            {data.faq.map((f) => (
               <details key={f.q}>
                 <summary>
                   <span>{t(f.q)}</span>
