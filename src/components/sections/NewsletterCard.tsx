@@ -15,7 +15,7 @@ export function NewsletterCard({ source, title, style }: { source: string; title
         source={source}
         text={{
           title: title ?? t("Mag ik je af en toe mailen?"),
-          role: "Karim · Founder / Owner",
+          role: "Karim · Owner / Founder",
           body: t("Alleen als ik echt iets te vertellen heb: een nieuwe kans, een inzicht uit ons klantwerk of een tip die je meteen kunt gebruiken."),
           nameLabel: t("Voornaam"),
           namePlaceholder: t("Je voornaam"),
