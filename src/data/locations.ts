@@ -18,7 +18,7 @@ export type LocalPage = {
   faq: { q: string; a: string; link?: PageId }[];
 };
 
-/** Client work in and around Rotterdam and Capelle (images are 800px versions). */
+/** Client work in the region (images are 800px versions). */
 const CASES = {
   buru: { page: "CaseBuru", img: "/media/projects/buru-construction-01-800.webp", place: "Rotterdam", name: "Buru Construction", text: "Een nieuw merk met een eigen stier als mascotte, en een website die erbij past." },
   cherries: { page: "CaseCherries", img: "/media/projects/cherries-01-800.webp", place: "Rotterdam", name: "Cherries", text: "Een speelse Shopify-webshop voor trendy telefoonaccessoires." },
@@ -128,6 +128,57 @@ export const capelle: LocalPage = {
     },
     {
       q: "Wat kost een marketingbureau in Capelle aan den IJssel?",
+      a: "Bij Achieve werk je met vaste pakketten en heldere prijzen. Op onze [tarievenpagina] zie je per dienst wat het kost.",
+      link: "Tarieven",
+    },
+  ],
+};
+
+export const dordrecht: LocalPage = {
+  page: "MarketingbureauDordrecht",
+  title: "Marketingbureau Dordrecht | Achieve uit Capelle aan den IJssel",
+  description:
+    "Op zoek naar een marketingbureau in Dordrecht? Achieve zit via de A16 vlakbij, in Capelle aan den IJssel: merk, website en online marketing onder één dak.",
+  areaServed: ["Dordrecht"],
+  h1: "Marketingbureau voor Dordrecht,",
+  h1Accent: "via de A16.",
+  intro:
+    "Achieve zit in Capelle aan den IJssel, via de A16 snel bereikbaar vanuit Dordrecht en de rest van de Drechtsteden. Merk, website en online marketing onder één dak, met mensen die je ook gewoon in het echt spreekt.",
+  reasons: [
+    {
+      title: "Aan tafel, niet alleen op een scherm",
+      text: "Je groeigesprek kan gewoon bij ons op kantoor in Capelle aan den IJssel, via de A16 snel bereikbaar vanuit Dordrecht. Liever online? Dat kan ook.",
+    },
+    {
+      title: "Gevonden worden in de Drechtsteden",
+      text: "We zorgen dat Dordtenaren je vinden: met je Google Bedrijfsprofiel, lokale zoekwoorden en advertenties die alleen draaien in Dordrecht en omgeving.",
+    },
+    ONE_TEAM,
+  ],
+  casesLead: "Een greep uit wat we deden voor ondernemers in de Drechtsteden en de rest van de regio.",
+  cases: [CASES.gromotion, CASES.buru, CASES.cherries, CASES.sharkys, CASES.greenteam, CASES.minimasters],
+  faqAccent: "Dordrecht.",
+  faq: [
+    {
+      q: "Zit Achieve in Dordrecht?",
+      a: "Nee. Ons kantoor staat aan de Cypresbaan 3 in Capelle aan den IJssel. Vanuit Dordrecht ben je er via de A16 snel, en een gesprek kan ook gewoon online.",
+    },
+    {
+      q: "Kan ik langskomen voor een kennismaking?",
+      a: "Graag. Het groeigesprek kan bij ons aan tafel in Capelle. Liever online? Dat kan ook. [Plan je groeigesprek] en we spreken een moment af.",
+      link: "Contact",
+    },
+    {
+      q: "Werken jullie al voor bedrijven in de Drechtsteden?",
+      a: "Ja. Voor Gromotion, een fysiotherapiepraktijk in Hendrik-Ido-Ambacht, maakten we een nieuw logo en een frisse website. [Bekijk de case] om te zien hoe dat ging.",
+      link: "CaseGromotion",
+    },
+    {
+      q: "Kunnen jullie zorgen dat ik in Dordrecht beter gevonden word?",
+      a: "Ja. We zetten je Google Bedrijfsprofiel goed neer, schrijven pagina's op de zoekwoorden waar Dordtenaren op zoeken en richten je advertenties op Dordrecht en omgeving, zodat je budget niet wegloopt naar de rest van het land.",
+    },
+    {
+      q: "Wat kost een marketingbureau in Dordrecht?",
       a: "Bij Achieve werk je met vaste pakketten en heldere prijzen. Op onze [tarievenpagina] zie je per dienst wat het kost.",
       link: "Tarieven",
     },
