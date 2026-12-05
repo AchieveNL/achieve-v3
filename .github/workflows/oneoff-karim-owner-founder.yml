@@ -1,0 +1,20 @@
+name: oneoff-karim-owner-founder
+on:
+  push:
+    branches: [main]
+    paths: ['.oneoff/karim_title.py']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .oneoff/karim_title.py
+      - run: |
+          rm -rf .oneoff .github/workflows/oneoff-karim-owner-founder.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Karim: titel Owner / Founder op homepage, Over ons, footer en aanmeldblok"
+          git push
