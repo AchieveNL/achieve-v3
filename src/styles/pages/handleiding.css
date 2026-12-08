@@ -169,3 +169,6 @@
 @media (max-width:720px){.hl .guides{grid-template-columns:1fr}}
 @media (max-width:720px){.hl .hero .hl-ring,.hl .hero .dot{display:none}}
 .hl .guides:has(.guide:only-child){grid-template-columns:minmax(0,1fr)}
+.hl .guide-group+.guide-group{margin-top:64px}
+.hl .guides-h{font-size:32px;line-height:1.15;margin:0 0 24px}
+@media (max-width:720px){.hl .guide-group+.guide-group{margin-top:48px}.hl .guides-h{font-size:26px}}
