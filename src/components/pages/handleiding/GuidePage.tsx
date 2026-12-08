@@ -7,7 +7,7 @@ import { NewsletterCard } from "@/components/sections/NewsletterCard";
 import { fill, rich } from "./rich";
 
 /**
- * Shared layout of the client guides (Meta, TikTok). The content lives in a `Guide` object with Dutch
+ * Shared layout of the client guides (Meta, TikTok, Google). The content lives in a `Guide` object with Dutch
  * sentences; every sentence is looked up in the page dictionary (src/i18n/dict/<taal>/<Pagina>.json).
  * Markup inside sentences: see rich.tsx.
  */
@@ -36,6 +36,8 @@ export type Guide = {
   steps: GuideStep[];
   faq: [q: string, a: string][];
   mailSubject: string;
+  /** "mail" when the ID is an email address (the Google guides) instead of a number. */
+  idKind?: "mail";
 };
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -110,7 +112,8 @@ export function GuidePage({ g }: { g: Guide }) {
     if (tt.current) clearTimeout(tt.current);
     tt.current = setTimeout(() => setToast(""), 2200);
   };
-  const failed = t("Kopiëren lukte niet. Selecteer het nummer en kopieer het zelf.");
+  const isMail = g.idKind === "mail";
+  const failed = t(isMail ? "Kopiëren lukte niet. Selecteer het e-mailadres en kopieer het zelf." : "Kopiëren lukte niet. Selecteer het nummer en kopieer het zelf.");
   const copy = () => {
     try {
       navigator.clipboard.writeText(g.id).then(() => say(fill(t("Gekopieerd: {id}"), { id: g.id })), () => say(failed));
@@ -213,11 +216,11 @@ export function GuidePage({ g }: { g: Guide }) {
           <div className="idbox">
             <div>
               <small>{lk(t(g.idLabel))}</small>
-              <div className="num">{g.id}</div>
-              <p>{fill(t("Dit nummer heb je nodig in stap {n}."), { n: total })}</p>
+              <div className={isMail ? "num mail" : "num"}>{g.id}</div>
+              <p>{fill(t(isMail ? "Dit e-mailadres heb je nodig in stap {n}." : "Dit nummer heb je nodig in stap {n}."), { n: total })}</p>
             </div>
             <button type="button" className="k4" onClick={copy}>
-              {t("Kopieer het ID")}
+              {t(isMail ? "Kopieer het e-mailadres" : "Kopieer het ID")}
               <Arrow />
             </button>
           </div>

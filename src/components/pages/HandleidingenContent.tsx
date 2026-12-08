@@ -21,6 +21,30 @@ const guides: { page: PageId; label: string; title: string; text: string }[] = [
     title: "Geef ons toegang tot TikTok",
     text: "Zet alles klaar voor advertenties op TikTok en geef Achieve veilig toegang via je Business Center.",
   },
+  {
+    page: "HandleidingGTM",
+    label: "Google Tag Manager",
+    title: "Geef ons toegang tot Google Tag Manager",
+    text: "Maak Tag Manager aan voor je website en geef Achieve toegang met ons Google-account.",
+  },
+  {
+    page: "HandleidingGA",
+    label: "Google Analytics",
+    title: "Geef ons toegang tot Google Analytics",
+    text: "Maak Google Analytics aan en geef Achieve toegang tot de bezoekersgegevens van je website.",
+  },
+  {
+    page: "HandleidingGoogleAds",
+    label: "Google Ads",
+    title: "Geef ons toegang tot Google Ads",
+    text: "Zet een Google Ads-account klaar en geef Achieve toegang om je campagnes te beheren.",
+  },
+  {
+    page: "HandleidingMerchantCenter",
+    label: "Merchant Center",
+    title: "Geef ons toegang tot Merchant Center",
+    text: "Zet je webshop klaar voor Google Shopping en geef Achieve toegang tot Merchant Center.",
+  },
 ];
 
 export function HandleidingenContent() {
