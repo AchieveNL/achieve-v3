@@ -3,6 +3,7 @@ import { Montserrat, Poppins, Rajdhani, Source_Sans_3 } from "next/font/google";
 import { notFound } from "next/navigation";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { FaviconMotion } from "@/components/ui/FaviconMotion";
+import { Snowfall } from "@/components/ui/Snowfall";
 import { locales, isLocale } from "@/i18n/config";
 import { consentHeadScript } from "@/lib/consent";
 import "../globals.css";
@@ -54,7 +55,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       </head>
       <body>
         <FaviconMotion />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <Snowfall />
+        </MotionProvider>
       </body>
     </html>
   );
