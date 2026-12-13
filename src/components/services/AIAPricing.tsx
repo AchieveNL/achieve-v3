@@ -134,7 +134,7 @@ export function AIAPricing({ inTarieven = false }: { inTarieven?: boolean }) {
 
   type Plan = { id: string; sub: string; phase: string; price: string; total: string; pill: string; who: string; badge?: string };
   const PLANS: Plan[] = [
-    { id: "Test", sub: "3 maanden", phase: "maand 1 t/m 3", price: "€999", total: "€2.997 voor de hele test", pill: "3 maanden vast", who: "Voor wie eerst wil ervaren wat ChatGPT oplevert.", badge: "Start hier" },
+    { id: "Test", sub: "3 maanden", phase: "maand 1 t/m 3", price: "€997", total: "€2.991 voor de hele test", pill: "3 maanden vast", who: "Voor wie eerst wil ervaren wat ChatGPT oplevert.", badge: "Start hier" },
     { id: "Beheer", sub: "Na de test", phase: "vanaf maand 4", price: "€697", total: "Tot 2 onderwerpen", pill: "Maandelijks opzegbaar", who: "Voor wie wil doorgaan, of verder wil testen op dezelfde onderwerpen." },
     { id: "Groei", sub: "Na de test", phase: "vanaf maand 4", price: "€997", total: "Tot 4 onderwerpen", pill: "Maandelijks opzegbaar", who: "Voor wie wil uitbreiden naar meer onderwerpen of producten." },
   ];

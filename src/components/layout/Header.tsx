@@ -34,7 +34,7 @@ const PRICE_GROUPS: { label: string; items: Price[] }[] = [
     items: [
       { a: "sea", svc: "search-engine-advertising", name: "Search Engine Advertising", img: "search-engine-advertising", price: "€1.197" },
       { a: "sma", svc: "social-media-advertising", name: "Social Media Advertising", img: "social-media-advertising", price: "€897" },
-      { a: "aia", svc: "ai-advertising", name: "AI-native advertising", img: "ai-advertising", price: "€999" },
+      { a: "aia", svc: "ai-advertising", name: "AI-native advertising", img: "ai-advertising", price: "€997" },
     ],
   },
   {

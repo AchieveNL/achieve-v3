@@ -281,7 +281,7 @@ export function DienstAIAContent() {
               {t("Plan je groeigesprek")}
             </a>
             <span style={{ fontSize: "15px", color: "#D5DAE3" }}>
-              <strong style={{ color: "#FFFFFF", fontWeight: "700" }}>{t("Vanaf €999")}</strong> {t("per maand, ex. btw")}
+              <strong style={{ color: "#FFFFFF", fontWeight: "700" }}>{t("Vanaf €997")}</strong> {t("per maand, ex. btw")}
             </span>
           </div>
         </div>

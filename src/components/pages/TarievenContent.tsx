@@ -28,7 +28,7 @@ export function TarievenContent() {
     { g: 1, id: "smm", name: "Social Media Management", sub: "Content en community op je kanalen", price: "€497" },
     { g: 2, id: "sea", name: "Search Engine Advertising", sub: "Gevonden worden in Google", price: "€1.197" },
     { g: 2, id: "sma", name: "Social Media Advertising", sub: "Advertenties op Meta, TikTok en LinkedIn", price: "€897" },
-    { g: 2, id: "aia", name: "AI-native advertising", sub: "Advertenties in ChatGPT", price: "€999" },
+    { g: 2, id: "aia", name: "AI-native advertising", sub: "Advertenties in ChatGPT", price: "€997" },
     { g: 3, id: "email", name: "Email Marketing", sub: "Nieuwsbrieven en automatische flows", price: "€997" },
     { g: 3, id: "conversion-rate-optimization", name: "Conversion Rate Optimization", sub: "Meer klanten uit je bezoekers", price: "€797" },
     { g: 3, id: "dash", name: "Dashboard", sub: "Al je resultaten in één overzicht", price: "€997" },

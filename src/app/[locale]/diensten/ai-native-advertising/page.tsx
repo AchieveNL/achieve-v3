@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const meta = await pageMetadata(locale as Locale, "DienstAIA", {
     title: "Adverteren in ChatGPT | Achieve",
-    description: "Adverteren in ChatGPT met Achieve. Begin met een test van 3 maanden en beslis daarna op basis van cijfers, vanaf €999 per maand.",
+    description: "Adverteren in ChatGPT met Achieve. Begin met een test van 3 maanden en beslis daarna op basis van cijfers, vanaf €997 per maand.",
   });
   return meta;
 }
