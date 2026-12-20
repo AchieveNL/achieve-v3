@@ -703,7 +703,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
                     </a>
                   </li>
                   <li>
-                    <CookieSettingsLink className="foot-cookie" />
+                    <CookieSettingsLink className="foot-cookie foot-link" />
                   </li>
                   <li>
                     <a

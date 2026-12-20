@@ -643,6 +643,6 @@ footer .foot-cols>nav:first-child{border-top:none !important}
 .ck-no:hover{background:#1F246C;color:#FFFFFF}
 .ck-btn:focus-visible{outline:3px solid #FAE84E;outline-offset:2px}
 .foot-cookie{background:none;border:0;padding:8px 0;font:inherit;color:#D5DAE3;cursor:pointer;text-align:left}
-.foot-cookie:hover{color:#FFFFFF}
+.foot-cookie.foot-link{display:inline-block}
 @media (max-width:600px){.ck-banner{left:16px;right:16px;bottom:16px;width:auto;padding:20px}}
 @media (prefers-reduced-motion:reduce){.ck-btn{transition:none}}
