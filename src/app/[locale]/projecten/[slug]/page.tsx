@@ -12,6 +12,7 @@ import { CaseSushiTodayContent } from "@/components/cases/CaseSushiTodayContent"
 import { CaseZorggroepHaarlemmermeerContent } from "@/components/cases/CaseZorggroepHaarlemmermeerContent";
 import { CaseEraContourContent } from "@/components/cases/CaseEraContourContent";
 import { CaseMuijdenContent } from "@/components/cases/CaseMuijdenContent";
+import { CaseTrapofferteContent } from "@/components/cases/CaseTrapofferteContent";
 import { CaseDeLimesContent } from "@/components/cases/CaseDeLimesContent";
 import { CaseBioNippyContent } from "@/components/cases/CaseBioNippyContent";
 import { CaseCherriesContent } from "@/components/cases/CaseCherriesContent";
@@ -90,6 +91,11 @@ const CASES: Record<CaseId, { Content: ComponentType; title: string; description
     Content: CaseZorggroepHaarlemmermeerContent,
     title: "Zorggroep Haarlemmermeer: aftermovie van Praktijk van de Toekomst 2025 | Achieve",
     description: "Hoe Achieve voor Zorggroep Haarlemmermeer het congres Praktijk van de Toekomst 2025 vastlegde in een aftermovie van 51 seconden.",
+  },
+  CaseTrapofferte: {
+    Content: CaseTrapofferteContent,
+    title: "Trapofferte: een offerteplatform voor trappen op maat | Achieve",
+    description: "Hoe Achieve voor Trapofferte in één maand een maatwerkwebsite bouwde die huiseigenaren en trappenbouwers bij elkaar brengt.",
   },
   CaseMuijden: {
     Content: CaseMuijdenContent,

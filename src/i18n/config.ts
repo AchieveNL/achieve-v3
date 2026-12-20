@@ -58,6 +58,7 @@ export const routes = {
   CaseRonVanDam: "projecten/ron-van-dam",
   CaseBouwvergunningDirect: "projecten/bouwvergunning-direct",
   CaseZorggroepHaarlemmermeer: "projecten/zorggroep-haarlemmermeer",
+  CaseTrapofferte: "projecten/trapofferte",
   CaseMuijden: "projecten/van-muijden",
   CaseEraContour: "projecten/era-contour",
   CaseDeLimes: "projecten/de-limes",
