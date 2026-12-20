@@ -508,6 +508,11 @@ html:has(.jn-bar){scroll-behavior:smooth}
 .pj-title{color:inherit;text-decoration:none;transition:color .2s ease}
 .pj-title:hover,.pj-title:focus-visible{color:#0F8AE5}
 .pj-title:focus-visible{outline:2px solid #8639FA;outline-offset:3px;border-radius:4px}
+.site-link{color:#1F246C;text-decoration:underline;text-decoration-color:rgba(31,36,108,.3);text-underline-offset:4px;transition:color .2s ease,text-decoration-color .2s ease}
+.site-link:hover,.site-link:focus-visible{color:#0F8AE5;text-decoration-color:#0F8AE5}
+.site-link:focus-visible{outline:2px solid #8639FA;outline-offset:3px;border-radius:4px}
+/* Gallery buttons and bars that come after the image link stay clickable above it. */
+.img-link ~ *{z-index:2}
 
 /* Knoppen met inschuivend pijltje: de tekst loopt nooit over twee regels, ook niet bij hover */
 :is(.btn-ghost,.btn-glass,.btn-outline,.btn-white,.feat-cta,.k3-out,.social-btn,.tf-k4,.ty-btn,.ty-ghost){white-space:nowrap}

@@ -6,6 +6,7 @@ import { Fragment, useState } from "react";
 import { projectFilters, projects } from "@/data/projects";
 import { Accent } from "@/components/ui/Accent";
 import { LazyVideo } from "@/components/ui/LazyVideo";
+import { ImgLink } from "@/components/ui/ImgLink";
 
 /** Newest year first, oldest at the bottom; within a year the order in projects.ts holds. */
 const ALL = [...projects].sort((a, b) => (b.year || 0) - (a.year || 0));
@@ -172,6 +173,7 @@ export function ProjectGrid() {
                         ))}
                       </>
                     )}
+                    <ImgLink href={p.href} label={t(String(p.name))} />
                     {p.multi && (
                       <>
                         <div

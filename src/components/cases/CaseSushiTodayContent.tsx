@@ -6,6 +6,7 @@ import { Fragment, useState } from "react";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { Accent } from "@/components/ui/Accent";
 import { Tip } from "@/components/ui/Tip";
+import { ImgLink } from "@/components/ui/ImgLink";
 
 export function CaseSushiTodayContent() {
   const { t, ta, href } = useTr();
@@ -288,7 +289,7 @@ export function CaseSushiTodayContent() {
                   target="_blank"
                   rel="noopener"
                   translate="no"
-                  style={{ color: "#1F246C", textUnderlineOffset: "4px" }}
+                  className="site-link"
                 >
                   {"SushiToday.nl"}
                 </a>
@@ -817,6 +818,7 @@ export function CaseSushiTodayContent() {
                   aria-label={ta("Sporter traint met battle ropes in de sportschool van Sharkys")}
                   style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }}
                 />
+                <ImgLink href={href("CaseSharkys")} label="Sharkys" />
               </div>
               <div style={{ flex: "1", padding: "28px 32px 28px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
@@ -911,6 +913,7 @@ export function CaseSushiTodayContent() {
                   loading="lazy"
                   style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }}
                 />
+                <ImgLink href={href("CaseRCpeptides")} label="RCpeptides" />
               </div>
               <div style={{ flex: "1", padding: "28px 32px 28px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
@@ -1011,6 +1014,7 @@ export function CaseSushiTodayContent() {
                   loading="lazy"
                   style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }}
                 />
+                <ImgLink href={href("CaseMinimasters")} label="Minimasters Playground" />
               </div>
               <div style={{ flex: "1", padding: "28px 32px 28px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>

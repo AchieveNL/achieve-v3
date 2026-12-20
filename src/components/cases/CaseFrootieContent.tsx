@@ -7,6 +7,7 @@ import { Fragment, useState } from "react";
 import { Accent } from "@/components/ui/Accent";
 import { Tip } from "@/components/ui/Tip";
 import { LazyVideo } from "@/components/ui/LazyVideo";
+import { ImgLink } from "@/components/ui/ImgLink";
 
 export function CaseFrootieContent() {
   // Hero photo (the LCP image): fetch it right away.
@@ -291,7 +292,7 @@ export function CaseFrootieContent() {
                   target="_blank"
                   rel="noopener"
                   translate="no"
-                  style={{ color: "#1F246C", textUnderlineOffset: "4px" }}
+                  className="site-link"
                 >
                   {"Frootie.nl"}
                 </a>{" "}
@@ -791,6 +792,7 @@ export function CaseFrootieContent() {
                   aria-label={ta("Sporter traint met battle ropes in de sportschool van Sharkys")}
                   style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }}
                 />
+                <ImgLink href={href("CaseSharkys")} label="Sharkys" />
               </div>
               <div style={{ flex: "1", padding: "28px 32px 28px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
@@ -885,6 +887,7 @@ export function CaseFrootieContent() {
                   loading="lazy"
                   style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }}
                 />
+                <ImgLink href={href("CaseRCpeptides")} label="RCpeptides" />
               </div>
               <div style={{ flex: "1", padding: "28px 32px 28px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
@@ -985,6 +988,7 @@ export function CaseFrootieContent() {
                   loading="lazy"
                   style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }}
                 />
+                <ImgLink href={href("CaseADirect")} label="A-Direct Autoparts" />
               </div>
               <div style={{ flex: "1", padding: "28px 32px 28px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>

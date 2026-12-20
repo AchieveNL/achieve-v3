@@ -7,6 +7,7 @@ import { Accent } from "@/components/ui/Accent";
 import { Tip } from "@/components/ui/Tip";
 import { LazyVideo } from "@/components/ui/LazyVideo";
 import { VidButton } from "@/components/ui/VidButton";
+import { ImgLink } from "@/components/ui/ImgLink";
 
 export function FeaturedCases() {
   const { t, ta, href } = useTr();
@@ -159,6 +160,7 @@ export function FeaturedCases() {
                         objectPosition: "44% center",
                       }}
                     />
+                    <ImgLink href={href("CaseRCpeptides")} label="RCpeptides" />
                   </div>
                   <div
                     style={{
@@ -406,6 +408,7 @@ export function FeaturedCases() {
                       style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover" }}
                     />
                     <VidButton style={{ top: "24px", right: "24px", bottom: "auto" }} />
+                    <ImgLink href={href("CaseSharkys")} label="Sharkys" />
                   </div>
                   <div
                     style={{
@@ -648,6 +651,7 @@ export function FeaturedCases() {
                         objectPosition: "center",
                       }}
                     />
+                    <ImgLink href={href("CaseADirect")} label="A-Direct Autoparts" />
                   </div>
                   <div
                     style={{
