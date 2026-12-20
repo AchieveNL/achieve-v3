@@ -11,7 +11,7 @@ export const imgWidths: Record<string, number> = {
   "/media/projects/trapofferte-01.webp": 1536,
   "/media/projects/trapofferte-02.webp": 1536,
   "/media/projects/trapofferte-03.webp": 1536,
-  "/media/projects/muijden-01.webp": 1920,
+  "/media/projects/muijden-01.webp": 1536,
   "/media/projects/muijden-02.webp": 1920,
   "/media/projects/muijden-03.webp": 1920,
   "/media/projects/era-contour-01.webp": 1920,
