@@ -64,6 +64,36 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "ERA Contour",
+    href: "CaseEraContour",
+    year: 2022,
+    sector: "Bouw en vastgoed",
+    cats: ["video"],
+    tags: [
+      {
+        label: "Video Marketing",
+        color: "#6E5A00",
+        bg: "#FFF6C7",
+      },
+    ],
+    result: "Twee vacaturevideo’s: communicatieadviseur en veiligheidscoördinator",
+    quote: "“Super tof vacaturefilmpje gemaakt samen met Achieve.”",
+    challenge: "Twee vacatures, twee heel verschillende kandidaten. In korte, herkenbare video’s laten we per functie de mensen, de werkplek en het werk van ERA Contour zien.",
+    initials: "EC",
+    tile: "linear-gradient(135deg, #1F246C 0%, #0F8AE5 100%)",
+    hasImg: true,
+    noImg: false,
+    img: "/media/projects/era-contour-01.webp",
+    alt: "Corporate recruiter loopt naar het kantoor van ERA Contour in Zoetermeer",
+    gallery: [
+      {
+        video: "/media/projects/era-contour-hero.mp4",
+        poster: "/media/projects/era-contour-01.webp",
+        alt: "Beelden uit de vacaturevideo van ERA Contour",
+      },
+    ],
+  },
+  {
     name: "Regio West-Brabant",
     href: "CaseRegioWestBrabant",
     year: 2020,

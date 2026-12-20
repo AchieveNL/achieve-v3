@@ -10,6 +10,7 @@ import { CaseRonVanDamContent } from "@/components/cases/CaseRonVanDamContent";
 import { CaseSharkysContent } from "@/components/cases/CaseSharkysContent";
 import { CaseSushiTodayContent } from "@/components/cases/CaseSushiTodayContent";
 import { CaseZorggroepHaarlemmermeerContent } from "@/components/cases/CaseZorggroepHaarlemmermeerContent";
+import { CaseEraContourContent } from "@/components/cases/CaseEraContourContent";
 import { CaseDeLimesContent } from "@/components/cases/CaseDeLimesContent";
 import { CaseBioNippyContent } from "@/components/cases/CaseBioNippyContent";
 import { CaseCherriesContent } from "@/components/cases/CaseCherriesContent";
@@ -88,7 +89,12 @@ const CASES: Record<CaseId, { Content: ComponentType; title: string; description
     Content: CaseZorggroepHaarlemmermeerContent,
     title: "Zorggroep Haarlemmermeer: aftermovie van Praktijk van de Toekomst 2025 | Achieve",
     description: "Hoe Achieve voor Zorggroep Haarlemmermeer het congres Praktijk van de Toekomst 2025 vastlegde in een aftermovie van 51 seconden.",
+  },  CaseEraContour: {
+    Content: CaseEraContourContent,
+    title: "ERA Contour: twee herkenbare vacaturevideo’s | Achieve",
+    description: "Hoe Achieve voor ERA Contour twee vacaturevideo’s maakte, voor een communicatieadviseur en een veiligheidscoördinator, volgens hun eigen huisstijl voor video.",
   },
+
   CaseDeLimes: {
     Content: CaseDeLimesContent,
     title: "HuisartsenSpoedpost De Limes: wervingsvideo's voor triagisten | Achieve",

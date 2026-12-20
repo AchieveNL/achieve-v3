@@ -8,6 +8,8 @@ export const imgWidths: Record<string, number> = {
   "/media/projects/bouwvergunningdirect-01.webp": 1920,
   "/media/projects/bouwvergunningdirect-02.webp": 1920,
   "/media/projects/zorggroep-haarlemmermeer-01.webp": 1920,
+  "/media/projects/era-contour-01.webp": 1920,
+  "/media/projects/era-contour-02.webp": 1920,
   "/media/projects/de-limes-01.webp": 1920,
   "/media/projects/de-limes-cover.webp": 1920,
   "/media/projects/bionippy-01.webp": 1920,
