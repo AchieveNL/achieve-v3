@@ -22,7 +22,7 @@ export function CaseMuijdenContent() {
     { img: "/media/projects/muijden-02.webp", alt: "Het dienstenoverzicht van Van Muijden Dakbedekking op een laptop" },
     { img: "/media/projects/muijden-03.webp", alt: "De pagina over dakonderhoud van Van Muijden op een laptop, met de homepage op een tablet" },
   ];
-  const N = 2;
+  const N = SLIDES.length;
   const ci = csI % N;
   const h = {
     csSlides: SLIDES.map((x, i) => ({ ...x, op: i === ci ? "1" : "0", hidden: i !== ci })),
