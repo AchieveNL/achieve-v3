@@ -1,0 +1,25 @@
+diff --git a/src/components/layout/Footer.tsx b/src/components/layout/Footer.tsx
+index 726990c..8ec1ab9 100644
+--- a/src/components/layout/Footer.tsx
++++ b/src/components/layout/Footer.tsx
+@@ -703,7 +703,7 @@ export function Footer({ tr }: { tr: ServerTr }) {
+                     </a>
+                   </li>
+                   <li>
+-                    <CookieSettingsLink className="foot-cookie" />
++                    <CookieSettingsLink className="foot-cookie foot-link" />
+                   </li>
+                   <li>
+                     <a
+diff --git a/src/styles/achieve.css b/src/styles/achieve.css
+index ef6650f..9ae1b0e 100644
+--- a/src/styles/achieve.css
++++ b/src/styles/achieve.css
+@@ -643,6 +643,6 @@ footer .foot-cols>nav:first-child{border-top:none !important}
+ .ck-no:hover{background:#1F246C;color:#FFFFFF}
+ .ck-btn:focus-visible{outline:3px solid #FAE84E;outline-offset:2px}
+ .foot-cookie{background:none;border:0;padding:8px 0;font:inherit;color:#D5DAE3;cursor:pointer;text-align:left}
+-.foot-cookie:hover{color:#FFFFFF}
++.foot-cookie.foot-link{display:inline-block}
+ @media (max-width:600px){.ck-banner{left:16px;right:16px;bottom:16px;width:auto;padding:20px}}
+ @media (prefers-reduced-motion:reduce){.ck-btn{transition:none}}
