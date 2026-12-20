@@ -22,7 +22,7 @@ export function CaseBouwvergunningDirectContent() {
     { img: "/media/projects/bouwvergunningdirect-02.webp", alt: "De pagina over de vergunningsaanvraag van BouwvergunningDirect op een tablet" },
     { img: "/media/projects/bouwvergunningdirect-03.webp", alt: "Het dienstenoverzicht van BouwvergunningDirect op een desktopscherm" },
   ];
-  const N = 2;
+  const N = SLIDES.length;
   const ci = csI % N;
   const h = {
     csSlides: SLIDES.map((x, i) => ({ ...x, op: i === ci ? "1" : "0", hidden: i !== ci })),
