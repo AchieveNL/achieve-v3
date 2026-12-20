@@ -22,7 +22,7 @@ export function CaseTrapofferteContent() {
     { img: "/media/projects/trapofferte-02.webp", alt: "De kostenpagina van Trapofferte op een laptop" },
     { img: "/media/projects/trapofferte-03.webp", alt: "Het aanvraagformulier van Trapofferte op een laptop" },
   ];
-  const N = 2;
+  const N = SLIDES.length;
   const ci = csI % N;
   const h = {
     csSlides: SLIDES.map((x, i) => ({ ...x, op: i === ci ? "1" : "0", hidden: i !== ci })),
