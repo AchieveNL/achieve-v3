@@ -1,0 +1,30 @@
+name: portretten-handtekening
+on:
+  push:
+    branches: [claude/handtekening-portretten]
+permissions:
+  contents: write
+jobs:
+  maak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin webp imagemagick
+      - run: |
+          set -e
+          T=public/media/team
+          S=public/media/signature
+          for f in $T/md/*.webp; do
+            n=$(basename $f .webp)
+            [ $n = karim ] && continue
+            if [ -f $T/$n.svg ]; then rsvg-convert -w 1331 $T/$n.svg -o /tmp/l.png
+            else convert $f -resize 1331x /tmp/l.png; fi
+            convert -size 1040x1040 xc:'#EFE8FD' /tmp/l.png -geometry -146+0 -composite \( -size 1040x1040 xc:black -fill white -draw 'circle 519.5,519.5 519.5,0' \) -alpha off -compose CopyOpacity -composite -resize 260x260 /tmp/r.png
+            convert /tmp/r.png -background white -alpha remove -alpha off \( /tmp/r.png -alpha extract -threshold 1% \) -compose CopyOpacity -composite -colors 255 $S/$n.gif
+          done
+          git rm -q .github/workflows/sig.yml
+          git config user.name Claude
+          git config user.email noreply@anthropic.com
+          git add $S
+          git commit -qm "Handtekening: portretten van het hele team als gif"
+          git push
