@@ -441,7 +441,13 @@ html:has(.jn-bar){scroll-behavior:smooth}
 :is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/niek."]{left:-9.6% !important;top:-5.8% !important}
 :is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/seyma."]{left:-6.6% !important;top:-12.3% !important}
 :is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/jonas."]{left:-8.7% !important;top:-5.8% !important}
-:is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/deborah."]{left:-14.5% !important;top:-8.5% !important;width:110% !important}
+:is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/deborah."]{left:-8% !important;top:-8.5% !important;width:110% !important}
+:is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/lenny."]{left:-7.5% !important;top:-5% !important}
+:is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/laura."]{left:-7.5% !important;top:-5% !important}
+:is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/loeka."]{left:-9% !important;top:-5% !important}
+:is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/inge."]{left:-8% !important;top:-5% !important}
+:is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/marijke."]{left:-9.5% !important;top:-5% !important}
+:is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/kyra."]{left:-8.5% !important;top:-5% !important}
 /* Over ons team cards: the face is drawn once, by the pop-out copy below. */
 .oo-face > div:first-child > img{opacity:0}
 @media (prefers-reduced-motion: reduce){.oo-face > div:first-child > img{opacity:1}}
