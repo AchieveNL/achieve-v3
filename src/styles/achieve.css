@@ -449,6 +449,7 @@ html:has(.jn-bar){scroll-behavior:smooth}
 :is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/marijke."]{left:-9.5% !important;top:-5% !important}
 :is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/kyra."]{left:-8.5% !important;top:-5% !important}
 :is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/jim."]{left:-10% !important;top:-5% !important}
+:is([style*="border-radius: 50%"],[style*="border-radius:50%"],.pl-face,.oo-pop > div) > img[src*="/romy."]{left:-9.5% !important;top:-5% !important}
 /* Over ons team cards: the face is drawn once, by the pop-out copy below. */
 .oo-face > div:first-child > img{opacity:0}
 @media (prefers-reduced-motion: reduce){.oo-face > div:first-child > img{opacity:1}}
