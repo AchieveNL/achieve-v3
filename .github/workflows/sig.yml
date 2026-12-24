@@ -1,0 +1,24 @@
+name: portret-handtekening
+on:
+  push:
+    branches: [claude/handtekening-jim]
+permissions:
+  contents: write
+jobs:
+  maak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin imagemagick
+      - run: |
+          set -e
+          S=public/media/signature
+          rsvg-convert -w 1331 public/media/team/jim.svg -o /tmp/l.png
+          convert -size 1040x1040 xc:'#EFE8FD' /tmp/l.png -geometry -146+0 -composite \( -size 1040x1040 xc:black -fill white -draw 'circle 519.5,519.5 519.5,0' \) -alpha off -compose CopyOpacity -composite -resize 260x260 /tmp/r.png
+          convert /tmp/r.png -background white -alpha remove -alpha off \( /tmp/r.png -alpha extract -threshold 1% \) -compose CopyOpacity -composite -colors 255 $S/jim.gif
+          git rm -q .github/workflows/sig.yml
+          git config user.name Claude
+          git config user.email noreply@anthropic.com
+          git add $S
+          git commit -qm "Handtekening: portret van Jim als gif"
+          git push
