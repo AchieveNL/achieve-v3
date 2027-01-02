@@ -107,7 +107,7 @@ export function AuditFloatCta() {
           <input id={`${id}n`} ref={firstField} name="naam" type="text" autoComplete="given-name" required maxLength={80} />
           <label htmlFor={`${id}b`}>{t("Bedrijfsnaam")}</label>
           <input id={`${id}b`} name="bedrijf" type="text" autoComplete="organization" required maxLength={120} />
-          <label htmlFor={`${id}l`}>{t("Website, Google of Instagram")}</label>
+          <label htmlFor={`${id}l`}>{t("Website")}</label>
           <input id={`${id}l`} name="link" type="text" inputMode="url" autoCapitalize="none" required maxLength={300} />
           <label htmlFor={`${id}e`}>{t("E-mailadres")}</label>
           <input id={`${id}e`} name="email" type="email" autoComplete="email" required maxLength={160} />

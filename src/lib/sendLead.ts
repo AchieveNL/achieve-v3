@@ -24,7 +24,7 @@ const LABELS: Record<string, string> = {
   toestemming: "Toestemming",
   cv: "CV",
   motivatie: "Motivatiebrief",
-  link: "Website, Google of Instagram",
+  link: "Website",
   taal: "Taal",
   nieuwsbrief: "Nieuwsbrief",
   bron: "Pagina",

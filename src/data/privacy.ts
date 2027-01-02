@@ -31,7 +31,7 @@ export const privacySections: PrivacySection[] = [
           },
           {
             b: "Gratis mini-audit aanvragen:",
-            text: "je voornaam, bedrijfsnaam, e-mailadres en de link naar je website, Google of Instagram. Daarmee maken we de audit, mailen we je die en nemen we er contact met je over op. We bewaren je aanvraag ook in Klaviyo. Je krijgt onze mails met tips alleen als je dat aanvinkt. Grondslag: jouw verzoek, en voor de mails jouw toestemming.",
+            text: "je voornaam, bedrijfsnaam, e-mailadres en website. Daarmee maken we de audit, mailen we je die en nemen we er contact met je over op. We bewaren je aanvraag ook in Klaviyo. Je krijgt onze mails met tips alleen als je dat aanvinkt. Grondslag: jouw verzoek, en voor de mails jouw toestemming.",
           },
           {
             b: "Groeigesprek plannen:",
