@@ -18,3 +18,5 @@
 .af-error{margin:4px 0 0;font-size:13px;line-height:1.45;color:#B3261E}
 /* With the form open the card may reach the header on low screens, so it goes on top of it. */
 .af-card.is-open{z-index:110}
+.af-check b{display:block;font-weight:600;color:#1F246C}
+.af-check i{display:block;margin-top:4px;font-style:normal;font-weight:600;color:#5A6273}

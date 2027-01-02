@@ -113,7 +113,11 @@ export function AuditFloatCta() {
           <input id={`${id}e`} name="email" type="email" autoComplete="email" required maxLength={160} />
           <label className="af-check">
             <input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} />
-            <span>{t("Ja, Achieve mag me af en toe mailen met tips")}</span>
+            <span>
+              <b>{t("Mag ik je af en toe mailen?")}</b>
+              {t("Alleen met een nieuwe kans, een inzicht of een tip die je meteen kunt gebruiken.")}
+              <i translate="no" dir="ltr">Karim · Owner / Founder</i>
+            </span>
           </label>
           <button type="submit" className="k1-bar af-btn" disabled={state === "busy"}>
             {t("Verstuur aanvraag")}
