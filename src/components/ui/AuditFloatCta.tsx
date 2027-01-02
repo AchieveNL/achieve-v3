@@ -117,7 +117,7 @@ export function AuditFloatCta() {
               <i translate="no" dir="ltr">Karim · Owner / Founder</i>
             </span>
           </label>
-          <button type="submit" className="k1-bar af-btn" disabled={state === "busy"}>
+          <button type="submit" className="af-btn" disabled={state === "busy"}>
             {t("Verstuur aanvraag")}
           </button>
           {state === "error" && (
@@ -137,7 +137,7 @@ export function AuditFloatCta() {
         <>
           <p className="af-title">{t("Hoe sterk is jouw merkstrategie?")}</p>
           <p className="af-text">{t("Vraag een gratis mini-audit aan. Je krijgt een eerlijke blik op je merk en één verbeterpunt waar je direct mee aan de slag kunt.")}</p>
-          <button type="button" className="k1-bar af-btn" onClick={() => setOpen(true)} tabIndex={tab}>
+          <button type="button" className="af-btn" onClick={() => setOpen(true)} tabIndex={tab}>
             {t("Vraag je gratis audit aan")}
           </button>
           <a href="https://calendly.com/vrijblijvendgesprek/" target="_blank" rel="noopener" className="feat-link af-link" tabIndex={tab}>
