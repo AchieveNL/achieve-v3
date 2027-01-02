@@ -1,0 +1,20 @@
+/* Mini-audit card (AuditFloatCta). Show/hide comes from .cs-float in pages/case.css. */
+.af-card{position:fixed;inset-inline-end:20px;bottom:20px;z-index:40;width:292px;max-width:calc(100vw - 40px);max-height:calc(100vh - 40px);overflow-y:auto;box-sizing:border-box;background:#FFFFFF;border-radius:16px;padding:20px 20px 12px;box-shadow:0 16px 40px rgba(31,36,108,0.2);display:flex;flex-direction:column;gap:8px}
+.af-close{position:absolute;top:4px;inset-inline-end:4px;width:44px;height:44px;border-radius:999px;border:none;background:transparent;color:#1F246C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.af-title{margin:0;padding-inline-end:32px;font-family:var(--font-display);font-size:19px;font-weight:700;line-height:1.1;color:#1F246C;outline:none}
+.af-text{margin:0;padding-bottom:4px;font-size:13px;line-height:1.5;color:#3A4150}
+.af-btn{margin-top:4px;min-height:44px;width:100%;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:linear-gradient(90deg,#8639FA 0%,#0F8AE5 100%);color:#FFFFFF;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.af-btn:disabled{opacity:.6;cursor:default}
+.af-link{align-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#1F246C;text-decoration:none}
+.af-form{display:flex;flex-direction:column;gap:4px;margin:0}
+.af-form .af-title{margin-bottom:8px}
+.af-form label{font-size:12px;font-weight:600;color:#1F246C}
+.af-form input:not([type=checkbox]){width:100%;height:40px;box-sizing:border-box;margin-bottom:4px;border:1px solid #8A8FB0;border-radius:8px;background:#FFFFFF;color:#1F246C;font-family:inherit;font-size:14px;padding:0 12px}
+.af-form input:focus-visible{outline:2px solid #8639FA;outline-offset:1px}
+.af-form .af-check{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-weight:400;line-height:1.45;color:#3A4150;cursor:pointer}
+.af-check input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:#8639FA;cursor:pointer}
+.af-note{margin:4px 0;font-size:12px;line-height:1.5;color:#5A6273}
+.af-note a{color:#1F246C;text-decoration:underline}
+.af-error{margin:4px 0 0;font-size:13px;line-height:1.45;color:#B3261E}
+/* With the form open the card may reach the header on low screens, so it goes on top of it. */
+.af-card.is-open{z-index:110}
