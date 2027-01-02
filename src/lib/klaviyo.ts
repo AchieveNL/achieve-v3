@@ -50,3 +50,54 @@ export async function subscribeToMails({
     return false;
   }
 }
+
+/**
+ * Keep a mini-audit request in Klaviyo: creates or updates the profile and logs "Mini-audit aangevraagd".
+ * No list and no marketing consent here; subscribeToMails does that, only for people who tick the box.
+ * klantstatus is left alone on purpose.
+ */
+export async function saveAuditRequest({
+  email,
+  firstName,
+  company,
+  link,
+  locale,
+  source,
+}: {
+  email: string;
+  firstName: string;
+  company: string;
+  link: string;
+  locale: string;
+  source: string;
+}): Promise<boolean> {
+  try {
+    const res = await fetch(`https://a.klaviyo.com/client/events?company_id=${KLAVIYO_COMPANY}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/vnd.api+json", revision: "2025-01-15" },
+      body: JSON.stringify({
+        data: {
+          type: "event",
+          attributes: {
+            properties: { bedrijf: company, link, websitetaal: locale, bron: source },
+            metric: { data: { type: "metric", attributes: { name: "Mini-audit aangevraagd" } } },
+            profile: {
+              data: {
+                type: "profile",
+                attributes: {
+                  email,
+                  first_name: firstName,
+                  organization: company,
+                  properties: { taal: locale === "nl" ? "Nederlands" : "Engels", websitetaal: locale, mini_audit_link: link },
+                },
+              },
+            },
+          },
+        },
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}

@@ -6,7 +6,7 @@ export type PrivacyItem = { b?: string; text: string };
 export type PrivacyBlock = { p: string } | { list: PrivacyItem[] };
 export type PrivacySection = { id: string; title: string; blocks: PrivacyBlock[] };
 
-export const privacyUpdated = "Laatst gewijzigd op 4 december 2026";
+export const privacyUpdated = "Laatst gewijzigd op 2 januari 2027";
 export const privacyLeading = "Bij verschillen tussen de vertalingen is de Nederlandse tekst leidend.";
 
 export const privacySections: PrivacySection[] = [
@@ -28,6 +28,10 @@ export const privacySections: PrivacySection[] = [
           {
             b: "Contact- en aanvraagformulier:",
             text: "je naam, e-mailadres, telefoonnummer, bedrijfsnaam, de dienst die je kiest en je bericht. Daarmee beantwoorden we je vraag en nemen we contact met je op. Grondslag: jouw toestemming, die je geeft met het vinkje in het formulier.",
+          },
+          {
+            b: "Gratis mini-audit aanvragen:",
+            text: "je voornaam, bedrijfsnaam, e-mailadres en de link naar je website, Google of Instagram. Daarmee maken we de audit, mailen we je die en nemen we er contact met je over op. We bewaren je aanvraag ook in Klaviyo. Je krijgt onze mails met tips alleen als je dat aanvinkt. Grondslag: jouw verzoek, en voor de mails jouw toestemming.",
           },
           {
             b: "Groeigesprek plannen:",
@@ -80,7 +84,7 @@ export const privacySections: PrivacySection[] = [
           { b: "Calendly:", text: "afspraken" },
           { b: "Vercel:", text: "hosting van de website" },
           { b: "Hosting.com:", text: "e-mail en bestanden, op servers in Amsterdam" },
-          { b: "Klaviyo:", text: "nieuwsbrief" },
+          { b: "Klaviyo:", text: "nieuwsbrief en aanvragen voor een mini-audit" },
           { b: "Google:", text: "websitestatistieken via Google Analytics, alleen met jouw toestemming" },
         ],
       },

@@ -24,6 +24,9 @@ const LABELS: Record<string, string> = {
   toestemming: "Toestemming",
   cv: "CV",
   motivatie: "Motivatiebrief",
+  link: "Website, Google of Instagram",
+  taal: "Taal",
+  nieuwsbrief: "Nieuwsbrief",
   bron: "Pagina",
 };
 
@@ -83,4 +86,21 @@ export async function sendLead(fields: Record<string, LeadValue | undefined>, th
   }
   document.body.appendChild(form);
   form.submit();
+}
+
+/** Mini-audit request (Brand Strategy card). Stays on the page: resolves to true once FormSubmit has accepted it. */
+export async function sendAuditRequest(fields: Record<string, string>): Promise<boolean> {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries(fields)) if (v.trim()) fd.append(LABELS[k] ?? k, v.trim());
+  fd.append("_subject", `Gratis mini-audit: ${fields.bedrijf}`);
+  fd.append("_replyto", fields.email);
+  fd.append("_template", "table");
+  fd.append("_captcha", "false");
+  try {
+    const res = await fetch(AJAX, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+    const data = (await res.json().catch(() => null)) as { success?: string | boolean } | null;
+    return res.ok && (data?.success === true || data?.success === "true");
+  } catch {
+    return false;
+  }
 }
