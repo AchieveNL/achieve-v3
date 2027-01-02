@@ -58,15 +58,11 @@ export async function subscribeToMails({
  */
 export async function saveAuditRequest({
   email,
-  firstName,
-  company,
   link,
   locale,
   source,
 }: {
   email: string;
-  firstName: string;
-  company: string;
   link: string;
   locale: string;
   source: string;
@@ -79,15 +75,13 @@ export async function saveAuditRequest({
         data: {
           type: "event",
           attributes: {
-            properties: { bedrijf: company, link, websitetaal: locale, bron: source },
+            properties: { link, websitetaal: locale, bron: source },
             metric: { data: { type: "metric", attributes: { name: "Mini-audit aangevraagd" } } },
             profile: {
               data: {
                 type: "profile",
                 attributes: {
                   email,
-                  first_name: firstName,
-                  organization: company,
                   properties: { taal: locale === "nl" ? "Nederlands" : "Engels", websitetaal: locale, mini_audit_link: link },
                 },
               },
