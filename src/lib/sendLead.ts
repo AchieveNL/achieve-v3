@@ -92,7 +92,7 @@ export async function sendLead(fields: Record<string, LeadValue | undefined>, th
 export async function sendAuditRequest(fields: Record<string, string>): Promise<boolean> {
   const fd = new FormData();
   for (const [k, v] of Object.entries(fields)) if (v.trim()) fd.append(LABELS[k] ?? k, v.trim());
-  fd.append("_subject", `Gratis mini-audit: ${fields.bedrijf}`);
+  fd.append("_subject", `Gratis mini-audit: ${fields.link}`);
   fd.append("_replyto", fields.email);
   fd.append("_template", "table");
   fd.append("_captcha", "false");
