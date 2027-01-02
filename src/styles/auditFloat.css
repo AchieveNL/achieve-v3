@@ -3,7 +3,10 @@
 .af-close{position:absolute;top:4px;inset-inline-end:4px;width:44px;height:44px;border-radius:999px;border:none;background:transparent;color:#1F246C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .af-title{margin:0;padding-inline-end:32px;font-family:var(--font-display);font-size:19px;font-weight:700;line-height:1.1;color:#1F246C;outline:none}
 .af-text{margin:0;padding-bottom:4px;font-size:13px;line-height:1.5;color:#3A4150}
-.af-btn{margin-top:4px;min-height:44px;width:100%;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:linear-gradient(90deg,#8639FA 0%,#0F8AE5 100%);color:#FFFFFF;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.af-btn{margin-top:4px;min-height:44px;width:100%;display:inline-flex;align-items:center;justify-content:center;border:2px solid transparent;border-radius:8px;background:linear-gradient(90deg,#8639FA 0%,#0F8AE5 100%) border-box;transition:color .2s ease;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+/* Same hover as "Accepteren" in the cookie banner (.ck-yes). */
+.af-btn:hover:not(:disabled),.af-btn:focus-visible{background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(90deg,#8639FA,#0F8AE5) border-box;color:#1F246C}
+.af-btn:focus-visible{outline:3px solid #FAE84E;outline-offset:2px}
 .af-btn:disabled{opacity:.6;cursor:default}
 .af-link{align-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#1F246C;text-decoration:none}
 .af-form{display:flex;flex-direction:column;gap:4px;margin:0}

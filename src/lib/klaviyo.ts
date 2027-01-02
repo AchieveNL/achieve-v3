@@ -58,11 +58,13 @@ export async function subscribeToMails({
  */
 export async function saveAuditRequest({
   email,
+  firstName,
   link,
   locale,
   source,
 }: {
   email: string;
+  firstName: string;
   link: string;
   locale: string;
   source: string;
@@ -82,6 +84,7 @@ export async function saveAuditRequest({
                 type: "profile",
                 attributes: {
                   email,
+                  first_name: firstName,
                   properties: { taal: locale === "nl" ? "Nederlands" : "Engels", websitetaal: locale, mini_audit_link: link },
                 },
               },

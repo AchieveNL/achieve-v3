@@ -73,15 +73,15 @@ export function AuditFloatCta() {
     if (state === "busy") return;
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
-    const req = { link: get("link"), email: get("email") };
+    const req = { firstName: get("naam"), link: get("link"), email: get("email") };
     setState("busy");
     const [mailed, saved] = await Promise.all([
-      sendAuditRequest({ link: req.link, email: req.email, taal: locale, nieuwsbrief: news ? "ja" : "nee", bron: window.location.pathname }),
+      sendAuditRequest({ naam: req.firstName, link: req.link, email: req.email, taal: locale, nieuwsbrief: news ? "ja" : "nee", bron: window.location.pathname }),
       saveAuditRequest({ ...req, locale, source: SOURCE }),
     ]);
     // One of the two is enough: the request is kept, so the visitor should not be told it failed.
     const ok = mailed || saved;
-    if (ok && news) await subscribeToMails({ email: req.email, locale, source: SOURCE });
+    if (ok && news) await subscribeToMails({ email: req.email, firstName: req.firstName, locale, source: SOURCE });
     setState(ok ? "done" : "error");
   }
 
@@ -103,8 +103,10 @@ export function AuditFloatCta() {
       ) : open ? (
         <form className="af-form" onSubmit={submit}>
           <p className="af-title">{t("Waar mogen we naar kijken?")}</p>
+          <label htmlFor={`${id}n`}>{t("Voornaam")}</label>
+          <input id={`${id}n`} ref={firstField} name="naam" type="text" autoComplete="given-name" required maxLength={80} />
           <label htmlFor={`${id}l`}>{t("Website")}</label>
-          <input id={`${id}l`} ref={firstField} name="link" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" required maxLength={300} />
+          <input id={`${id}l`} name="link" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" required maxLength={300} />
           <label htmlFor={`${id}e`}>{t("E-mailadres")}</label>
           <input id={`${id}e`} name="email" type="email" autoComplete="email" required maxLength={160} />
           <label className="af-check">
@@ -115,7 +117,7 @@ export function AuditFloatCta() {
               <i translate="no" dir="ltr">Karim · Owner / Founder</i>
             </span>
           </label>
-          <button type="submit" className="k1-bar af-btn" disabled={state === "busy"}>
+          <button type="submit" className="af-btn" disabled={state === "busy"}>
             {t("Verstuur aanvraag")}
           </button>
           {state === "error" && (
@@ -135,7 +137,7 @@ export function AuditFloatCta() {
         <>
           <p className="af-title">{t("Hoe sterk is jouw merkstrategie?")}</p>
           <p className="af-text">{t("Vraag een gratis mini-audit aan. Je krijgt een eerlijke blik op je merk en één verbeterpunt waar je direct mee aan de slag kunt.")}</p>
-          <button type="button" className="k1-bar af-btn" onClick={() => setOpen(true)} tabIndex={tab}>
+          <button type="button" className="af-btn" onClick={() => setOpen(true)} tabIndex={tab}>
             {t("Vraag je gratis audit aan")}
           </button>
           <a href="https://calendly.com/vrijblijvendgesprek/" target="_blank" rel="noopener" className="feat-link af-link" tabIndex={tab}>
