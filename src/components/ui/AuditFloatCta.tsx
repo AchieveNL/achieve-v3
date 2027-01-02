@@ -75,12 +75,14 @@ export function AuditFloatCta() {
     const get = (k: string) => String(data.get(k) ?? "").trim();
     const req = { firstName: get("naam"), company: get("bedrijf"), link: get("link"), email: get("email") };
     setState("busy");
-    const [mailed] = await Promise.all([
+    const [mailed, saved] = await Promise.all([
       sendAuditRequest({ naam: req.firstName, bedrijf: req.company, link: req.link, email: req.email, taal: locale, nieuwsbrief: news ? "ja" : "nee", bron: window.location.pathname }),
       saveAuditRequest({ ...req, locale, source: SOURCE }),
     ]);
-    if (mailed && news) await subscribeToMails({ email: req.email, firstName: req.firstName, locale, source: SOURCE });
-    setState(mailed ? "done" : "error");
+    // One of the two is enough: the request is kept, so the visitor should not be told it failed.
+    const ok = mailed || saved;
+    if (ok && news) await subscribeToMails({ email: req.email, firstName: req.firstName, locale, source: SOURCE });
+    setState(ok ? "done" : "error");
   }
 
   return (
